@@ -1,5 +1,301 @@
 [
  {
+  "date": "2026-11-30",
+  "subject": "AI PM Digest – Mon, 30 Nov 2026 – Google bans accounts over Gemini harnesses",
+  "headline": "Google bans accounts over Gemini use in third-party coding tools",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Google is suspending whole Google accounts when paid Gemini subscriptions are used inside third-party coding tools; Google DeepMind promises a fix",
+    "what": "Developers report that routing paid Gemini or Google AI subscriptions (via the Antigravity login) through third-party coding tools such as OpenCode can get their entire Google account suspended, not just the coding product. Google's documentation names tools like Claude Code, OpenClaw and OpenCode as violating its terms with an Antigravity login, and Google DeepMind's Logan Kilpatrick has told affected developers the team will fix the issue, without saying how.",
+    "why": "This is platform risk and enforcement design in one story: a flat-rate consumer subscription being used as cheap application programming interface (API) access, and a penalty whose blast radius (Gmail, Drive, everything) is far larger than the offence. If your product depends on a vendor's consumer plan rather than its paid API, your users can lose far more than your feature.",
+    "take": "Interview take: separate product-level from account-level enforcement, give users a clear legitimate path (an API key) before you penalise them, and measure appeal overturn rate to catch over-enforcement.",
+    "url": "https://www.androidheadlines.com/2026/11/using-gemini-subscriptions-in-third-party-coding-tools-can-get-your-entire-google-account-banned.html",
+    "source": "Android Headlines; also Wisevoter (29 Nov), Google AI Developers Forum"
+   },
+   {
+    "title": "Nvidia's Jensen Huang faces three House committees behind closed doors on 1 December, then a public Senate hearing on 3 December",
+    "what": "Sunday's Meet the Press previewed this week's congressional scrutiny of Nvidia. Reports say Huang will sit a closed-door transcribed interview with the House Foreign Affairs, Intelligence and China Select committees on 1 December, Nvidia's general counsel appears on 2 December, and Huang testifies publicly before the Senate Banking Committee on 3 December, in an investigation into his ties to a suspected Chinese intelligence operative and whether advanced chips were diverted to China.",
+    "why": "Nvidia supplies most of the compute behind AI products; anything that tightens export controls or disrupts its leadership can shift graphics processing unit (GPU) supply, prices and which regions you can serve. Reports conflict on whether Huang has been reinstated as chief executive, so watch the hearings rather than the headlines.",
+    "take": "Interview take: name compute supplier concentration as a product risk and show how you would hedge it (multi-cloud, model portability, capacity contracts).",
+    "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-november-29-2026-rcna611775",
+    "source": "NBC News Meet the Press (29 Nov); schedule also reported by Fortune and others"
+   },
+   {
+    "title": "Update: Adobe forecasts a record $15.1 billion US Cyber Monday as artificial intelligence (AI)-referred retail traffic runs 127% above last year",
+    "what": "Ahead of today's Cyber Monday (30 November), Adobe forecasts a record $15.1 billion in US online sales, up 6.2%, after more than $82.5 billion spent online since 22 November. Adobe also reports that visits to US retail sites referred by AI assistants are up 127% year on year so far this season.",
+    "why": "This follows our Black Friday coverage: AI assistants are now a measurable shopping channel, but Adobe's figure counts clicks from AI assistants, not orders placed by agents. PMs in commerce should instrument AI referrals as a separate channel with its own conversion and return metrics.",
+    "take": "Interview take: distinguish AI-referred traffic (a discovery channel) from agentic checkout (a fulfilment channel); they need different metrics and partnerships.",
+    "url": "https://thebostonreport.com/2026/11/29/cyber-monday-2026-adobe-forecast-15-1-billion",
+    "source": "The Boston Report citing Adobe Analytics (29 Nov); Pivot News"
+   }
+  ],
+  "modelsPricing": [],
+  "tools": [],
+  "tool": {},
+  "concepts": [
+   {
+    "title": "Enforcement blast radius: product-level versus account-level penalties",
+    "body": "Enforcement blast radius is how much of a user's life a penalty takes away. Blocking one feature is narrow; suspending a whole account that also holds email, files and photos is wide. Automated systems often default to the widest lever because it is simplest to build.\n\nFor a PM, the rule is proportionality: match the penalty to the offence and the confidence of detection. Today's Gemini story shows the cost of getting it wrong: developers who used a paid subscription in an unapproved coding tool reportedly lost access to their entire Google account. Design tiered responses (warn, restrict the product, then suspend), and track how often penalties are reversed on appeal."
+   },
+   {
+    "title": "Subscription arbitrage: flat-rate plans consumed through third-party tools",
+    "body": "Subscription arbitrage happens when users route a flat-rate consumer plan through another product to get heavy usage that would cost far more on the metered application programming interface (API). The consumer plan was priced for a human chatting, not for an automated coding agent running all day.\n\nPMs must decide whether to block it, tolerate it or productise it, for example with an official 'bring your subscription' integration that has its own limits. Blocking protects margins but angers power users; tolerating it can wreck unit economics. Today's Gemini enforcement is one company's answer; the stronger move is usually a clear, priced path for the use case."
+   },
+   {
+    "title": "Client fingerprinting for abuse detection and its false positives",
+    "body": "Client fingerprinting identifies which software is calling a service from signals such as request headers, authentication flows and usage patterns. Platforms use it to spot unapproved clients, bots and credential sharing.\n\nThe trade-off is precision. Signals are noisy, so legitimate users on unusual setups get flagged, and an automated ban with no human review turns a detection error into lost customers. PMs should insist on measured false-positive rates before enforcement goes live, a softer first action (a warning or re-authentication) and a quick human appeal path."
+   },
+   {
+    "title": "Appeal overturn rate as a guardrail metric for enforcement",
+    "body": "Appeal overturn rate is the share of penalties (bans, takedowns, blocks) that are reversed when a user appeals. A high rate means the enforcement system is punishing people who did nothing wrong.\n\nFor a PM it is a cheap, honest guardrail metric next to 'abuse prevented'. Watch it by segment, because a system can be accurate on average while being harsh on one group, such as developers with unusual tool setups. Pair it with time to resolve appeals: a correct reversal that takes two weeks still costs trust."
+   },
+   {
+    "title": "Pre-emptive policy communication: telling users the rules before they break them",
+    "body": "Pre-emptive policy communication means explaining what is and is not allowed at the moment a user is about to cross a line, rather than burying it in terms of service. Examples are a warning when an unrecognised client signs in, or a setup page listing supported tools.\n\nPMs should treat policy as user experience: most violations by paying customers are confusion, not malice. A clear in-product message plus a sanctioned alternative (for example, an API key for third-party coding agents) prevents both the violation and the backlash that follows a surprise ban."
+   },
+   {
+    "title": "The full cost of training a frontier model: compute, data and talent",
+    "body": "Training a frontier model costs far more than the final training run. Budgets also cover data acquisition and cleaning, failed experiments, evaluation, researcher salaries and the infrastructure to serve the model afterwards.\n\nSarvam AI's estimate of $150–200 million for a trillion-parameter model is a useful anchor. For a PM, this explains why few companies train frontier models, why most build on others' models, and why model labs need large distribution or government and corporate backing to recover costs. In build-versus-buy debates, count the whole bill, not just the graphics processing unit (GPU) hours."
+   },
+   {
+    "title": "Low-precision training formats (8-bit and 16-bit floating point)",
+    "body": "Models store numbers in formats of different precision. Training increasingly uses 16-bit (BF16) or 8-bit floating point (FP8) instead of 32-bit, which halves or quarters memory and speeds up hardware that supports it, at some risk of numerical instability.\n\nPMs do not tune this, but it explains why newer chips and models get cheaper per token and why some model releases cite 'FP8 training'. It also matters when comparing vendors: a cheaper model may rely on lower precision that slightly changes quality on edge cases, so evaluate on your own tasks."
+   },
+   {
+    "title": "Multi-token prediction",
+    "body": "Standard language models predict one next token at a time. Multi-token prediction trains a model to predict several future tokens at once, which can improve learning efficiency and lets the model draft multiple tokens per step at inference time.\n\nFor a PM, the practical effect is speed: models trained this way can generate faster, lowering latency and cost for long outputs such as code. When a vendor claims a big speed jump without a new chip, techniques like this are often why. Check that quality holds on your own evaluations before switching."
+   },
+   {
+    "title": "Byte-level and tokenizer-free models",
+    "body": "Most models split text into tokens using a fixed vocabulary. Byte-level or tokenizer-free models read raw bytes or characters instead, avoiding a vocabulary that may handle some languages, spellings or code poorly.\n\nThe potential benefit is fairer handling of non-English scripts, typos and rare words, which matters for Indian languages. The cost is longer sequences and more compute. For a PM building multilingual products, this is a research direction worth watching, because tokenisation choices directly affect per-language cost and quality."
+   },
+   {
+    "title": "Repository maps and code indexing for AI coding tools",
+    "body": "AI coding tools cannot fit a large codebase into one prompt, so they build an index: a map of files, functions, classes and how they connect. The agent searches this map to pull in only the relevant code for each task.\n\nFor a PM, index quality often decides whether a coding assistant feels smart or lost on a real codebase. When evaluating or building such tools, test on large, messy repositories, measure whether the agent finds the right files, and consider index freshness after each commit."
+   },
+   {
+    "title": "Intent classification as the front door to AI features",
+    "body": "Intent classification is a fast first step that decides what a user is trying to do (ask a question, file a complaint, request a refund) before handing the request to the right prompt, tool or human. It is often a small, cheap model.\n\nFor a PM, a good front door improves quality and cost at once: simple requests go to cheap paths, risky ones to stricter flows. Track misroutes as their own error class, because a perfect downstream answer to the wrong intent still fails the user."
+   },
+   {
+    "title": "Output repair loops: automatically fixing malformed model output",
+    "body": "Even with structured output features, models sometimes return broken formats or values that fail business rules. A repair loop validates the output, and if it fails, sends the error back to the model to correct, usually with a retry limit.\n\nPMs should know repair loops add latency and cost, so they belong in your budgets and dashboards. Track first-pass validity and repair rate: a rising repair rate after a model upgrade is an early sign of evaluation drift, even if final outputs still look fine."
+   },
+   {
+    "title": "Peak-season capacity planning for AI features",
+    "body": "Peak-season capacity planning means securing enough model throughput, rate limits and fallbacks before predictable traffic spikes such as sales events, festivals or exam results. AI features hit vendor rate limits and graphics processing unit (GPU) shortages differently from normal web servers.\n\nWith Cyber Monday today and Indian festive sales each year, PMs should pre-agree capacity with vendors, load test with realistic prompts, define degraded modes (shorter answers, smaller models) and decide in advance which features to switch off first."
+   },
+   {
+    "title": "Forecast accuracy for AI usage and capacity",
+    "body": "AI costs scale with usage, so teams forecast tokens, requests and spend. Forecast accuracy measures how close those predictions were to reality, often with mean absolute percentage error (MAPE).\n\nFor a PM, poor forecasts mean either surprise bills or throttled users. Review forecast error after each launch and peak period, and separate drivers: more users, longer prompts or a model change that uses more reasoning tokens. Knowing which driver moved is what lets you fix pricing or design rather than just the budget."
+   },
+   {
+    "title": "Explicit feedback bias: why thumbs-up rates mislead",
+    "body": "Thumbs-up and thumbs-down buttons capture only the small share of users who bother to click, and they skew towards strong reactions. Some users rate tone rather than correctness.\n\nPMs should treat explicit feedback as a signal for finding problems, not as a quality metric. Combine it with implicit signals (copying an answer, retrying, abandoning) and with sampled human review. Watch for changes in who gives feedback, since a new user segment can move the rate without any change in quality."
+   },
+   {
+    "title": "Information architecture for AI privacy settings",
+    "body": "Information architecture is how settings are grouped, named and found. For AI products, privacy controls such as training opt-outs, memory, connected apps and data retention are often scattered across screens.\n\nThis week's reports of a missing training toggle on Claude.ai show the risk: when users cannot find a control, they assume it was removed. PMs should keep AI data controls in one clearly labelled place, show their current state plainly, and announce any change before it ships."
+   },
+   {
+    "title": "Synthesising user research with AI without summarisation bias",
+    "body": "PMs increasingly use AI to summarise interview transcripts and survey responses. Summaries tend to favour common, clearly stated points and can drop rare but important complaints, or smooth over contradictions between users.\n\nUse AI to speed up first-pass tagging, but keep links back to original quotes, check a sample of transcripts yourself, and ask the model explicitly for minority views and disagreements. The risk is a confident synthesis that hides the very signal discovery is meant to find."
+   },
+   {
+    "title": "Documentation drift: when product settings and privacy policies disagree",
+    "body": "Documentation drift is when help pages, privacy policies and the actual product interface say different things, because they are owned by different teams and updated at different times.\n\nIn AI products this is a trust and regulatory risk: users and regulators read the policy, then find a different reality in settings. The Claude.ai toggle reports are a live example. PMs should include legal and help-centre updates in the launch checklist for any change to data controls, and audit settings against published policy regularly."
+   },
+   {
+    "title": "Human review of user data for AI quality: disclosure and controls",
+    "body": "Many AI products have people review a sample of conversations to improve quality and safety. When assistants connect to email, documents or photos, those samples can include highly personal content.\n\nUnder India's Digital Personal Data Protection Act and similar laws, users must be told clearly how their data is processed. PMs should decide which data can ever reach reviewers, minimise and redact it, disclose it plainly at the point of connection, and give users a real way to opt out, rather than burying it in a help article."
+   },
+   {
+    "title": "Corporate strategic investors in Indian AI labs",
+    "body": "Indian AI labs increasingly raise money from large companies, such as an information technology (IT) services firm taking a stake and board seat, rather than only venture capital or government grants.\n\nFor a PM, the investor shapes the product: strategic backers bring distribution and enterprise customers but may steer the roadmap towards their own clients. With Sarvam estimating $150–200 million for a frontier model, expect more such deals. When assessing an Indian AI partner, ask who funds it and what that means for neutrality and longevity."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Enforcement blast radius: product-level versus account-level penalties",
+   "body": "Enforcement blast radius is how much of a user's life a penalty takes away. Blocking one feature is narrow; suspending a whole account that also holds email, files and photos is wide. Automated systems often default to the widest lever because it is simplest to build.\n\nFor a PM, the rule is proportionality: match the penalty to the offence and the confidence of detection. Today's Gemini story shows the cost of getting it wrong: developers who used a paid subscription in an unapproved coding tool reportedly lost access to their entire Google account. Design tiered responses (warn, restrict the product, then suspend), and track how often penalties are reversed on appeal."
+  },
+  "india": [
+   {
+    "text": "Sarvam AI co-founder Pratyush Kumar put a $150–200 million price tag (data, compute and research) on Sarvam's planned trillion-parameter model, roughly 10 times its 105-billion-parameter flagship, speaking at a Groww event in Bengaluru; the model is expected around February 2027. Shows the real cost of sovereign frontier models for Indian labs.",
+    "url": "https://www.airnews.in/articles/b470821988-sarvam-ai-targets-200-million-trillion-parameter-model-as-bengaluru-cluster-takes-shape"
+   },
+   {
+    "text": "Industrial vision-AI startup Ripik.ai raised $14 million in a Series B led by Gaja Capital to strengthen its vision models and expand into an asset command centre covering digital twins and robotics (single source).",
+    "url": "https://business-standard.com/companies/start-ups/companies-start-ups-ripik-ai-raises-14-million-series-b-gaja-capital-industrial-ai-robotics-126112900349_1.html"
+   }
+  ],
+  "question": {
+   "q": "You are the PM for Gemini consumer subscriptions. Developers are using their paid plans through third-party coding tools, and automated enforcement is suspending entire Google accounts. What do you do in the next 30 days?",
+   "framing": "Clarify the goals: protect margins and abuse controls, keep paying developers, and preserve trust in the wider Google account. Segment users: hobbyists on unapproved tools by accident, power users doing subscription arbitrage, and real abusers.",
+   "tradeoff": "Strict enforcement protects unit economics but creates large, visible collateral damage; open access delights power users but turns a consumer plan into cheap API capacity. The middle path: stop account-wide suspensions, restrict only the AI product, warn first, and offer an official, metered integration or API-key path for third-party tools.",
+   "metric": "Recommend product-level enforcement with a sanctioned path. Track appeal overturn rate and time to reinstate (guardrails), share of heavy usage moved to the paid API or official integration, subscriber churn among developers, and gross margin per subscriber."
+  },
+  "alsoNotable": [
+   {
+    "text": "Hacker News users report the 'Help improve our AI models' training opt-out toggle has disappeared from Claude.ai privacy settings, while Anthropic's documentation still describes it; not confirmed by Anthropic.",
+    "url": "https://explainx.ai/blog/claude-ai-training-opt-out-toggle-missing-claimed-vs-verified-november-2026"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Viable",
+    "category": "Feedback analysis",
+    "what": "Viable is an AI platform that analyses qualitative customer feedback from surveys, support tickets and reviews.",
+    "does": "It groups thousands of comments into themes and answers plain-English questions about what customers are saying, so a PM can find the biggest pain points without reading every ticket.",
+    "examples": [
+     "Summarise last month's support tickets into the top five complaint themes",
+     "Ask which issues churned customers mentioned most before cancelling",
+     "Track whether complaints about a feature fell after a fix shipped"
+    ],
+    "url": "https://www.askviable.com",
+    "pricing": ""
+   },
+   {
+    "name": "Builder.io",
+    "category": "Prototyping",
+    "what": "Builder.io is a visual development platform whose Fusion AI and Visual Copilot turn prompts and Figma designs into working front-end code.",
+    "does": "It lets PMs and designers generate interactive prototypes and edit real application screens visually, then hand clean code to engineers.",
+    "examples": [
+     "Turn a Figma mock-up into a clickable prototype for user testing",
+     "Prototype a new onboarding step inside your existing web app",
+     "Show engineers a working version of a pricing-page change before writing a spec"
+    ],
+    "url": "https://www.builder.io",
+    "pricing": "Free tier; paid Fusion plans with AI credits, prices vary by source (may change)"
+   },
+   {
+    "name": "Eraser",
+    "category": "Design and diagrams",
+    "what": "Eraser is a diagramming and technical documentation tool with an AI feature, DiagramGPT, that turns text into diagrams.",
+    "does": "A PM can describe a flow or system in plain words and get an editable flowchart, sequence or architecture diagram to use in specs and reviews.",
+    "examples": [
+     "Turn a written user flow into a flowchart for a product spec",
+     "Sketch the architecture of a retrieval-augmented generation (RAG) feature for an engineering review",
+     "Draw a sequence diagram of an AI agent's tool calls to discuss failure points"
+    ],
+    "url": "https://www.eraser.io",
+    "pricing": "Free plan (3 files, limited AI credits); paid from about $10 per editor per month (may change)"
+   },
+   {
+    "name": "Eppo",
+    "category": "Experimentation",
+    "what": "Eppo, now owned by Datadog, is a warehouse-native experimentation and feature-flagging platform.",
+    "does": "It runs A/B tests on metrics defined in your own data warehouse and applies statistical methods such as variance reduction, so PMs get trustworthy results faster.",
+    "examples": [
+     "A/B test two prompt versions of an AI feature against retention",
+     "Use feature flags to roll a new model out to 5% of users first",
+     "Check whether an AI feature's lift holds across user segments"
+    ],
+    "url": "https://www.geteppo.com",
+    "pricing": "Custom pricing through sales (may change)"
+   },
+   {
+    "name": "Circleback",
+    "category": "Meetings and notes",
+    "what": "Circleback is an AI meeting notetaker that records calls and produces notes, action items and searchable transcripts.",
+    "does": "It captures customer and team meetings so a PM can focus on the conversation, then search across past calls and push action items into other tools.",
+    "examples": [
+     "Record customer discovery calls and pull out pain points",
+     "Search all past calls for mentions of a competitor",
+     "Send action items from a sprint review to the team automatically"
+    ],
+    "url": "https://circleback.ai",
+    "pricing": "Free plan; Pro from $15 per user per month billed annually (may change)"
+   },
+   {
+    "name": "Optimal Workshop",
+    "category": "Usability testing",
+    "what": "Optimal Workshop is a user research platform for information architecture testing, including card sorting, tree testing and first-click tests.",
+    "does": "It helps PMs test whether users can find things in a product's navigation and how they group content, before anything is built.",
+    "examples": [
+     "Run a tree test to see if users can find AI privacy settings",
+     "Card sort to name and group features in a new navigation",
+     "First-click test on a new AI assistant entry point"
+    ],
+    "url": "https://www.optimalworkshop.com",
+    "pricing": ""
+   },
+   {
+    "name": "Warp",
+    "category": "Building and coding",
+    "what": "Warp is a modern terminal and agentic development environment with built-in AI agents for coding tasks.",
+    "does": "It lets technical PMs run commands, explore codebases and ask an AI agent to make small changes or explain errors in plain language.",
+    "examples": [
+     "Ask the agent to explain what a repository does before a technical discussion",
+     "Run a local prototype and fix setup errors with AI help",
+     "Query logs to check how often a feature errors"
+    ],
+    "url": "https://www.warp.dev",
+    "pricing": "Free plan; paid plans from about $20 per month (may change)"
+   },
+   {
+    "name": "Poe",
+    "category": "General AI assistants",
+    "what": "Poe, from Quora, is a single app that gives access to many AI models and community-built bots under one subscription.",
+    "does": "PMs can compare how different models answer the same prompt side by side, which helps with model selection and quick evaluations.",
+    "examples": [
+     "Run the same customer-support prompt across several models to compare tone and accuracy",
+     "Build a quick custom bot to test a feature idea",
+     "Check how rival assistants answer questions about your product category"
+    ],
+    "url": "https://poe.com",
+    "pricing": "Free tier with limited points; paid plans from $4.99 per month (may change)"
+   },
+   {
+    "name": "Airtable",
+    "category": "Data and databases",
+    "what": "Airtable is a spreadsheet-database platform with built-in AI, including Omni for building apps and agents and AI fields that analyse records.",
+    "does": "PMs can organise feedback, research or launch trackers as structured data and use AI to classify, summarise and query them.",
+    "examples": [
+     "Auto-tag incoming feature requests by theme and urgency",
+     "Build a lightweight research repository with AI summaries per interview",
+     "Ask questions of a launch tracker in plain English"
+    ],
+    "url": "https://www.airtable.com",
+    "pricing": "Free plan with 500 AI credits per editor per month; Team from $20 per user per month billed annually (may change)"
+   },
+   {
+    "name": "Activepieces",
+    "category": "Automation and agents",
+    "what": "Activepieces is an open-source workflow automation platform with AI agents and AI steps, positioned as an alternative to Zapier.",
+    "does": "It connects a PM's tools so routine work runs automatically, such as routing feedback, summarising updates or triggering alerts, with an option to self-host.",
+    "examples": [
+     "Summarise new app-store reviews with AI and post them to a team channel",
+     "Create a ticket when a customer mentions a bug in a support email",
+     "Send a weekly digest of key product metrics to stakeholders"
+    ],
+    "url": "https://www.activepieces.com",
+    "pricing": "Free self-hosted Community Edition and free cloud plan; enterprise custom (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Most direct article fetches (network policy blocked these hosts); items written from web search results, Anthropic's newsroom checked directly"
+   ],
+   "singleSource": [
+    "Ripik.ai Series B (Business Standard)"
+   ]
+  },
+  "createdAt": "2026-11-30T01:55:00Z"
+ },
+ {
   "date": "2026-11-29",
   "subject": "AI PM Digest – Sun, 29 Nov 2026 – Anthropic denies Claude sabotages work",
   "headline": "Anthropic denies Claude sabotages work",
