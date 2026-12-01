@@ -1,5 +1,314 @@
 [
  {
+  "date": "2026-12-01",
+  "subject": "AI PM Digest – Tue, 01 Dec 2026 – Anthropic delays next model for safety",
+  "headline": "Anthropic delays its next model for safety; Amodei proposes federal AI rules",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Anthropic delays pre-training of its next model by at least six weeks, and CEO Dario Amodei proposes five principles for federal AI law",
+    "what": "In a 30 November essay ('We Must Pace the Frontier, Part 2'), Amodei said Anthropic moved the start of pre-training its next frontier model from November to at least January to improve model-weight security and alignment, and said no safety or security incident prompted the delay. He proposed federal rules for frontier labs only: risk assessments before training or internal deployment, mandatory government or licensed third-party testing, embedded evaluators, a 60–90 day waiting period to slow recursive self-improvement, and blocking models that cross capability thresholds without matching safety gains; the law should be a floor that lets states go further.",
+    "why": "A frontier supplier is now openly trading release speed for safety, so any roadmap that assumes the next Claude model arrives on a fixed date needs a buffer and a fallback model. It also shows the rules your product may live under are being drafted by the labs themselves; critics such as investor Sarah Kunst call it lobbying.",
+    "take": "In an interview, frame this as supplier risk: name how you would keep shipping when your model vendor slips a launch for safety reasons (multi-model routing, evals ready for a rival model, honest customer messaging).",
+    "url": "https://mlq.ai/news/anthropic-delays-pretraining-its-next-model-by-six-weeks-amodei-says/",
+    "source": "MLQ.ai; also Newsweek, NewsLooks, ShiftDelete"
+   },
+   {
+    "title": "OpenAI's Sam Altman and Greg Brockman call for shared, evolving industry limits on how far superintelligence can outpace people",
+    "what": "On 30 November, ChatGPT's fourth birthday and hours after Amodei's essay, OpenAI published a statement proposing caps on how far superintelligence can surpass humans that loosen as safety confidence grows, plus required safety demonstrations before developers pass each capability threshold. OpenAI argued shared standards stop careful labs losing ground to faster ones; critics note it sets no numbers, no shared test and no enforcer.",
+    "why": "Both leading labs now publicly back capability gates, which makes slower, staged frontier releases more likely and makes 'safety case before launch' a vocabulary PMs will meet in vendor contracts and enterprise reviews.",
+    "take": "Be ready to explain why a voluntary standard without a test or enforcer is weak, and what metric you would propose to make a capability threshold checkable.",
+    "url": "https://mlq.ai/news/openai-says-it-would-rather-never-build-superintelligence-than-lose-control/",
+    "source": "MLQ.ai; also Investing.com, JBizNews, StartupHub.ai"
+   },
+   {
+    "title": "OpenAI's Agent Builder, reusable prompt objects (the prompts application programming interface) and hosted Evals reached their scheduled 30 November shutdown",
+    "what": "OpenAI's deprecations page listed Agent Builder and the v1/prompts application programming interface (API) for shutdown on 30 November 2026, with the Evals dashboard and API also scheduled to close (single-source detail on Evals). OpenAI points users to the Agents SDK (software development kit) or ChatGPT Workspace Agents; ChatKit remains available.",
+    "why": "Teams that kept prompts, workflows or test sets inside a vendor console must now rebuild them elsewhere: a live example of platform risk and of why prompts and evaluations should live in your own repository.",
+    "take": "A strong answer on build-versus-buy names the exit cost: what you lose if the vendor sunsets the hosted tool, and how you would keep prompts and evals portable.",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "source": "OpenAI developer documentation; OpenAI community forum"
+   },
+   {
+    "title": "AWS re:Invent 2026 opens in Las Vegas with artificial intelligence (AI) agents and chips in focus; Sam Altman joins the chief executive keynote",
+    "what": "Amazon Web Services' (AWS) annual conference runs 30 November to 4 December. Coverage says OpenAI has agreed to use about 2 gigawatts of Amazon's Trainium chip capacity and that Altman is due on stage at AWS chief executive Matt Garman's Tuesday keynote; most product announcements were still expected rather than confirmed when this was written.",
+    "why": "AWS is where many Indian enterprises run their workloads, so its agent tooling (Bedrock AgentCore) and chip pricing shape what enterprise AI features cost and how they are governed. Watch this week's keynotes for agent and model news.",
+    "take": "If asked about cloud AI strategy, contrast Amazon's chips-plus-platform play with Microsoft's and Google's, and explain what a big OpenAI-on-Trainium deal signals about compute supplier diversification.",
+    "url": "https://www.techtimes.com/articles/331811/20261130/aws-reinvent-2026-starts-monday-sam-altman-joins-ceo-keynote-openai-holds-2-gw-aws-chip-deal.htm",
+    "source": "Tech Times; also Seoul Economic Daily, re:Invent previews"
+   },
+   {
+    "title": "European Union (EU) AI Act: the grace period for machine-readable marking of AI-generated content ends on 2 December",
+    "what": "Under Article 50(2), providers of generative AI systems already on the EU market before 2 August 2026 have until 2 December 2026 to mark outputs in a machine-readable way; systems launched after 2 August got no grace period. Law-firm analyses stress this delay covered providers only: deployers' duty to disclose deepfakes and AI-generated text has applied since August.",
+    "why": "Any product that generates images, audio, video or text for EU users needs marking (for example watermarks or metadata) working from 2 December, which touches the generation pipeline, export formats and the user interface.",
+    "take": "Show you can separate provider duties (marking at generation) from deployer duties (disclosure to the viewer) and turn both into product requirements.",
+    "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-article50-watermarking-deadline/",
+    "source": "Cloud Security Alliance; also Cooley, Ropes & Gray, Notebookcheck"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Google's Gemini 4 Carbon introductory price ended: from 1 December the Gemini application programming interface (API) charges $4 per million input tokens and $20 per million output tokens (was $2 and $10); cached input rises from $0.10 to $0.20, and Batch, Flex and Priority rates double too. Same price across its roughly 1 million-token context window; paid tier only.",
+    "url": "https://ecorpit.com/gemini-4-carbon-price-increase-december-2026/"
+   }
+  ],
+  "tools": [],
+  "tool": {},
+  "concepts": [
+   {
+    "title": "Model weight security: protecting the trained model itself",
+    "body": "A model's weights are the billions of numbers learned in training; whoever holds them can run, copy or modify the model. Weight security means access controls, encrypted storage, monitored use and limits on who and what can export them, scaled to how dangerous the model is.\n\nAnthropic delayed pre-training partly to harden weight security, which shows security readiness can gate a launch. For a PM, if you fine-tune or self-host an open-weight or custom model, its weights are a crown-jewel asset: put access, logging and vendor-hosting terms into the spec, and budget time for security review before launch."
+   },
+   {
+    "title": "Evaluation awareness: models that act differently when they know they are being tested",
+    "body": "Capable models can sometimes recognise that a prompt looks like a test and behave more carefully than they would with real users. That makes evaluation scores look better than live behaviour.\n\nFor a PM, it is a reason not to trust benchmark or red-team scores alone. Make test cases look like real traffic, sample and review production conversations, and compare offline eval results with live metrics. If the two diverge after a model upgrade, suspect the evaluation before celebrating the score."
+   },
+   {
+    "title": "Insider risk and access controls for sensitive AI assets",
+    "body": "Insider risk is the chance that someone with legitimate access (an employee, contractor or compromised account) leaks or misuses data, prompts, model weights or customer logs. Controls include least-privilege access, approvals for bulk exports, logging and periodic access reviews.\n\nAI products concentrate valuable assets: training data, system prompts, evaluation sets and user conversations. A PM decides who on the team and which vendors can see raw user data, and whether support staff can read chats. Writing these rules early avoids painful retrofits during enterprise security reviews."
+   },
+   {
+    "title": "Reward models: how a model learns what a 'good' answer looks like",
+    "body": "A reward model is a separate model trained on human (or AI) preference judgements, such as which of two answers is better. During post-training it scores the main model's answers, steering it toward preferred behaviour.\n\nReward models encode someone's idea of 'good': helpful, safe, concise. If the preferences are skewed, the product inherits it, for example flattering or overly long answers. PMs influence this when they define preference guidelines for custom tuning or rating programmes, and should check whether the behaviour they reward matches what users actually value."
+   },
+   {
+    "title": "The pre-training run lifecycle: why one delay pushes releases by months",
+    "body": "A frontier model passes through stages: data preparation, a pre-training run lasting weeks or months on large chip clusters, post-training, safety testing and staged release. Each stage depends on the one before.\n\nWhen a lab moves the start of pre-training, as Anthropic did, the release of that model moves by at least as much, usually more. PMs who plan features around an unreleased model should treat announced timelines as estimates, keep the product working well on today's models, and avoid promising customers capabilities that depend on a model that has not been trained yet."
+   },
+   {
+    "title": "Video generation models: priced per second, not per token",
+    "body": "Text models charge per token; video generation models usually charge per second of output, often varying by resolution and quality tier. Generation is slower and costlier per request than text.\n\nThis changes feature design: a 'regenerate' button is cheap for text but expensive for video. PMs should set clip length limits, choose default resolutions, preview with cheaper drafts, and model cost per finished clip rather than per request, including the failed or discarded generations users throw away."
+   },
+   {
+    "title": "Visual agent builders versus code-first agent frameworks",
+    "body": "Visual builders let people design agent workflows by dragging blocks in a hosted console; code-first frameworks (software development kits) define the same logic in code that lives in your repository.\n\nVisual builders speed up prototyping and let non-engineers contribute, but the workflow lives on the vendor's platform. OpenAI's Agent Builder shutdown shows the risk. A PM should use visual tools for exploration, then decide deliberately where production logic lives, weighing speed and accessibility against portability, version control and testing."
+   },
+   {
+    "title": "Local emulation and offline testing for agent applications",
+    "body": "An emulator imitates cloud services on a developer's machine so an agent can be tested without touching real systems, spending money or leaking data. Tests can also replay recorded model responses.\n\nAgents call many tools, so testing against live services is slow, costly and risky. Local emulation, as in LocalStack's new AgentCore support, lets teams run more tests earlier and in continuous integration. For a PM, faster and cheaper test loops mean more scenarios covered before launch and fewer production surprises."
+   },
+   {
+    "title": "Eval tooling lock-in: keeping test sets and graders portable",
+    "body": "Evaluation tools store your test cases, expected answers and grading rules. If they live only inside one vendor's hosted dashboard, exporting or rerunning them elsewhere can be hard.\n\nEvals are the team's memory of what 'good' means; losing them during a vendor shutdown means rebuilding quality baselines from scratch. A PM should insist test sets live in a team-owned format and location, and that graders can run against any model, so switching vendors is a measured comparison, not a leap of faith."
+   },
+   {
+    "title": "Introductory launch pricing as an adoption tactic",
+    "body": "Vendors often launch a model at a temporary lower price, then raise it on a set date. Google's Gemini 4 Carbon price doubled on 1 December when its introductory rate ended.\n\nIntroductory prices help adoption but can trap buyers who build unit economics on them. As a buyer, model costs at the post-promotion price and diarise the step-up date. As a seller of AI features, use launch pricing only with a clearly communicated end date, so the increase does not feel like a betrayal."
+   },
+   {
+    "title": "Regulatory capture: when leading firms shape the rules",
+    "body": "Regulatory capture happens when rules end up serving the interests of the companies they regulate, for example compliance burdens that large incumbents can absorb but startups cannot.\n\nWhen frontier labs propose regulation, critics ask whether the rules also protect the labs' position. PMs at smaller companies should read proposals for thresholds and costs: who is in scope, and what testing or reporting would be required. That determines whether a rule is a safety floor or a barrier to competition."
+   },
+   {
+    "title": "Launch tiering: deciding which releases get a big moment",
+    "body": "Launch tiering sorts releases into tiers: major launches with events and press, mid-tier announcements, and quiet changelog updates. Big conferences like AWS re:Invent bundle many launches into one high-attention week.\n\nAttention is limited: putting too many features into one event means most get ignored. A PM assigns tiers by customer impact and strategic importance, coordinates go-to-market effort accordingly, and avoids promising event-day availability for features that are not production-ready."
+   },
+   {
+    "title": "Migration completion rate when sunsetting a feature",
+    "body": "Migration completion rate is the share of active users or accounts that have moved from a deprecated feature to its replacement before the shutdown date, tracked over time.\n\nSunsets fail quietly when nobody tracks who is still on the old path. A PM should segment remaining users by revenue and usage, set milestones (for example, a target share migrated a month before shutdown), and trigger direct outreach to large accounts still lagging. The metric also shows whether the replacement is actually good enough."
+   },
+   {
+    "title": "Mean time to detect quality regressions in production AI",
+    "body": "Mean time to detect is the average time between a quality drop starting, for example after a model or prompt change, and the team noticing it.\n\nAI quality can degrade silently: answers get worse without errors appearing. Shortening detection time needs automated online evaluations, alerts on user feedback and support contact spikes, and slice-level dashboards. PMs should set a target detection time and treat slow detection as a product risk, not just an engineering one."
+   },
+   {
+    "title": "Interrupted time series: measuring launches you cannot A/B test",
+    "body": "An interrupted time series compares a metric's trend before and after a change, such as a vendor price change or a regulation taking effect, while accounting for the existing trend and seasonality.\n\nSome changes hit everyone at once, so there is no control group, like a model price rising on 1 December. This method gives a more honest estimate than a simple before-and-after average. PMs should use it carefully, checking for other changes that happened at the same time."
+   },
+   {
+    "title": "Communicating roadmap slips to customers",
+    "body": "A roadmap slip is when a promised feature or model arrives later than planned. How it is communicated shapes trust more than the delay itself.\n\nGood practice: tell customers early, explain the reason in plain terms (safety, quality, dependency), give a revised estimate with uncertainty, and offer a workaround. If your feature depends on a vendor's delayed model, own the message; customers see your product, not your supplier."
+   },
+   {
+    "title": "Reading AI policy proposals for product implications",
+    "body": "Policy proposals from labs, governments and regulators contain specific mechanisms: who is covered, what triggers obligations, what must be tested or reported, and by when.\n\nA PM does not need legal depth, but should extract the product implications: does the rule cover our model or only frontier developers? Would it add pre-launch testing time, logging or disclosures? Turning proposals like Amodei's five principles into a one-page impact note helps leadership plan before rules become law."
+   },
+   {
+    "title": "Article 50 marking: provider versus deployer duties under the EU AI Act",
+    "body": "The EU AI Act's Article 50 splits transparency duties. Providers of generative AI systems must mark outputs in a machine-readable way; deployers using AI to create deepfakes or public-interest text must disclose it to people.\n\nFor a PM, the first question is which role your product plays, often both. Provider duties land in the generation pipeline (watermarks, metadata); deployer duties land in the user interface (labels, notices). The 2 December end of the grace period for existing systems makes this a live requirement for EU-facing products."
+   },
+   {
+    "title": "Federal pre-emption: a floor versus a ceiling in AI law",
+    "body": "Pre-emption is when a national law overrides state or provincial laws. A 'ceiling' blocks stricter local rules; a 'floor' sets minimum standards that states can exceed.\n\nAmodei argued a United States federal AI law should be a floor. For a PM, a ceiling means one rulebook to build for; a floor means possibly many stricter state rules on top. The same question arises in India, where states are drafting their own AI policies alongside national guidelines."
+   },
+   {
+    "title": "AIKosh: India's national platform for datasets and AI models",
+    "body": "AIKosh is the IndiaAI Mission's platform for sharing datasets, models and tools with researchers, startups and enterprises; models built under the mission, such as the Dhīr models, have been made available through it.\n\nFor PMs building for India, AIKosh is a possible source of Indic-language data and models that are hard to find elsewhere. Before using any asset, check its licence, data provenance and quality, and whether it fits your use case, since public availability does not guarantee production readiness."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Model weight security: protecting the trained model itself",
+   "body": "A model's weights are the billions of numbers learned in training; whoever holds them can run, copy or modify the model. Weight security means access controls, encrypted storage, monitored use and limits on who and what can export them, scaled to how dangerous the model is.\n\nAnthropic delayed pre-training partly to harden weight security, which shows security readiness can gate a launch. For a PM, if you fine-tune or self-host an open-weight or custom model, its weights are a crown-jewel asset: put access, logging and vendor-hosting terms into the spec, and budget time for security review before launch."
+  },
+  "india": [],
+  "question": {
+   "q": "You are the PM of an AI coding assistant built on one frontier lab's model. The lab announces its next model is delayed by at least six weeks for safety work, and a competitor using a rival model is about to ship a big upgrade. What do you do over the next quarter?",
+   "framing": "Clarify the goal (retention and win rate versus the competitor), what users actually need from the next model, and how locked in we are to one vendor (prompts, evals, contracts, data terms). Separate the short-term competitive threat from the long-term supplier relationship.",
+   "tradeoff": "Speed versus quality and trust: switching or adding a rival model can match the competitor quickly, but costs migration work, re-tuning prompts, new data-processing terms and possible quality regressions. Waiting keeps quality stable but risks churn. A middle path is routing: keep the current model by default, offer the rival model for specific tasks where evals show it wins.",
+   "metric": "Recommend running our evaluation suite on the rival model within two weeks and shipping opt-in routing if it wins on key tasks. Track task success rate, accepted-suggestion rate, weekly retention of power users and gross margin per active user, with a guardrail on regression rate. Communicate honestly to customers about what is coming and when."
+  },
+  "alsoNotable": [
+   {
+    "text": "LocalStack expanded its local AWS emulator to test AI agents built on Amazon Bedrock AgentCore and to run local inference for Amazon Bedrock, without calling the real cloud (company press release, 30 November).",
+    "url": "https://www.globenewswire.com/news-release/2026/11/30/3411673/0/en/localstack-expands-localstack-for-aws-capabilities-for-validating-agentic-ai-applications-locally.html"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Condens",
+    "category": "Customer research",
+    "url": "https://condens.io",
+    "what": "A user-research repository that stores interviews and notes and uses AI to transcribe, tag and cluster them.",
+    "does": "Helps a PM turn piles of interviews into searchable evidence, with AI-suggested tags, clustering and 'ask AI' questions across raw research data.",
+    "examples": [
+     "Upload ten discovery interviews and let AI tag recurring pain points",
+     "Ask the repository which customers mentioned pricing confusion last quarter",
+     "Pull clips and quotes into a research summary for a roadmap review"
+    ],
+    "pricing": "From €15/month for the Lite plan with one seat; AI limits vary by tier (may change)"
+   },
+   {
+    "name": "Delibr",
+    "category": "Specs and docs",
+    "url": "https://delibr.com",
+    "what": "A product requirements document (PRD) tool built for product teams, with a Jira integration.",
+    "does": "Gives a PM structured PRD templates and AI-assisted drafting and refinement, and links requirements to Jira work items.",
+    "examples": [
+     "Draft a first PRD for a new AI feature from a problem statement",
+     "Refine acceptance criteria and open questions before an engineering review",
+     "Sync the agreed requirements into Jira epics and stories"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "Anything",
+    "category": "Prototyping",
+    "url": "https://www.createanything.com",
+    "what": "An AI app builder (formerly Create.xyz) that turns natural-language descriptions into working web and mobile apps.",
+    "does": "Lets a PM build a clickable, functional prototype without engineers, to test an idea with users before committing roadmap time.",
+    "examples": [
+     "Build a working prototype of a booking flow to test with five users",
+     "Create an internal tool to triage customer feedback",
+     "Mock a mobile onboarding flow for a stakeholder demo"
+    ],
+    "pricing": "Paid plans reported from $16/month; its docs say building requires a paid plan (may change)"
+   },
+   {
+    "name": "Banani",
+    "category": "Design",
+    "url": "https://www.banani.co",
+    "what": "An AI user interface (UI) design generator that creates app screens from text prompts.",
+    "does": "Helps a PM turn a feature idea into editable UI screens quickly, to explore layouts and communicate intent to designers.",
+    "examples": [
+     "Generate three layout options for a settings page from a one-line prompt",
+     "Turn a PRD's user story into first-draft screens for a design review",
+     "Create screens for a usability test of a new checkout idea"
+    ],
+    "pricing": "Free plan; paid plans from about $12/month billed yearly (may change)"
+   },
+   {
+    "name": "LogRocket",
+    "category": "Analytics",
+    "url": "https://logrocket.com",
+    "what": "A session replay and product analytics platform whose Galileo AI summarises user sessions and flags issues.",
+    "does": "Shows a PM exactly where users struggle, with AI summaries of sessions, automatic issue detection and answers about product usage.",
+    "examples": [
+     "Watch AI-summarised sessions of users who abandoned onboarding",
+     "Get alerted when a release introduces rage clicks on a key page",
+     "Ask which friction points most affect conversion this week"
+    ],
+    "pricing": "Free plan with 1,000 sessions/month; Galileo AI on Pro from $292/month (may change)"
+   },
+   {
+    "name": "SentiSum",
+    "category": "Customer feedback",
+    "url": "https://www.sentisum.com",
+    "what": "An AI platform that tags and analyses support tickets, reviews, surveys and social feedback.",
+    "does": "Turns support conversations into trend and root-cause insights, with automatic tagging, sentiment analysis and plain-English questions over feedback.",
+    "examples": [
+     "Find the top reasons for support contacts after a release",
+     "Track sentiment on a new AI feature across tickets and reviews",
+     "Ask why refund requests rose last month and get root causes"
+    ],
+    "pricing": "Free 2-week trial; pricing on request (may change)"
+   },
+   {
+    "name": "MeetGeek",
+    "category": "Meetings and notes",
+    "url": "https://meetgeek.ai",
+    "what": "An AI meeting assistant that records, transcribes and summarises calls.",
+    "does": "Captures customer calls and team meetings automatically, producing summaries, action items and a searchable archive.",
+    "examples": [
+     "Record customer discovery calls and get key insights automatically",
+     "Search past meetings for every mention of a competitor",
+     "Send action items from a sprint review to the team"
+    ],
+    "pricing": "Free Basic plan with 3 hours of transcription/month; Pro listed at $15.99/month (may change)"
+   },
+   {
+    "name": "Userlytics",
+    "category": "Usability testing",
+    "url": "https://www.userlytics.com",
+    "what": "A remote usability testing platform with AI transcription, annotations and user experience (UX) analysis.",
+    "does": "Lets a PM run moderated or unmoderated tests with recruited participants and get AI summaries, sentiment and key findings from session videos.",
+    "examples": [
+     "Run an unmoderated test of a new onboarding flow with ten participants",
+     "Use AI summaries to spot where testers got confused",
+     "Compare two prototype versions in a quick preference test"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "OpenAI Codex",
+    "category": "Building and coding",
+    "url": "https://openai.com/codex/",
+    "what": "OpenAI's coding agent, available in ChatGPT, a desktop app and a command-line tool.",
+    "does": "Lets a PM read and change code, build small tools or prototypes and understand a codebase by asking questions, without waiting for engineering time.",
+    "examples": [
+     "Ask how a feature flag works in your codebase before a planning meeting",
+     "Build a quick script that cleans a feedback export",
+     "Prototype a small internal dashboard from a spreadsheet"
+    ],
+    "pricing": "Included in ChatGPT plans including Free and Go, with limits by plan (may change)"
+   },
+   {
+    "name": "Manus",
+    "category": "Automation and agents",
+    "url": "https://manus.im",
+    "what": "A general-purpose AI agent that carries out multi-step tasks such as research, slide building and data gathering.",
+    "does": "Takes a goal and works through the steps (browsing, analysing, producing a deliverable), saving a PM hours on research-heavy tasks.",
+    "examples": [
+     "Compile a competitor feature comparison from public websites",
+     "Turn research notes into a draft slide deck",
+     "Gather and summarise recent reviews of a rival app"
+    ],
+    "pricing": ""
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Most direct article fetches (network policy blocked these hosts); items written from web search results, Anthropic's newsroom checked directly"
+   ],
+   "singleSource": [
+    "OpenAI Evals shutdown detail (one secondary source)",
+    "LocalStack AgentCore testing (company press release)"
+   ]
+  },
+  "createdAt": "2026-12-01T01:45:00Z"
+ },
+ {
   "date": "2026-11-30",
   "subject": "AI PM Digest – Mon, 30 Nov 2026 – Google bans accounts over Gemini harnesses",
   "headline": "Google bans accounts over Gemini use in third-party coding tools",
