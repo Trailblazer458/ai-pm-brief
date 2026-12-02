@@ -1,5 +1,336 @@
 [
  {
+  "date": "2026-12-02",
+  "subject": "AI PM Digest – Wed, 02 Dec 2026 – AWS adds math-checked rules for agents",
+  "headline": "AWS adds math-checked rules for AI agents",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "AWS previews Greenlight, a math-checked rules engine for AI agents, alongside agent identities, an agent inventory and a generally available AWS Context",
+    "what": "At re:Invent on 1 December, Amazon Web Services (AWS) previewed Greenlight, which turns plain-language business rules into deterministic policies and checks each AI agent action against them before it runs; enforcement sits in an open-source sandbox outside the agent so the agent cannot change the rules. AWS also announced per-agent identities in Identity and Access Management (IAM), Continuum for Agents (preview), which inventories agents across AWS, Microsoft Azure and Google Cloud, and general availability of AWS Context, a shared store of business definitions for agents.",
+    "why": "The blocker for enterprise agents is shifting from capability to trust: buyers want provable rules, an identity per agent and an inventory before agents touch production systems. Product managers (PMs) building agents will be asked to express policies as testable rules, not just prompt instructions.",
+    "take": "Enterprise agent adoption is gated by governance, so I would ship rules, identity and audit trails as first-class product features rather than compliance add-ons.",
+    "url": "https://www.geekwire.com/2026/with-greenlight-aws-is-using-math-to-keep-ai-agents-from-going-rogue/",
+    "source": "GeekWire; also The New Stack, SiliconANGLE, ITPro"
+   },
+   {
+    "title": "Amazon releases Ergo, an open-weight 1.1-trillion-parameter model for agentic coding, on Hugging Face and Amazon Bedrock",
+    "what": "Ergo is a mixture-of-experts model with 55 billion active parameters; AWS says it ranks first among US open-weight models on all seven coding benchmarks it reports, including 74.2% on DeepSWE, while its own model card says it trails the strongest closed models on first-attempt accuracy. Weights are on Hugging Face and the model runs on Bedrock and inside agent tools such as Claude Code, Codex, Kiro and OpenCode; one outlet reports Bedrock pricing of $1 per million input tokens and $3 per million output tokens (single source).",
+    "why": "A hyperscaler shipping a strong open-weight coding model adds price pressure on closed coding models and gives teams a self-hostable option. Its licence reportedly requires a separate agreement for hosting businesses earning over $20 million a year, so licence terms belong in any build-versus-buy review.",
+    "take": "I would run Ergo through our own coding evaluations before switching: vendor benchmarks are a shortlist, not a decision, and first-attempt accuracy matters most for user-facing agents.",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+    "source": "AWS; also The New Stack, ITPro, TestingCatalog"
+   },
+   {
+    "title": "OpenAI and AWS expand their partnership: GPT-6 Cyber comes to approved Amazon Bedrock customers, backed by up to $25 million in credits",
+    "what": "Sam Altman joined AWS chief executive Matt Garman on the re:Invent keynote stage; OpenAI's GPT-6 Cyber model is now available to approved Bedrock customers, the two companies will pair engineers with customers, and Altman said OpenAI aims to release future cyber models on Bedrock the same day they launch. OpenAI is putting up as much as $25 million in AWS credits to help customers adopt it.",
+    "why": "Frontier labs are becoming multi-cloud distributors, so model choice is less tied to cloud choice. Cyber-capable models being offered only to approved customers is a live example of gated access for dual-use capabilities.",
+    "take": "Distribution through the customer's existing cloud and procurement path is a go-to-market moat; same-day availability on Bedrock removes a reason to switch clouds.",
+    "url": "https://www.geekwire.com/2026/sam-altman-makes-aws-cameo-as-amazon-and-openai-expand-cybersecurity-partnership/",
+    "source": "GeekWire; also CryptoBriefing, ROIC"
+   },
+   {
+    "title": "Update: Nvidia's Jensen Huang tells House committees behind closed doors that Nvidia complied with export controls, and defends limited chip sales to China",
+    "what": "On 1 December Huang gave closed-door testimony to the House Foreign Affairs and China Select Committees, saying Nvidia complied with all export-control and national security laws and did not sell restricted chips to buyers it believed would divert them to China. He said that, to his knowledge, Megaspeed did not divert chips, and he maintained that selling chips to China with limitations is the best strategy for US AI leadership.",
+    "why": "Export-control politics decide who can buy advanced graphics processing units (GPUs) and at what price, which flows through to model availability and inference costs worldwide, including for Indian AI teams.",
+    "take": "For an AI product, compute supply is a strategic dependency; I would track export policy the way a fintech PM tracks central-bank rules.",
+    "url": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html",
+    "source": "CNBC; also NPR, TechCrunch, NBC News"
+   },
+   {
+    "title": "Akamai launches Agent Security to discover, govern and protect enterprise AI agents",
+    "what": "Akamai introduced Agent Security, a product for finding, governing and protecting the AI agents companies run; it works alongside Akamai's Workforce Protector and will be available to buy in the first quarter of 2027.",
+    "why": "Security vendors and clouds are converging on the same problem on the same day: companies cannot govern agents they cannot see. Expect agent discovery and governance to become a standard line in enterprise procurement checklists.",
+    "take": "If I were selling an agent product to enterprises, I would make it easy for these discovery tools to see and classify my agent.",
+    "url": "https://siliconangle.com/2026/12/01/akamai-launches-agent-security-to-discover-govern-and-protect-enterprise-ai-agents/",
+    "source": "SiliconANGLE; also SecurityBrief"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Amazon Bedrock Gateway (limited preview) gives administrators a view of AI spend, lets them block spending once a limit is hit, and adds smart routing that sends each request to a model based on task complexity and cost and quality goals.",
+    "url": "https://www.itpro.com/artificial-intelligence/generative-ai/aws-eyes-ai-cost-savings-with-new-cost-controls-and-smart-model-routing-in-amazon-bedrock"
+   },
+   {
+    "text": "Amazon Bedrock AgentCore adds near-real-time cost estimates per agent, session and account (preview) and cuts prices for built-in evaluators by 10x and custom evaluators by 3x.",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/"
+   },
+   {
+    "text": "OpenAI release notes say Advanced and Standard voice will be retired from ChatGPT Voice on 11 December 2026 (single source).",
+    "url": "https://releasebot.io/updates/openai/chatgpt"
+   }
+  ],
+  "tools": [],
+  "tool": {},
+  "concepts": [
+   {
+    "title": "Agent policy authoring: turning runbooks and standard operating procedures (SOPs) into enforceable rules",
+    "body": "Agent policy authoring is the work of converting how a business already operates, such as refund limits, approval chains and data-handling rules in runbooks and standard operating procedures, into explicit rules an AI agent is checked against before it acts. AWS Greenlight, previewed this week, drafts such rules from business documents and enforces them outside the agent.\n\nFor a PM, rule writing becomes product scope: who owns the rules, how they are reviewed and how gaps are found. The key trade-off is coverage versus friction: vague rules let bad actions through, while over-tight rules block useful work. Track rules authored per workflow, blocked-action rate and how many incidents trace back to a missing rule."
+   },
+   {
+    "title": "Agent sprawl: keeping an inventory of every AI agent in a company",
+    "body": "Agent sprawl is what happens when teams build and connect AI agents faster than anyone can track them: agents with forgotten credentials, overlapping jobs and no clear owner. Inventory tools, such as AWS Continuum for Agents and Akamai Agent Security announced this week, try to discover every running agent and show what it can access.\n\nFor a PM selling into enterprises, being easy to discover is now a feature: clear agent names, owners and declared permissions help security teams approve you. Inside a company, a useful metric is the share of agents with a named owner and reviewed permissions."
+   },
+   {
+    "title": "Rule conflicts and precedence in agent policies",
+    "body": "Once an agent is governed by many rules from different teams, some will contradict each other: finance may require approval above a spending limit while support allows instant refunds to premium customers. Precedence defines which rule wins, for example most specific first, or deny overrides allow.\n\nPMs need to decide how conflicts surface: silently applying a default can cause surprising blocks, while asking a human every time causes delays. Good practice is to detect conflicts when rules are written, not when the agent acts, and to log which rule decided each outcome so support teams can explain it."
+   },
+   {
+    "title": "Agentic coding benchmarks: what software-engineering scores do and do not measure",
+    "body": "Agentic coding benchmarks give a model a real code repository and a task, such as fixing a reported bug, and check whether its changes pass tests. Amazon's Ergo launch, for example, cites a 74.2% score on DeepSWE among seven coding benchmarks.\n\nFor a PM, these scores are a useful shortlist but not a decision. They cover specific languages, repository types and task lengths that may not match your users, and they are often reported by the vendor. Before switching models, rerun a small set of your own representative tasks and compare pass rate, cost and time per task."
+   },
+   {
+    "title": "First-attempt versus multi-attempt accuracy (pass at 1 versus pass at k)",
+    "body": "Pass at 1 measures how often a model gets a task right on its first try; pass at k measures how often at least one of k attempts succeeds. A model can look strong when allowed several attempts yet be weaker on the first; Amazon's model card notes Ergo trails top closed models on first-attempt accuracy.\n\nThe right metric depends on the product. A user waiting on a single answer experiences pass at 1. A background agent that can run tests and retry can benefit from pass at k, but each retry adds cost and latency. PMs should pick the metric that matches the user experience and budget."
+   },
+   {
+    "title": "Self-hosting versus a managed endpoint for the same open-weight model",
+    "body": "Open-weight models such as Amazon Ergo can be downloaded and run on your own infrastructure, or used through a managed service such as Amazon Bedrock that hosts them for you. Same model, very different operating responsibilities.\n\nSelf-hosting gives control over data location, customisation and cost at high volume, but you take on graphics processing unit (GPU) capacity, scaling, security patches and on-call duty. A managed endpoint is faster to launch and scales on demand, with per-token pricing. PMs should compare total cost at expected volume, data-residency needs and the team's operational capacity, and check the licence terms for each route."
+   },
+   {
+    "title": "Shared business context for agents: a company glossary agents can read",
+    "body": "Agents often fail not because the model is weak but because they do not know what a company means by words like active customer, churned account or priority ticket. A shared context layer, such as AWS Context which became generally available this week, stores these definitions and relationships so every agent uses the same meaning.\n\nFor a PM, this is a data-product decision: who owns definitions, how changes are versioned and how agents are re-tested when a definition changes. Measure answer consistency across agents for the same question and the number of errors traced to ambiguous terms."
+   },
+   {
+    "title": "Bring your own model: swapping the model behind an agent tool",
+    "body": "Many agent tools now let customers choose which model powers them. AWS says Ergo can run inside tools such as Claude Code, Codex, Kiro and OpenCode while inference runs on Bedrock, and the open-source Cline agent lets users switch providers.\n\nFor a PM building an agent product, supporting bring your own model widens your market and lets enterprises use approved vendors, but makes quality harder to guarantee because your prompts and tools were tuned on specific models. Decide which models you certify, publish a supported list and track quality by model so support teams can diagnose issues."
+   },
+   {
+    "title": "Writing an agent's job description: scope, tools and escalation rules",
+    "body": "An agent's job description is a short, explicit document stating what the agent is for, what it must never do, which tools it may use and when it must hand off to a human. It is the agent equivalent of a role charter, and it drives the system prompt, permissions and evaluation set.\n\nFor a PM, writing it forces scope decisions early and gives security, legal and support teams something concrete to review. Each line should map to a test case. Track escalation rate and out-of-scope request rate to see whether the scope matches what users actually ask for."
+   },
+   {
+    "title": "Hyperscaler first-party models as a price anchor",
+    "body": "Cloud providers such as Amazon, Google and Microsoft increasingly ship their own models next to the third-party models they resell. Amazon's open-weight Ergo, offered on Bedrock alongside models from OpenAI and others, is a fresh example.\n\nFor a PM, a cloud's own model often becomes the default cheap option in its console, which can reset what buyers expect to pay. If you resell or build on third-party models, watch first-party pricing as a benchmark; if you sell a model, expect procurement to ask why you cost more than the cloud's in-house option."
+   },
+   {
+    "title": "AI-enabled roll-ups: buying software companies to apply AI",
+    "body": "An AI-enabled roll-up acquires established software businesses with steady customers and uses AI to improve their products and reduce operating costs, rather than building a new product from scratch. Aries Global's $500 million financing this week is aimed at this strategy.\n\nFor a PM, roll-ups change the playbook: the job is retrofitting AI into an existing product with real users, legacy code and contracts, not greenfield discovery. Success is measured in retention, support cost per customer and margin improvement, and the main risk is disrupting loyal customers with changes they did not ask for."
+   },
+   {
+    "title": "Multi-cloud model distribution: shipping one model through several clouds",
+    "body": "Model makers increasingly make the same model available through several cloud platforms, so customers can buy it inside the cloud and procurement agreements they already have. OpenAI's plan to release future cyber models on Bedrock the same day they launch is an example.\n\nFor a PM at a model company, each cloud is a sales channel with its own features, pricing display and lag; for a PM building on models, multi-cloud availability lowers switching costs. The trade-off is consistency: features, limits and versions can differ by cloud, so document and test differences per channel."
+   },
+   {
+    "title": "Evaluation cost budgeting: deciding how often you can afford to run evals",
+    "body": "Running evaluations costs money: every test case uses model calls, and evaluations that use a large language model as the grader roughly double that. AWS cut its AgentCore evaluator prices by 10x for built-in and 3x for custom evaluators this week, which changes the maths.\n\nFor a PM, the budget decides how often you test: on every prompt change, nightly or only before release. Cheaper evaluations allow larger and more frequent test sets, catching regressions earlier. Plan a monthly evaluation budget, track cost per evaluation run and compare it with the cost of the incidents it prevents."
+   },
+   {
+    "title": "Pilot-to-production conversion rate for enterprise AI",
+    "body": "Pilot-to-production conversion rate is the share of AI pilots that become paid, production deployments. Many enterprise AI projects stall after a promising demo because of trust, cost or integration concerns, which is the problem this week's AWS keynote framed around moving agents out of the pilot phase.\n\nFor a PM selling AI to businesses, this is a leading indicator of revenue and product fit. Track it by segment and record why stalled pilots stop, for example security review, cost uncertainty or unclear return on investment. The reasons tell you whether to invest in governance, pricing or integrations."
+   },
+   {
+    "title": "Benchmark-to-production gap: when leaderboard wins do not move your metrics",
+    "body": "A model that scores higher on public benchmarks may not improve your product, because your users' tasks, languages, prompts and tools differ from the benchmark's. The gap between public scores and in-product results is common after model upgrades.\n\nFor a PM, the rule is to decide model upgrades on your own offline evaluations and a controlled online test, not launch-day charts. Track task success, user corrections and cost per task before and after a switch, and keep a rollback path in case the new model regresses on cases the benchmark did not cover."
+   },
+   {
+    "title": "Confirmation fatigue in agent approval prompts",
+    "body": "Confirmation fatigue happens when an agent asks the user to approve so many actions that people start clicking approve without reading, which defeats the safety purpose. It is the agent version of alert fatigue.\n\nFor a PM, the design challenge is asking only when it matters: approve low-risk actions automatically under clear rules, batch similar requests, and reserve prompts for irreversible or high-value actions. Measure approval rate, time spent per approval and how often users reverse an approved action; a near-100% approval rate with very fast clicks is a warning sign."
+   },
+   {
+    "title": "Memory import: letting users bring their history from another assistant",
+    "body": "Memory import lets a user move saved preferences, facts and past context from one AI assistant to another, so switching does not mean starting over. Google's recent Gemini update reportedly added import of chats and context from ChatGPT or Claude.\n\nFor a PM, memory is becoming a switching cost, so import lowers the barrier to win users from competitors, while export expectations may follow. Key decisions are what to import, how users review and delete imported items, and consent. Measure import completion rate and early retention of users who import versus those who do not."
+   },
+   {
+    "title": "Safeguards against non-consensual intimate imagery in image tools",
+    "body": "Non-consensual intimate imagery means sexually explicit images of real, identifiable people created or shared without their consent; so-called nudifier tools generate such images. From 2 December the European Union (EU) AI Act prohibits AI used this way, and reporting suggests the ban can reach systems where such misuse is reasonably foreseeable.\n\nFor a PM shipping image generation or editing, this means designing safeguards from the start: blocking edits of real people's photos into explicit content, detecting misuse, fast takedown and reporting. Track blocked-request rate, false-block rate on legitimate use and time to remove reported content."
+   },
+   {
+    "title": "Government as lead investor in AI startups",
+    "body": "Governments sometimes go beyond grants and become lead investors in AI startups, often providing compute rather than cash. India's IndiaAI Mission led Soket AI's $27 million seed round this week, with much of the support arriving as subsidised computing.\n\nFor a PM at such a startup, state backing can bring compute, credibility and public-sector customers, but also expectations around open releases, Indian languages and public-interest uses that shape the roadmap. Competitors and partners should note which labs have state backing when judging their staying power and likely priorities."
+   },
+   {
+    "title": "Age-appropriate design for AI companions and minors",
+    "body": "Age-appropriate design means building AI products differently when users may be children: limiting emotionally manipulative features, avoiding a chatbot posing as a human friend, and verifying age where required. New York's law restricting unsafe companion-chatbot features for users under 18 takes effect on 1 January 2027, and India's Digital Personal Data Protection Act sets rules for children's data.\n\nFor a PM, this affects onboarding, persona design, memory and engagement features. The trade-off is safety versus friction: stronger age checks reduce risk but can reduce sign-ups. Track age-verification completion and incidents involving minors."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Agent policy authoring: turning runbooks and standard operating procedures (SOPs) into enforceable rules",
+   "body": "Agent policy authoring is the work of converting how a business already operates, such as refund limits, approval chains and data-handling rules in runbooks and standard operating procedures, into explicit rules an AI agent is checked against before it acts. AWS Greenlight, previewed this week, drafts such rules from business documents and enforces them outside the agent.\n\nFor a PM, rule writing becomes product scope: who owns the rules, how they are reviewed and how gaps are found. The key trade-off is coverage versus friction: vague rules let bad actions through, while over-tight rules block useful work. Track rules authored per workflow, blocked-action rate and how many incidents trace back to a missing rule."
+  },
+  "india": [
+   {
+    "text": "Bengaluru lab Soket AI raised a $27 million seed round led by the IndiaAI Mission (with Bajaj Finance and others), much of it as subsidised compute; it released its EKA-1 model (about 26 billion parameters) as open weights, remains pre-revenue and targets a 120-billion-parameter model.",
+    "url": "https://www.business-standard.com/amp/companies/start-ups/indiaai-mission-leads-27-million-seed-round-in-soket-ai-for-frontier-ai-126120101386_1.html"
+   }
+  ],
+  "question": {
+   "q": "You are the product manager for an enterprise AI agent platform. Customers want to let business teams write rules their agents must follow, similar to AWS Greenlight. How would you design this feature and measure whether it works?",
+   "framing": "Clarify users (rule authors in finance, support and security versus developers) and the job: stop agents from taking actions that break policy without blocking useful work. Scope a first version around one high-stakes workflow such as refunds, with rules written in plain language, converted to checkable policies, tested against past agent logs before going live, and every decision logged with the rule that triggered it.",
+   "tradeoff": "Coverage versus friction: strict rules reduce incidents but raise false blocks and approval fatigue; loose rules keep agents fast but let violations through. Also author simplicity versus precision: plain-language rules are easy to write but can be ambiguous, so add conflict detection and a preview showing which past actions a new rule would have blocked.",
+   "metric": "North star: policy-violating actions that reach production (target near zero). Guardrails: false-block rate on legitimate actions, time to author and approve a rule, and agent task completion rate. Recommend launching in shadow mode first, logging would-be blocks without enforcing them, to tune rules before turning on enforcement."
+  },
+  "alsoNotable": [
+   {
+    "text": "UK artificial intelligence (AI) roll-up Aries Global, which buys software companies and uses AI to improve their products and margins, landed $500 million in non-dilutive funding from General Catalyst's Customer Value Fund.",
+    "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst"
+   },
+   {
+    "text": "Petual raised a $25 million Series A led by ICONIQ for AI agents that automate internal audits and Sarbanes-Oxley (SOX) compliance (single source).",
+    "url": "https://techstartups.com/2026/12/01/petual-raises-25m-series-a-led-to-automate-internal-audits-and-sox-compliance-with-ai-agents/"
+   },
+   {
+    "text": "Update: from 2 December the European Union (EU) AI Act also prohibits AI-generated non-consensual intimate imagery and child sexual abuse material, the same day the marking grace period for existing generative systems ends.",
+    "url": "https://automatinggovernmentinsights.substack.com/p/ai-in-government-policy-brief-wc-3b1"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Notably",
+    "category": "Customer research",
+    "url": "https://www.notably.ai/",
+    "what": "Notably is an AI-assisted research repository for organising and analysing user interviews and qualitative data.",
+    "does": "It helps a PM tag transcripts and notes, cluster findings and turn raw research into themes and insights that can be shared with the team.",
+    "examples": [
+     "Upload ten customer interview transcripts and cluster pain points into themes before a roadmap review.",
+     "Pull supporting quotes for a problem statement in a product requirements document.",
+     "Compare what new versus long-time users say about onboarding."
+    ],
+    "pricing": "Free plan listed by review sites; paid plans reported from about $21–25 per user per month (may change)"
+   },
+   {
+    "name": "Scribe",
+    "category": "Specs and docs",
+    "url": "https://scribe.com/",
+    "what": "Scribe is a tool that records a workflow in your browser and turns it into a step-by-step guide with screenshots.",
+    "does": "It lets a PM document current product flows, bugs and processes quickly, without writing and screenshotting each step by hand.",
+    "examples": [
+     "Capture the current checkout flow as a baseline before redesigning it.",
+     "Record exact reproduction steps for a bug report to engineering.",
+     "Create a how-to guide for the support team when a feature launches."
+    ],
+    "pricing": "Free Basic plan for browser guides; paid Pro plans per seat (may change)"
+   },
+   {
+    "name": "Base44",
+    "category": "Prototyping",
+    "url": "https://base44.com/",
+    "what": "Base44 is an AI app builder, owned by Wix, that creates working web apps from natural-language prompts.",
+    "does": "It lets a PM turn an idea into a clickable, data-backed prototype to test with users or stakeholders without waiting for engineering.",
+    "examples": [
+     "Build a working prototype of an internal approvals tool to validate the workflow with five users.",
+     "Mock up a customer-facing dashboard with sample data for a sales demo.",
+     "Create a quick feedback-collection app for a beta programme."
+    ],
+    "pricing": "Free plan with monthly AI credits; paid plans reported from about $16–20 per month (may change)"
+   },
+   {
+    "name": "VWO",
+    "category": "Experimentation",
+    "url": "https://vwo.com/",
+    "what": "VWO, from India's Wingify, is an experimentation and conversion-optimisation platform with an AI assistant called VWO Copilot.",
+    "does": "It lets a PM run A/B tests, analyse visitor behaviour and use AI to suggest test ideas and variations.",
+    "examples": [
+     "A/B test two onboarding headlines and measure sign-up conversion.",
+     "Ask Copilot for experiment ideas on a pricing page with high drop-off.",
+     "Review heatmaps to see where users stop scrolling on a feature page."
+    ],
+    "pricing": "Free trial; Copilot free during early access; paid plans by tracked users (may change)"
+   },
+   {
+    "name": "Jira Product Discovery",
+    "category": "Roadmapping",
+    "url": "https://www.atlassian.com/software/jira/product-discovery",
+    "what": "Jira Product Discovery is Atlassian's tool for capturing ideas, linking customer insights and prioritising a roadmap, with AI-assisted idea and insight management.",
+    "does": "It helps a PM collect ideas and evidence in one place, score them, and connect prioritised items to engineering work in Jira.",
+    "examples": [
+     "Score a backlog of ideas by impact and effort before quarterly planning.",
+     "Attach customer quotes and support tickets as evidence to each idea.",
+     "Share a now-next-later roadmap view with leadership."
+    ],
+    "pricing": "Free plan for up to 3 creators; paid Standard and Premium plans (may change)"
+   },
+   {
+    "name": "Grain",
+    "category": "Meetings and notes",
+    "url": "https://grain.com/",
+    "what": "Grain is an AI meeting recorder and note-taker that produces notes, next steps and recaps from calls.",
+    "does": "It lets a PM capture customer and team calls, create highlight clips and share key moments without taking manual notes.",
+    "examples": [
+     "Record discovery calls and clip the moments where customers describe a pain point.",
+     "Send automatic recaps with next steps after a sprint review.",
+     "Build a reel of customer quotes for a stakeholder presentation."
+    ],
+    "pricing": "Free plan for individuals with limits; paid plans per user per month (may change)"
+   },
+   {
+    "name": "Cline",
+    "category": "Building and coding",
+    "url": "https://cline.bot/",
+    "what": "Cline is an open-source AI coding agent that runs in VS Code and as a command-line tool.",
+    "does": "It lets a technical PM plan and make multi-file code changes with approval at each step, using the model provider of their choice.",
+    "examples": [
+     "Build a small internal script to clean up exported analytics data.",
+     "Prototype a feature change in a sandbox repository to show engineers the idea.",
+     "Compare how two different models handle the same coding task, such as a new open-weight model versus your current one."
+    ],
+    "pricing": "Free for individuals; you pay for model usage, or an optional ClinePass (may change)"
+   },
+   {
+    "name": "Storydoc",
+    "category": "Presentations",
+    "url": "https://www.storydoc.com/",
+    "what": "Storydoc is an AI tool for creating interactive, web-based presentations and documents instead of static slides.",
+    "does": "It helps a PM turn a product update, proposal or launch brief into a scrollable, trackable page that stakeholders can read on any device.",
+    "examples": [
+     "Turn a quarterly product review into an interactive deck with embedded demos.",
+     "Create a launch brief for sales with tracked engagement.",
+     "Share a business case with leadership that they can read on mobile."
+    ],
+    "pricing": "14-day free trial; paid plans from about $19 per month billed annually (may change)"
+   },
+   {
+    "name": "Relevance AI",
+    "category": "Automation and agents",
+    "url": "https://relevanceai.com/",
+    "what": "Relevance AI is a platform for building AI agents and multi-step automations without heavy coding.",
+    "does": "It lets a PM build agents that research, summarise and route information, and test agent workflows before asking engineering to productionise them.",
+    "examples": [
+     "Build an agent that summarises new competitor announcements every week.",
+     "Automate triage of incoming feature requests into categories.",
+     "Prototype an agent workflow to learn its failure modes before writing a spec."
+    ],
+    "pricing": "Free plan reportedly retired; paid plans from about $19 per month (may change)"
+   },
+   {
+    "name": "Indus by Sarvam",
+    "category": "General AI assistant",
+    "url": "https://www.sarvam.ai/",
+    "what": "Indus is Sarvam AI's chat assistant built for Indian users, supporting 22 Indian languages with voice-first interaction.",
+    "does": "It lets a PM test how an Indian-built model handles regional languages, mixed-language input and voice, which is useful when designing for Indian users.",
+    "examples": [
+     "Test how your product's key prompts read in Hindi, Tamil or Kannada.",
+     "Try mixed Hindi-English (Hinglish) queries to see how a voice-first assistant handles them.",
+     "Benchmark Indic-language answers against global assistants for a market-entry analysis."
+    ],
+    "pricing": ""
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Most direct article fetches (network policy blocked these hosts); items written from web search results, Anthropic's newsroom checked directly"
+   ],
+   "singleSource": [
+    "Amazon Ergo Bedrock pricing ($1/$3 per million tokens)",
+    "OpenAI ChatGPT Voice retirement date (release-notes aggregator)",
+    "Petual Series A"
+   ]
+  },
+  "createdAt": "2026-12-02T01:45:00Z"
+ },
+ {
   "date": "2026-12-01",
   "subject": "AI PM Digest – Tue, 01 Dec 2026 – Anthropic delays next model for safety",
   "headline": "Anthropic delays its next model for safety; Amodei proposes federal AI rules",
