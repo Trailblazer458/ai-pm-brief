@@ -1,5 +1,319 @@
 [
   {
+    "date": "2026-12-04",
+    "subject": "AI PM Digest – Fri, 04 Dec 2026 – US warns on AI-found crypto flaws",
+    "headline": "US agencies urge post-quantum switch after AI cryptography findings",
+    "quiet": false,
+    "topStories": [
+      {
+        "title": "US security agencies urge an immediate move to post-quantum encryption after AI labs report cryptography findings; Bitcoin falls about 12%",
+        "what": "The National Security Agency (NSA), the Cybersecurity and Infrastructure Security Agency (CISA) and the Office of the National Cyber Director (ONCD) said on Wednesday that artificial intelligence (AI) firms had reported discoveries affecting some cryptography in use, judged them not an immediate, widespread threat, and urged an immediate transition to post-quantum cryptography; Anthropic, Google and other tech companies backed the call in a joint statement. Bitcoin fell roughly 12–13% on Thursday to its lowest level since August 2024, and Coinbase's chief executive declared an internal 'Code Red' on post-quantum work.",
+        "why": "AI-driven research (Anthropic's 30 November lattice-cryptography papers, credited to unreleased Claude models) has now moved both government security guidance and a major market. Any product that stores long-lived sensitive data, such as payments, health or identity, now has a board-level reason to fund crypto-agility work.",
+        "take": "Be ready to explain why 'theoretical, not practical' findings can still justify roadmap changes, and how you would size the migration against feature work.",
+        "url": "https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html",
+        "source": "CNBC; Euronews; Fortune; Yahoo Finance"
+      },
+      {
+        "title": "Inference platform Baseten raises a $3 billion Series G at a $30 billion valuation",
+        "what": "Baseten, which runs and scales AI models in production for other companies, announced a $3 billion Series G led by Sands Capital and Altimeter Capital, with Nvidia participating, valuing it at $30 billion (reports describe two closes at $26 billion and $30 billion). The company says annual recurring revenue (ARR) has tripled since its June raise and net dollar retention topped 400% over the past 12 months.",
+        "why": "Investors are paying up for the 'serving layer' between model labs and applications, which signals investor confidence that demand for running models in production will keep growing. For a product manager (PM), it means more choice of hosts for open-weight and custom models, and more leverage in cost negotiations.",
+        "take": "A 400%+ net dollar retention claim is a great prompt to discuss usage-based pricing: customers that succeed automatically spend more.",
+        "url": "https://www.baseten.co/blog/announcing-our-series-g/",
+        "source": "Baseten; TechCrunch; Unite.AI"
+      },
+      {
+        "title": "Update: Nvidia's Jensen Huang admits to the Senate that computers with Nvidia chips were smuggled to China; Senator Warren says he misled lawmakers",
+        "what": "In about three and a half hours before the Senate Banking Committee on 3 December, Nvidia's chief executive acknowledged that computers containing Nvidia chips were being smuggled to China, while his written statement said he did not believe Megaspeed diverted chips. Senator Elizabeth Warren then said Huang misled Congress in sworn testimony and should be prosecuted; the Justice Department has said it is not investigating Nvidia.",
+        "why": "Export-control enforcement on AI chips is becoming a live political fight, and further congressional investigations are expected. Compute supply, pricing and regional availability for AI products can shift with the outcome.",
+        "take": "Name compute supply as an external dependency in any AI roadmap and show how you would hedge it (multi-provider hosting, smaller models).",
+        "url": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony",
+        "source": "NPR; CNBC; Al Jazeera; Forbes; TechCrunch"
+      },
+      {
+        "title": "OpenAI and SpaceX strike a deal that keeps OpenAI's models inside Grok Build, the coding tool formerly called Cursor",
+        "what": "OpenAI reversed a cutoff it had set for 12 November and reached a new agreement with SpaceX to keep its models available in Grok Build, the coding product formerly known as Cursor, which SpaceX acquired this year. The New Stack reports that Grok Build subscribers will pay extra for OpenAI models, at standard application programming interface (API) rates.",
+        "why": "It shows how quickly platform access can be withdrawn and restored when a distribution partner is bought by a rival. It also shows a common compromise: the model stays available, but its cost passes through to the user instead of being bundled.",
+        "take": "Use it as a platform-risk case: what would you do if your most popular model vendor became a competitor's supplier overnight?",
+        "url": "https://thenextweb.com/news/openai-spacex-deal-grok-build-cursor",
+        "source": "The Next Web; The New Stack; DevOps.com; Benzinga"
+      },
+      {
+        "title": "Jeff Dean's Discovery Loop raises a $1.2 billion seed round to automate scientific and engineering research",
+        "what": "Discovery Loop, co-founded in August by former Google chief scientist Jeff Dean with Sanjay Ghemawat, Oriol Vinyals and Quoc Le, closed a $1.2 billion seed round led by Radical Ventures and Khosla Ventures, with Lightspeed, Kleiner Perkins and Alphabet also investing. The public benefit corporation, which has 43 employees, did not disclose a valuation.",
+        "why": "A record-size seed round for a team with no public product shows how much capital is chasing 'AI that does research'. For PMs, research-first labs eventually need a product and a buyer, which is where product judgement becomes scarce.",
+        "take": "If asked how a lab like this makes money, compare licensing discoveries, selling research agents to enterprises, and partnering with industry.",
+        "url": "https://siliconangle.com/2026/12/02/jeff-deans-discovery-loop-raises-1-2b-seed-round-to-accelerate-scientific-research/",
+        "source": "SiliconANGLE; Quartz"
+      }
+    ],
+    "modelsPricing": [],
+    "tools": [],
+    "tool": {},
+    "concepts": [
+      {
+        "title": "Crypto-agility: designing systems so encryption can be swapped",
+        "body": "Crypto-agility means building a product so its encryption algorithms can be replaced through configuration and a planned rollout, not a rewrite. It needs an inventory of where cryptography is used (logins, payments, stored data, partner links), clean abstraction layers, and versioned keys and protocols.\n\nToday's warning from United States agencies, prompted by AI-discovered cryptography research, is exactly the event crypto-agility prepares you for. A PM decides how much roadmap capacity to reserve for it, which data flows to migrate first, and which partners must move in step. A useful metric is 'time to rotate an algorithm across all surfaces'."
+      },
+      {
+        "title": "Harvest now, decrypt later: how long your data must stay secret",
+        "body": "'Harvest now, decrypt later' describes attackers collecting encrypted data today in the hope of breaking it with better computers or algorithms in future. The risk depends on how long the data must stay confidential, not on today's threat.\n\nFor a PM, this turns data retention into a security decision. Health records, identity documents and financial histories stay sensitive for decades, so they deserve post-quantum protection first, while short-lived session data can wait. Pair it with deleting what you do not need: data you never kept cannot be harvested."
+      },
+      {
+        "title": "Severity rating for AI-discovered findings: theoretical versus practical impact",
+        "body": "As AI systems find more security weaknesses, teams need a shared way to grade them: is the finding theoretical (asymptotically faster but impractical at real key sizes), exploitable in the lab, or exploited in the wild? Each grade carries a different response time and owner.\n\nToday's Bitcoin sell-off shows what happens when audiences cannot tell the grades apart. A PM writing incident or disclosure communications should state the grade plainly, the affected systems, and what users must do, if anything. Clear severity language reduces panic, support load and churn."
+      },
+      {
+        "title": "Memory-bandwidth-bound decoding: why generating tokens is slow",
+        "body": "When a model generates text one token at a time, each step must read the model's weights from graphics processing unit (GPU) memory. For a single user, that memory read, not the arithmetic, is usually the bottleneck, so speed depends heavily on memory bandwidth.\n\nThis is why serving companies like Baseten batch many users together and why smaller or quantised models feel faster. For a PM, it explains why output length drives latency and cost more than prompt length, and why 'make answers shorter' is often the cheapest speed improvement."
+      },
+      {
+        "title": "Quantisation-aware training versus post-training quantisation",
+        "body": "Quantisation stores model weights with fewer bits to cut memory and cost. Post-training quantisation compresses a finished model quickly; quantisation-aware training simulates low precision during training so the model learns to cope, usually preserving more quality at very low bit-widths.\n\nThe PM trade-off is time and cost versus quality. Post-training quantisation is fast and good enough for many features; quantisation-aware training suits on-device or high-volume products where every bit of quality at low precision matters. Always re-run your evaluations on the compressed model before shipping."
+      },
+      {
+        "title": "Generate-and-verify loops in AI for science",
+        "body": "AI for science often works as a loop: a model proposes candidates (a proof step, a molecule, an algorithm), and an independent checker such as a simulator, test suite or human expert verifies them. Progress depends as much on the verifier as on the generator.\n\nDiscovery Loop's $1.2 billion seed and Anthropic's cryptography papers both rest on this pattern. For a PM, the product question is where verification lives: who checks the output, how fast, and what it costs. Domains with cheap, reliable verification are the easiest to automate first."
+      },
+      {
+        "title": "Context precision and context recall in retrieval-augmented generation (RAG) evaluation",
+        "body": "Retrieval-augmented generation (RAG) answers questions using retrieved documents. Context recall asks whether the retrieved passages contain everything needed to answer; context precision asks how much of what was retrieved is actually relevant.\n\nTracking both tells a PM where to invest. Low recall means users get incomplete answers, so improve search or chunking. Low precision means noisy context that raises cost and can confuse the model, so add reranking or filters. Measuring them separately avoids blaming the model for a retrieval problem."
+      },
+      {
+        "title": "Tool-result truncation: keeping agent context lean",
+        "body": "When an agent calls a tool, such as a database query or web fetch, the result can be thousands of lines. Pasting it all into the model's context wastes tokens and can bury the useful part. Truncation, pagination and summarising results before they reach the model keep the context focused.\n\nFor a PM, this is a cost and quality lever that users never see. Set limits per tool, show the agent how to ask for the next page, and test tasks where the key fact sits deep in a long result."
+      },
+      {
+        "title": "Fine-tuning data curation: quality over quantity",
+        "body": "Fine-tuning teaches a model from examples, and the examples' quality usually matters more than their number. A few hundred clean, consistent, representative examples often beat thousands of noisy ones, because the model copies whatever patterns, including mistakes, it sees.\n\nA PM owns the definition of 'good': the style, edge cases and refusals the examples should show. Budget time for expert review, remove duplicates and contradictions, and hold out a test set the training data never touches so you can prove the fine-tune actually helped."
+      },
+      {
+        "title": "Third-party model access deals: pass-through pricing versus revenue share",
+        "body": "When one company's product offers another company's models, the commercial terms vary: the host can bundle model costs into its own subscription, pass the model provider's price straight through to users, or share revenue with the provider.\n\nToday's OpenAI and SpaceX agreement keeps OpenAI models in Grok Build but charges users extra at API rates, a pass-through approach. For a PM, the choice shapes margins, pricing simplicity and how exposed you are if the provider changes prices or becomes a rival."
+      },
+      {
+        "title": "Research-first labs: the path from lab to product",
+        "body": "Research-first labs raise money on the strength of their team and research agenda before they have a product. Their usual routes to revenue are licensing models or discoveries, selling agents or APIs to enterprises, or partnering with companies in a specific industry.\n\nFor a PM joining or competing with such a lab, the key questions are which customer pays first, how a research result becomes a repeatable product, and which metric proves value. Large seed rounds like Discovery Loop's buy time, not product-market fit."
+      },
+      {
+        "title": "Per-token versus dedicated (per-GPU-hour) inference pricing",
+        "body": "Serverless model APIs charge per token, so you pay only for what you use. Dedicated deployments rent whole graphics processing units (GPUs) by the hour, so you pay for capacity whether or not it is busy, but at high, steady volume the cost per token can fall.\n\nThe PM decision rests on traffic shape. Spiky or early-stage usage favours per-token pricing; predictable, high volume or custom models favour dedicated capacity. Model your break-even utilisation before committing, and revisit it as usage grows."
+      },
+      {
+        "title": "Precision, recall and choosing a decision threshold",
+        "body": "Many AI features end in a yes-or-no decision: flag this transaction, block this message. Precision is the share of flagged items that are truly positive; recall is the share of true positives you catch. Moving the decision threshold trades one for the other.\n\nA PM sets the threshold by pricing the two kinds of error. In fraud detection, a missed fraud and a wrongly blocked customer cost different amounts. Agree those costs with stakeholders, pick the threshold that minimises total cost, and revisit it when the model changes."
+      },
+      {
+        "title": "Sampling-based quality audits for production AI",
+        "body": "You cannot review every AI output in production, but you can review a random sample each week. Experts grade the sample against a rubric, giving an unbiased estimate of quality with a confidence range, and highlighting new failure types.\n\nFor a PM, a small, steady audit is often more trustworthy than thumbs-up rates, which only reflect users who bother to click. Stratify the sample by segment or language so rare but important slices are covered, and track the audited quality score as a release gate."
+      },
+      {
+        "title": "Cluster-randomised experiments for collaborative AI features",
+        "body": "In a normal A/B test, users are randomised individually. For collaborative features, such as an AI assistant in a shared document or team chat, treated and control users interact, contaminating the comparison. Cluster randomisation assigns whole teams, workspaces or companies to one arm.\n\nThe PM trade-off is fewer, larger units, which means less statistical power and longer tests. Choose the cluster that contains most interactions, run a power calculation on the number of clusters rather than users, and report results at the cluster level."
+      },
+      {
+        "title": "Bring-your-own application programming interface (API) key in AI tools",
+        "body": "Some AI tools let users plug in their own API key from a model provider, so the user pays the provider directly and the tool charges only for its software. It is common in developer and coding tools.\n\nFor a PM, it lowers your cost risk and appeals to power users who want model choice, but it complicates support, quality control and onboarding for non-technical users. Good design includes clear key storage and security messaging, usage visibility, and a managed default for people who do not have a key."
+      },
+      {
+        "title": "Branching and regenerate: letting users explore alternative AI answers",
+        "body": "Because AI outputs vary, many products let users regenerate an answer or branch a conversation from an earlier message to try a different direction without losing the original. This turns nondeterminism into a feature.\n\nFor a PM, branching supports exploration tasks like writing and design, but adds interface complexity and cost per session. Track how often users regenerate and which version they keep: frequent regeneration on a task type is a strong signal that first-attempt quality is weak there."
+      },
+      {
+        "title": "India's National Quantum Mission and post-quantum readiness",
+        "body": "India's National Quantum Mission, approved by the Union Cabinet in 2023 and run by the Department of Science and Technology, funds research in quantum computing, communication, sensing and materials. Quantum progress and AI-assisted cryptanalysis both raise the importance of post-quantum cryptography.\n\nFor PMs building Indian payments, identity or health products, readiness means tracking guidance from Indian regulators and standards bodies alongside United States standards, inventorying cryptography in partner integrations, and planning migrations with banks and government systems that must move together."
+      },
+      {
+        "title": "Reasonable security safeguards under India's Digital Personal Data Protection (DPDP) Act",
+        "body": "India's Digital Personal Data Protection (DPDP) Act requires organisations that decide how personal data is processed to take reasonable security safeguards to prevent personal data breaches. The 2025 rules point to measures such as encryption, access controls and logging, and failure can attract penalties of up to ₹250 crore.\n\nFor an AI PM, this covers prompts, chat logs, uploaded files and model outputs that contain personal data. Treat encryption choices, log retention and vendor security as product requirements, and update them as cryptographic guidance changes."
+      },
+      {
+        "title": "Algorithmic impact assessments before launching AI",
+        "body": "An algorithmic impact assessment is a structured review, done before launch, of who an AI system affects, what could go wrong (bias, privacy, safety, security), how harms will be detected and who is accountable. Several regulations and public-sector policies already ask for similar assessments.\n\nFor a PM, it is a practical launch gate, not paperwork. Run it early enough to change the design, involve legal, security and affected users, and record decisions so you can show regulators and customers why the system is acceptable."
+      }
+    ],
+    "concept": {
+      "number": 1,
+      "title": "Crypto-agility: designing systems so encryption can be swapped",
+      "body": "Crypto-agility means building a product so its encryption algorithms can be replaced through configuration and a planned rollout, not a rewrite. It needs an inventory of where cryptography is used (logins, payments, stored data, partner links), clean abstraction layers, and versioned keys and protocols.\n\nToday's warning from United States agencies, prompted by AI-discovered cryptography research, is exactly the event crypto-agility prepares you for. A PM decides how much roadmap capacity to reserve for it, which data flows to migrate first, and which partners must move in step. A useful metric is 'time to rotate an algorithm across all surfaces'."
+    },
+    "india": [
+      {
+        "text": "IndiaAI Mission ran an AIKosh University Engagement Programme at the National Institute of Technology (NIT) Srinagar to train researchers on AIKosh, India's national platform for datasets and AI models; officials said it gives access to more than 16,000 Indian datasets, AI models and subsidised graphics processing unit (GPU) compute (single source).",
+        "url": "https://thekashmirhorizon.com/2026/12/04/india-ai-mission-holds-aikosh-university-engagement-programme-at-nit-srinagar/"
+      }
+    ],
+    "question": {
+      "q": "You are the product manager for a large Indian payments app. United States agencies have just urged an immediate move to post-quantum encryption after AI labs reported cryptography findings, and customers are anxious. How would you decide how much of next quarter's roadmap to give to a crypto-agility programme, and how would you measure progress?",
+      "framing": "Separate customer trust from technical risk: map where cryptography protects long-lived sensitive data (stored card and identity data, bank and partner links) versus short-lived sessions, and note which migrations depend on banks, the National Payments Corporation of India (NPCI) or regulators moving with you.",
+      "tradeoff": "Moving fast on everything stalls features and risks outages in payment flows; waiting leaves 'harvest now, decrypt later' exposure and a trust gap. A phased plan, starting with an inventory and long-lived data, with hybrid (classical plus post-quantum) schemes, balances both.",
+      "metric": "Track the share of sensitive data flows on agile or post-quantum-ready cryptography, time to rotate an algorithm end to end, partner readiness, and a guardrail on payment success rate and latency; recommend a fixed capacity slice (for example one squad) with quarterly milestones."
+    },
+    "alsoNotable": [
+      {
+        "text": "TechCrunch analysis: graphics processing unit (GPU) rental prices have held steady despite Nvidia's controversies, though OpenRouter and Ramp data show slowing growth in token usage and flat spending (single source).",
+        "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+      },
+      {
+        "text": "Blue Cloud Softech shares rallied on 3 December after it announced a state government order for three artificial intelligence (AI)-led software platforms, while TCS and Infosys traded lower (single source).",
+        "url": "https://goodreturns.in/news/infosys-tcs-wipro-hcl-tech-fall-as-ai-order-sparks-blue-cloud-softech-gains-14-despite-it-sell-off-1551201.html"
+      }
+    ],
+    "pmToolkit": [
+      {
+        "name": "Dovetail",
+        "category": "Discovery and research",
+        "url": "https://dovetail.com",
+        "what": "A customer-insights platform that stores interviews, calls and feedback and uses AI to analyse them.",
+        "does": "It transcribes and tags research, finds themes across many conversations, and lets a PM ask questions of the whole research repository with linked evidence.",
+        "examples": [
+          "Upload ten churn interviews and ask which reasons recur most, with quotes",
+          "Search all past research for mentions of a feature before writing its spec",
+          "Share a highlight reel of customer clips with engineers and design"
+        ],
+        "pricing": "Free plan with one project and one channel; larger plans are custom-priced enterprise (may change)"
+      },
+      {
+        "name": "ChatPRD",
+        "category": "Specs and docs",
+        "url": "https://www.chatprd.ai",
+        "what": "An AI assistant built for writing and reviewing product requirement documents (PRDs).",
+        "does": "It drafts PRDs from a rough idea, critiques existing specs like a senior PM would, and suggests missing requirements, metrics and edge cases.",
+        "examples": [
+          "Turn meeting notes into a first-draft PRD for an AI feature",
+          "Ask it to review a spec for missing success metrics and risks",
+          "Generate user stories and acceptance criteria from a finished PRD"
+        ],
+        "pricing": "Free, Pro and Teams tiers plus custom Enterprise; check the site for current prices (may change)"
+      },
+      {
+        "name": "Lovable",
+        "category": "Prototyping",
+        "url": "https://lovable.dev",
+        "what": "An AI app builder that turns plain-English prompts into working web applications.",
+        "does": "It lets a PM build a clickable, hosted prototype with a basic backend in hours, so ideas can be tested with users before engineering time is committed.",
+        "examples": [
+          "Build a working prototype of a new onboarding flow for a user test",
+          "Mock up an internal tool to show stakeholders what you mean",
+          "Create a landing page with a sign-up form to test demand"
+        ],
+        "pricing": "Free plan with daily build credits; paid plans from about $25 a month (may change)"
+      },
+      {
+        "name": "Figma Make",
+        "category": "Design",
+        "url": "https://www.figma.com/make",
+        "what": "Figma's prompt-to-prototype feature that generates interactive designs and code inside Figma.",
+        "does": "It turns a prompt or an existing design into an interactive prototype, helping PMs and designers explore variations quickly in the tool the team already uses.",
+        "examples": [
+          "Generate three layout options for a new settings page",
+          "Turn a static mock into a clickable prototype for a review",
+          "Explore an AI chat panel design before involving a designer"
+        ],
+        "pricing": "Uses AI credits that vary by Figma plan; paid plans include a monthly allowance (may change)"
+      },
+      {
+        "name": "Amplitude",
+        "category": "Analytics and experimentation",
+        "url": "https://amplitude.com",
+        "what": "A product analytics and experimentation platform with built-in AI agents.",
+        "does": "It tracks user behaviour, funnels and retention, runs experiments, and lets PMs ask questions in plain language through AI agents instead of building every chart by hand.",
+        "examples": [
+          "Ask why activation dropped last week and get a breakdown by segment",
+          "Build a funnel for an AI feature from first use to repeat use",
+          "Run an experiment on a new onboarding prompt and read the result"
+        ],
+        "pricing": "Free plan with AI agents included and limited event volume; paid plans scale with usage (may change)"
+      },
+      {
+        "name": "Productboard",
+        "category": "Feedback and roadmapping",
+        "url": "https://www.productboard.com",
+        "what": "A product management platform for collecting feedback, prioritising and planning roadmaps, with an AI agent called Spark.",
+        "does": "It gathers customer feedback in one place, links it to features, and uses AI to find trends, draft documents and support roadmap decisions.",
+        "examples": [
+          "Ask Spark to summarise the top feedback themes from enterprise customers",
+          "Link sales requests to roadmap items to justify prioritisation",
+          "Draft a roadmap update for leadership from current plans"
+        ],
+        "pricing": "Free plan with 50 AI credits a month; paid tiers add credits and roadmap features (may change)"
+      },
+      {
+        "name": "Granola",
+        "category": "Meetings and notes",
+        "url": "https://www.granola.ai",
+        "what": "An AI notepad that transcribes meetings on your device and enhances your own notes.",
+        "does": "It combines your rough notes with the meeting transcript into clean summaries and action items, without a bot joining the call.",
+        "examples": [
+          "Capture a customer discovery call and get structured notes",
+          "Turn a planning meeting into a list of owners and next steps",
+          "Search past meetings for what a stakeholder said about a feature"
+        ],
+        "pricing": "Free Basic plan with limited history; Business $14 per user a month (may change)"
+      },
+      {
+        "name": "Maze",
+        "category": "Usability testing",
+        "url": "https://maze.co",
+        "what": "A user-research platform for unmoderated prototype tests, surveys and interviews.",
+        "does": "It lets PMs test prototypes and concepts with real users quickly, with AI help for writing questions and analysing results.",
+        "examples": [
+          "Test whether users can find a new AI feature in a Figma prototype",
+          "Run a quick survey on two naming options for a feature",
+          "Measure task success and time on a redesigned checkout flow"
+        ],
+        "pricing": "Free plan with one study a month; paid plans from about $99 a month (may change)"
+      },
+      {
+        "name": "Gamma",
+        "category": "Presentations and communication",
+        "url": "https://gamma.app",
+        "what": "An AI tool that creates presentations, documents and web pages from a prompt or notes.",
+        "does": "It turns an outline or document into a polished deck in minutes, so a PM spends time on the story rather than formatting.",
+        "examples": [
+          "Turn a PRD into a five-slide stakeholder review deck",
+          "Create a launch announcement page from release notes",
+          "Build a case-interview practice deck from your notes"
+        ],
+        "pricing": "Free plan with one-time credits; paid plans start around $9–12 a month (may change)"
+      },
+      {
+        "name": "Hex",
+        "category": "Data and SQL",
+        "url": "https://hex.tech",
+        "what": "A collaborative data notebook and analytics workspace with an AI agent.",
+        "does": "It lets PMs query data with SQL or plain-language prompts, build charts and share interactive data apps without waiting for an analyst.",
+        "examples": [
+          "Ask the agent to write SQL for weekly active users of an AI feature",
+          "Build a shareable dashboard for a launch review",
+          "Explore a hypothesis about churn before asking the data team"
+        ],
+        "pricing": "Free Community plan with a limited agent trial; Professional about $36 per editor a month (may change)"
+      }
+    ],
+    "sourceNotes": {
+      "checked": 16,
+      "failed": [
+        "TLDR AI",
+        "TLDR Product Management",
+        "Hacker News (hnrss)",
+        "Techmeme",
+        "Product Hunt",
+        "Simon Willison",
+        "Lenny's Newsletter",
+        "Product Compass",
+        "Product Growth",
+        "One Useful Thing",
+        "Direct article fetches (network policy blocked these hosts); items written from web search results and snippets"
+      ],
+      "singleSource": [
+        "AIKosh programme at NIT Srinagar (Kashmir Horizon)",
+        "Blue Cloud Softech state order (Goodreturns)",
+        "TechCrunch GPU rental-price analysis (seen via search summary)"
+      ]
+    },
+    "createdAt": "2026-12-04T01:21:07Z"
+  },
+  {
     "date": "2026-12-03",
     "subject": "AI PM Digest – Thu, 03 Dec 2026 – Google launches Gemini 4 Live voice",
     "headline": "Google launches Gemini 4 Live and Live Translate",
