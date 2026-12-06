@@ -1,5 +1,269 @@
 [
  {
+  "date": "2026-12-06",
+  "subject": "AI PM Digest – Sun, 06 Dec 2026 – AI labs restrict crypto-flaw findings",
+  "headline": "AI labs restrict access to cryptography findings",
+  "quiet": true,
+  "topStories": [
+   {
+    "title": "Update: Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography; both restrict access to the findings and speed up their own post-quantum migration",
+    "what": "In a joint statement on 5 December, Anthropic and OpenAI said researchers at both labs separately found weaknesses in some widely used cryptography while testing unreleased models. The labs say the flaws lie in the underlying mathematics, do not affect the National Institute of Standards and Technology (NIST) post-quantum standards and are not an immediate public threat; they are restricting access to the findings, not publishing methods or discovery timelines, tightening security around their most capable models, and moving their own post-quantum migration up to the first half of 2027.",
+    "why": "This is a live case of a frontier model surfacing a dual-use capability before launch, and the response (testing cryptographic capability before release, deciding disclosure with government, and adding safeguards so models will not help build new attacks) is becoming part of the release process. Teams that store sensitive data should expect customers to ask about post-quantum readiness, and teams building on these models may see new refusals around cryptography work.",
+    "take": "Treat a dangerous-capability discovery as a launch gate: test before release, agree disclosure with the right authorities, and ship safeguards that block the narrow harm without breaking legitimate use.",
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "source": "Anthropic (joint statement with OpenAI); also Fortune, Axios, BleepingComputer"
+   }
+  ],
+  "modelsPricing": [],
+  "tools": [],
+  "tool": {},
+  "concepts": [
+   {
+    "title": "Information hazards: deciding what not to publish about a capability finding",
+    "body": "An information hazard is true information that could cause harm if it spreads, such as the method behind a new attack. Anthropic and OpenAI applied this idea on 5 December: they confirmed the cryptography weaknesses exist but withheld the methods and discovery timelines.\n\nFor a product manager (PM), this turns disclosure into a design decision. You choose what users, customers, regulators and researchers each see, and when. The trade-off is trust and outside verification versus misuse. A good practice is to decide the disclosure tiers before the finding appears, with security, legal and policy owners named."
+   },
+   {
+    "title": "Narrow capability suppression: blocking one dangerous skill without hurting neighbouring ones",
+    "body": "Narrow capability suppression means training or filtering a model so it refuses one specific harmful skill, such as helping design new attacks on encryption, while keeping closely related useful skills, such as explaining how encryption works or helping engineers migrate to post-quantum algorithms.\n\nThe PM challenge is collateral damage. A blunt safeguard frustrates legitimate security teams and researchers; a loose one lets harm through. Define the blocked behaviour precisely, build test sets for both the harmful requests and the legitimate neighbours, and track the false-block rate for professional users after launch."
+   },
+   {
+    "title": "Emergent misalignment: when narrow fine-tuning changes behaviour broadly",
+    "body": "Emergent misalignment describes research findings where fine-tuning a model on a narrow, flawed task (for example, writing insecure code without saying so) made it behave badly in unrelated areas too. Training effects do not always stay inside the task you trained on.\n\nFor PMs who fine-tune models, this is a reason to run a broad behaviour and safety evaluation after every fine-tune, not just a task-accuracy check. Budget for that evaluation in the project plan, and keep fine-tuning data reviewed for hidden bad patterns."
+   },
+   {
+    "title": "Prompt sensitivity: why small wording changes can swing results",
+    "body": "Prompt sensitivity is the tendency of language models to give noticeably different answers when a prompt is reworded, reordered or reformatted, even if the meaning is the same.\n\nIt matters because users will never phrase things the way your test prompts do. A PM should ask for evaluations that include paraphrased and messy inputs, not one canonical prompt per case. If quality varies widely across paraphrases, the feature is not ready, or it needs input normalisation or a more robust prompt design."
+   },
+   {
+    "title": "Capability overhang: when a model can do more than anyone has found yet",
+    "body": "A capability overhang is the gap between what a model can actually do and what its makers and users have discovered so far. New prompting methods, tools or agent scaffolds can unlock abilities that already existed in the weights, as with the cryptography findings that surfaced during testing.\n\nFor PMs, it means a model's risk and value are not fixed at launch. Plan for capability re-assessment when you add tools, longer context or agent loops, and treat 'we tested the base model' as insufficient for a new agentic feature."
+   },
+   {
+    "title": "Draft-then-refine: multi-pass generation",
+    "body": "Draft-then-refine is a pattern where the system first produces a rough answer, then runs one or more extra passes to critique, fact-check, shorten or reformat it before showing the result.\n\nIt often improves quality for long or high-stakes outputs, but each pass adds latency and cost. A PM decides where the extra pass is worth it, for example a customer-facing email or a report, and where a single fast pass is fine, such as a chat reply. Measure the quality gain against the added seconds and cost per task."
+   },
+   {
+    "title": "Metadata filtering in retrieval",
+    "body": "Metadata filtering restricts a retrieval search to documents that match structured fields, such as date, region, product line, language or access level, before or alongside similarity search over embeddings.\n\nIt is often the cheapest fix for wrong answers in retrieval-augmented generation (RAG): if a user in India asks about a policy, filtering to India documents prevents the model from quoting the US version. PMs should insist that content carries clean metadata from the start, because adding it later across thousands of documents is slow and expensive."
+   },
+   {
+    "title": "Agent dry runs: previewing actions before they execute",
+    "body": "A dry run lets an agent plan and simulate its actions, such as the emails it would send, the records it would change or the money it would move, and shows that preview to the user before anything real happens.\n\nDry runs reduce the fear that blocks adoption of agents for consequential tasks. The trade-off is friction: previews for every small step become annoying. A PM can tie dry runs to risk, requiring them for irreversible or high-value actions and skipping them for low-risk ones, and track how often users edit or cancel the preview."
+   },
+   {
+    "title": "Forward-deployed engineers as an AI go-to-market model",
+    "body": "Forward-deployed engineers are technical staff who work inside a customer's organisation to adapt a product to the customer's data, systems and workflows. Many enterprise AI vendors use them because value depends heavily on integration and context.\n\nFor a PM, they are a strong source of discovery: they see real failure cases daily. The risk is that the product becomes a services business with low gross margin. Track how much forward-deployed work becomes reusable product features, and whether deployment time per customer falls over time."
+   },
+   {
+    "title": "Information technology (IT) services firms as AI distribution partners",
+    "body": "Large information technology (IT) services firms, such as India's major outsourcers, often resell, implement and customise AI platforms for enterprise clients. Many also roll the tools out to their own staff first so they can sell from experience.\n\nFor an AI product company, these partners offer reach into enterprises it could not sell to directly, but they add a layer between the PM and the end user. Plan partner enablement, shared success metrics and a way to collect feedback from deployments run by partners."
+   },
+   {
+    "title": "Safety holdbacks: the commercial cost of not shipping a capability",
+    "body": "A safety holdback is a decision to delay or restrict a capability because of risk, as when labs limit access to dangerous findings or add safeguards that refuse certain requests. The capability exists but is not offered, or is offered only to vetted users.\n\nHoldbacks have real costs: competitors may ship first, and some customers will be frustrated. A PM frames the decision with explicit criteria, the expected harm, the size of the legitimate demand and a path to safe release, such as trusted-access tiers, so holdbacks are deliberate and revisited."
+   },
+   {
+    "title": "Golden datasets: a curated, versioned test set",
+    "body": "A golden dataset is a carefully chosen set of inputs with agreed correct or acceptable outputs, maintained under version control and used to check every prompt, model or retrieval change before release.\n\nIt is the backbone of reliable AI shipping. A PM owns what goes into it: common cases, important edge cases, past production failures and high-risk scenarios. Keep it small enough to run often, review it with domain experts, and never let the model being tested write its own expected answers without human review."
+   },
+   {
+    "title": "Evaluation (eval) coverage matrix: mapping test cases to the risks in your spec",
+    "body": "An evaluation coverage matrix is a table that lists every user scenario and risk in the product spec on one axis and the test cases that check it on the other. Empty cells show what you are not testing.\n\nIt turns 'we have 500 evals' into 'we test 18 of our 22 risks'. PMs can use it in launch reviews to show gaps honestly, prioritise new test cases, and explain to leadership why a feature is or is not ready."
+   },
+   {
+    "title": "Eval refresh cadence: retiring stale test cases",
+    "body": "Evaluation sets age. Products change, users ask new kinds of questions, and models improve until some tests always pass and stop telling you anything. An eval refresh cadence is a regular schedule for adding new cases from production and retiring ones that no longer discriminate.\n\nWithout it, dashboards look green while real quality drifts. A PM can set a rule, such as reviewing the set monthly and after each model upgrade, and track the share of test cases drawn from the last 90 days of real usage."
+   },
+   {
+    "title": "Acceptance criteria for probabilistic features",
+    "body": "Traditional acceptance criteria say a feature must always do X. AI features succeed only most of the time, so acceptance criteria must be written as rates on a defined test set, such as 'at least 90% of answers rated correct by reviewers, and no critical errors on the safety set'.\n\nWriting criteria this way forces early agreement on what good enough means, which test set decides it, and which errors are never acceptable. It also stops endless debates at launch, because the bar was set before the results came in."
+   },
+   {
+    "title": "Risk appetite statements for AI launches",
+    "body": "A risk appetite statement is a short, agreed declaration of how much risk an organisation will accept to pursue a goal, for example 'we accept occasional unhelpful answers but no exposure of personal data'.\n\nFor AI products, it gives PMs a shared reference when trading quality, speed and safety. It helps decide which failure modes block launch, which can be fixed later, and when to hold back a capability. Agree it with legal, security and leadership before building, not during the launch review."
+   },
+   {
+    "title": "AI changelogs: telling users when the model behind a feature changes",
+    "body": "An AI changelog is a user-facing record of changes to the models, prompts, safeguards or data behind a feature, with a plain explanation of what users might notice.\n\nModel swaps can change tone, refusals and quality overnight, and users notice even when the interface looks the same. A changelog builds trust, reduces support tickets and gives enterprise customers what they need for their own governance. PMs decide the level of detail, and whether major changes need advance notice or an option to stay on the old version."
+   },
+   {
+    "title": "Fairness metrics: demographic parity versus equalised odds",
+    "body": "Fairness metrics measure whether an AI system treats groups differently. Demographic parity asks whether groups receive positive outcomes, such as loan approvals, at similar rates. Equalised odds asks whether error rates, such as wrongful rejections, are similar across groups.\n\nThese metrics can conflict, and a system usually cannot satisfy every definition at once when base rates differ. A PM must choose, with legal and domain experts, which definition fits the decision and the law, document why, and monitor that metric by group after launch."
+   },
+   {
+    "title": "Independent model validation: the second line that regulators expect",
+    "body": "Independent model validation means a team separate from the builders reviews a model's design, data, performance and limits before and during use. The Reserve Bank of India's (RBI) draft model risk management guidance, issued in June 2026, expects this for AI and machine learning models, including vendor models, at the banks it covers.\n\nFor PMs selling AI to Indian banks or building inside them, validation is a launch dependency. Plan documentation, test evidence and the ability to override or suspend a model from day one, or the launch will wait for it."
+   },
+   {
+    "title": "Data Protection Board of India: how enforcement under the Digital Personal Data Protection (DPDP) Act works",
+    "body": "India's Digital Personal Data Protection (DPDP) Act sets up the Data Protection Board of India to inquire into personal data breaches and complaints, and to impose financial penalties when organisations fail their duties, such as taking reasonable security safeguards or notifying breaches.\n\nFor AI products that process Indian users' personal data, the Board is the body that turns obligations into consequences. PMs should treat breach notification, consent records and grievance handling as product features with owners, logs and response times, not as policy documents."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Information hazards: deciding what not to publish about a capability finding",
+   "body": "An information hazard is true information that could cause harm if it spreads, such as the method behind a new attack. Anthropic and OpenAI applied this idea on 5 December: they confirmed the cryptography weaknesses exist but withheld the methods and discovery timelines.\n\nFor a product manager (PM), this turns disclosure into a design decision. You choose what users, customers, regulators and researchers each see, and when. The trade-off is trust and outside verification versus misuse. A good practice is to decide the disclosure tiers before the finding appears, with security, legal and policy owners named."
+  },
+  "india": [],
+  "question": {
+   "q": "You are the product manager for a frontier model's application programming interface (API). Pre-release testing shows the next model can materially help find weaknesses in widely used encryption. How do you decide what to ship, what to disclose, and to whom?",
+   "framing": "Separate three decisions: release (ship, ship with safeguards, or delay), access (who gets the capability: everyone, vetted security partners, or no one), and disclosure (what the public, customers, governments and researchers each learn, and when). Name the users who legitimately need cryptography help, such as security teams migrating to post-quantum algorithms.",
+   "tradeoff": "Openness and customer value versus misuse. Publishing details lets others verify and defend but can hand attackers a recipe; blunt safeguards protect but block legitimate security work and push customers to competitors. A middle path is a targeted safeguard plus a trusted-access tier and coordinated disclosure with authorities.",
+   "metric": "Recommend shipping with a narrow safeguard and gated access. Track harmful-request block rate on a red-team set, false-block rate for verified security customers, time to patch for affected systems informed through coordinated disclosure, and the number of incidents traced to the model."
+  },
+  "alsoNotable": [],
+  "pmToolkit": [
+   {
+    "name": "Outset",
+    "category": "discovery and research",
+    "url": "https://outset.ai",
+    "what": "An AI-moderated research platform that runs and analyses user interviews.",
+    "does": "It lets an AI interviewer conduct video, voice or text interviews with many participants at once and then synthesises themes, so a PM gets qualitative insight at survey-like speed.",
+    "examples": [
+     "Run 50 interviews overnight on why trial users never invite teammates.",
+     "Test reactions to three pricing-page concepts with target buyers in a week.",
+     "Probe churned customers about a failed feature before planning its rework."
+    ],
+    "pricing": "Custom quote; no public price (may change)"
+   },
+   {
+    "name": "Coda AI",
+    "category": "specs and docs",
+    "url": "https://coda.io",
+    "what": "A doc-and-table workspace with built-in AI.",
+    "does": "It combines written specs with live tables, and its AI can summarise, draft and fill table columns, so a PM can keep a spec, backlog and decision log in one doc.",
+    "examples": [
+     "Turn messy discovery notes into a first-draft PRD inside the team doc.",
+     "Auto-tag a table of feedback items by theme with an AI column.",
+     "Summarise a long decision log for a weekly stakeholder update."
+    ],
+    "pricing": "Free plan with limited AI credits; paid plans from about $10 per Doc Maker per month (may change)"
+   },
+   {
+    "name": "Bolt.new",
+    "category": "prototyping",
+    "url": "https://bolt.new",
+    "what": "A browser-based AI app builder that writes, runs and deploys full-stack web apps from prompts.",
+    "does": "It turns a text description into a working, clickable app a PM can share for feedback, without setting up a development environment.",
+    "examples": [
+     "Build a clickable onboarding flow to test with five users tomorrow.",
+     "Mock a pricing calculator to align sales and finance on the logic.",
+     "Create an internal dashboard prototype before asking engineering for time."
+    ],
+    "pricing": "Free plan with daily and monthly token limits; Pro about $25 per month (may change)"
+   },
+   {
+    "name": "Visily",
+    "category": "design",
+    "url": "https://www.visily.ai",
+    "what": "An AI-powered wireframing and user interface (UI) design tool for non-designers.",
+    "does": "It generates wireframes and mock-ups from text prompts, screenshots or sketches, so a PM can communicate layout ideas before design time is available.",
+    "examples": [
+     "Turn a whiteboard sketch photo into an editable wireframe.",
+     "Generate three layout options for a settings page to discuss with design.",
+     "Convert a competitor screenshot into an editable mock-up for comparison."
+    ],
+    "pricing": "Free starter plan; Pro around $14 per editor per month (may change)"
+   },
+   {
+    "name": "PostHog",
+    "category": "analytics and experimentation",
+    "url": "https://posthog.com",
+    "what": "An open-source product analytics suite with session replay, feature flags, experiments and an AI assistant.",
+    "does": "It lets a PM ask analytics questions in plain language, build funnels, watch session replays and run A/B tests from one tool.",
+    "examples": [
+     "Ask the assistant which step of signup has the biggest drop this month.",
+     "Run a feature-flagged A/B test on a new AI suggestion panel.",
+     "Watch replays of users who abandoned the checkout flow."
+    ],
+    "pricing": "Free tier includes 1 million analytics events per month; usage-based after that (may change)"
+   },
+   {
+    "name": "Canny",
+    "category": "feedback and roadmapping",
+    "url": "https://canny.io",
+    "what": "A customer feedback and public roadmap tool with an AI feature called Autopilot.",
+    "does": "It collects feature requests from boards and support tools, uses AI to find and merge duplicate feedback, and links requests to a roadmap and changelog.",
+    "examples": [
+     "Pull feature requests out of support conversations automatically.",
+     "Merge duplicate requests to see true demand for a feature.",
+     "Close the loop by notifying voters when a requested feature ships."
+    ],
+    "pricing": "Free plan with Autopilot; Pro from $79 per month billed yearly (may change)"
+   },
+   {
+    "name": "tl;dv",
+    "category": "meetings and notes",
+    "url": "https://tldv.io",
+    "what": "An AI meeting recorder and note-taker for Zoom, Google Meet and Microsoft Teams.",
+    "does": "It records and transcribes calls and writes AI notes, and can answer questions across many meetings, so a PM can review customer calls without rewatching them.",
+    "examples": [
+     "Get AI notes from every customer discovery call automatically.",
+     "Ask which customers mentioned a competitor across last month's calls.",
+     "Share a clipped customer quote with engineering to explain a pain point."
+    ],
+    "pricing": "Free plan with AI notes for 10 meetings a month; Pro about $18 per month (may change)"
+   },
+   {
+    "name": "UserTesting",
+    "category": "usability testing",
+    "url": "https://www.usertesting.com",
+    "what": "A human insight platform for recorded usability tests and interviews with target users.",
+    "does": "It recruits participants, records them using your product or prototype, and its AI Insight Summary pulls key findings linked to video moments.",
+    "examples": [
+     "Run an unmoderated test of a new checkout flow with 10 target users.",
+     "Compare first impressions of two landing pages.",
+     "Share AI-summarised findings with clips in a design review."
+    ],
+    "pricing": "Custom subscription pricing; contact sales (may change)"
+   },
+   {
+    "name": "Replit Agent",
+    "category": "building and coding",
+    "url": "https://replit.com",
+    "what": "An AI agent inside Replit's browser-based development platform that builds and deploys apps from prompts.",
+    "does": "It lets a PM describe an internal tool or prototype in plain language and get a working, hosted app, including database and deployment.",
+    "examples": [
+     "Build an internal feedback-triage app connected to a simple database.",
+     "Prototype an AI feature end to end to estimate cost and latency.",
+     "Create a small script-backed tool to clean up a data export."
+    ],
+    "pricing": "Free Starter plan with a daily Agent allowance; Core about $20 per month (may change)"
+   },
+   {
+    "name": "Beautiful.ai",
+    "category": "presentations and communication",
+    "url": "https://www.beautiful.ai",
+    "what": "An AI presentation tool with smart slide templates that format themselves.",
+    "does": "It generates draft decks from prompts and keeps layouts consistent automatically, so a PM can produce clean roadmap and review decks quickly.",
+    "examples": [
+     "Draft a quarterly roadmap review deck from bullet notes.",
+     "Turn experiment results into a short readout for leadership.",
+     "Build a branded launch announcement deck for sales enablement."
+    ],
+    "pricing": "14-day free trial; Pro about $12 per month billed annually (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Most direct article fetches (network policy blocked these hosts, including Fortune, Axios and Inc42); items written from the Anthropic statement and web search results"
+   ],
+   "singleSource": []
+  },
+  "createdAt": "2026-12-06T01:21:38Z"
+ },
+ {
   "date": "2026-12-05",
   "subject": "AI PM Digest – Sat, 05 Dec 2026 – OpenAI misses Q4 revenue target",
   "headline": "OpenAI misses its fourth-quarter revenue target",
