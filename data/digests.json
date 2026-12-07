@@ -1,5 +1,307 @@
 [
  {
+  "date": "2026-12-07",
+  "subject": "AI PM Digest – Mon, 07 Dec 2026 – FBI warns of AI-automated hacking",
+  "headline": "FBI warns hackers use AI agents to automate attacks",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "FBI warns hackers are using artificial intelligence (AI) agents to automate attacks on US agencies and companies",
+    "what": "In a public service announcement issued on Saturday 5 December, the Federal Bureau of Investigation (FBI) said attackers have used AI-driven tools since at least October to run largely automated intrusions against US government and private targets, naming the open-source framework ARTEX as one example. It urged automated credential revocation and system isolation, and published 102 Internet Protocol (IP) addresses seen in the activity, while noting humans still pick targets and oversee operations.",
+    "why": "Agents now sit on both sides: attackers run them at machine speed, so detection-to-containment that waits for a human is too slow. Any product that issues credentials, application identities or agent access now needs fast, automated revoke-and-isolate controls and clear audit trails.",
+    "take": "If an interviewer asks about agent security, say that the defence must be as automated as the attack, and the PM's job is to keep false lock-outs low while doing it.",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets",
+    "source": "Bloomberg (also The Hacker News and others)"
+   },
+   {
+    "title": "Apple has reportedly discussed an App Store for AI agents, in which installing an app could also install that app's own agent",
+    "what": "Bloomberg's Mark Gurman reported on 6 December that Apple has held internal talks about an App Store for AI agents; in one scenario, downloading an iPhone app would also install the agent associated with it. Apple has not confirmed any of this, and reports list open questions such as how agents that act on their own would be reviewed and priced.",
+    "why": "If the operating system becomes the marketplace and gatekeeper for agents, distribution, review rules and commission for agent features could follow the app-store model. Product teams building assistants would need to plan for exposing in-app actions to the system agent rather than owning the whole experience.",
+    "take": "A strong answer frames this as platform strategy: whoever controls agent discovery and permissions controls the customer relationship.",
+    "url": "https://cryptobriefing.com/apple-app-store-ai-agents-bloomberg/",
+    "source": "Crypto Briefing and Business Upturn, citing Bloomberg's Mark Gurman (Apple has not confirmed)"
+   },
+   {
+    "title": "OpenAI claims an AI-produced disproof of the smooth four-dimensional Poincaré conjecture; no mathematician has checked it yet",
+    "what": "OpenAI posted six manuscripts to GitHub, led by a 177-page paper credited only to 'OpenAI', claiming exotic four-spheres exist, plus a Lean 4 formal proof of about 450,000 lines that covers only the negated statement. OpenAI says the papers are unpolished and must be independently evaluated, and it has not released the model behind the work.",
+    "why": "Claims of research-level AI results are becoming a marketing and recruiting lever, but the value depends on verification. For PMs, it is a reminder to separate 'the model produced X' from 'X is checked' in launch messaging, and to show verification status to users.",
+    "take": "Say you would treat an unverified AI result as a hypothesis, label it as such, and invest in machine-checkable verification where the domain allows it.",
+    "url": "https://startupfortune.com/openai-says-its-ai-disproved-the-smooth-4d-poincar-conjecture-and-nobody-has-checked-it/",
+    "source": "Startup Fortune, OfficeChai, Mad Robot (announced 4–5 December; not covered in earlier digests)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Alibaba's Qwen team released Qwen4-35B-A3B, the first open-weight Qwen 4 model, under the Apache 2.0 licence: a multimodal mixture-of-experts (MoE) model with about 3 billion active parameters (reports differ slightly), text, image and video input and a 1-million-token context window; weights are on Hugging Face and ModelScope. Published 4 December; not covered in earlier digests.",
+    "url": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/"
+   }
+  ],
+  "tools": [],
+  "tool": {},
+  "concepts": [
+   {
+    "title": "Automated containment: revoking credentials and isolating systems at machine speed",
+    "body": "Automated containment means that when a detection fires, software immediately revokes tokens, disables an account or application identity, or cuts a machine off the network, without waiting for an analyst. The FBI's 5 December warning about AI-automated intrusions recommends exactly this.\n\nFor a PM, the trade-off is speed versus false lock-outs: revoke too eagerly and you break legitimate users, integrations and agents. Decide which signals justify automatic action, which need one-click human approval, and how to restore access fast. Track time from detection to containment alongside the false-containment rate."
+   },
+   {
+    "title": "Dual-use offensive security agents: when red-team tools become attack tools",
+    "body": "Open-source agent frameworks built to automate penetration testing can be reused by attackers to scan, log in and move through networks. The FBI named one such framework, ARTEX, in its warning.\n\nIf you build or distribute such a tool, you own a dual-use decision: what to gate (for example, verified accounts or rate limits), what to log, and how to respond when misuse is reported. If you build defensive products, assume attackers have the same automation and design for machine-speed attacks, not human-speed ones."
+   },
+   {
+    "title": "Exposing in-app actions to operating-system assistants (app intents)",
+    "body": "Mobile operating systems let apps declare actions (such as 'book a ride' or 'add to cart') that the system assistant can call directly, instead of the user opening the app. Reports that Apple is weighing an App Store for agents point to more of this.\n\nFor a PM, the decision is which actions to expose and how much of the experience you give up. Exposed actions bring new usage but less control over branding, upsell and data. Measure completions that start from the assistant, and keep risky actions behind a confirmation in your own interface."
+   },
+   {
+    "title": "Agent capability manifests: declaring what an agent can do and access",
+    "body": "A manifest is a structured declaration, reviewed before install, listing an agent's actions, the data it reads, the services it contacts and the permissions it needs. It is the agent equivalent of an app's permission list.\n\nFor a PM, the manifest is both a trust surface and a review contract: platforms can check behaviour against it, and users can see what they are granting. Keep it narrow, because broad declarations slow review and reduce install rates. Version it, since adding a capability later may trigger re-review or re-consent."
+   },
+   {
+    "title": "Rerankers: a second-stage model that reorders retrieved results",
+    "body": "In retrieval-augmented generation (RAG), a fast first stage (keyword or vector search) pulls perhaps 50 candidates; a reranker, a slower model that reads the query and each candidate together, then scores and reorders them so the best few go into the prompt.\n\nFor a PM, rerankers are often the cheapest fix for 'the answer was in the documents but the model missed it'. The trade-off is added latency and cost per query. Decide with an evaluation set: compare answer quality and retrieval precision with and without reranking, and set a latency budget."
+   },
+   {
+    "title": "Fine-tuning embedding models for domain-specific search",
+    "body": "General embedding models may treat domain terms (drug names, product codes, legal phrases) as similar when they are not. Fine-tuning the embedding model on pairs of real queries and correct documents teaches it your domain's notion of similarity.\n\nFor a PM, it is a middle path between generic search and a fully custom system. Costs include labelled pairs, retraining and re-embedding the whole corpus each time. Justify it with retrieval metrics on a domain test set, and plan how you will keep the training pairs fresh as content changes."
+   },
+   {
+    "title": "Knowledge distillation: training a small model from a large model's outputs",
+    "body": "Distillation trains a smaller 'student' model to imitate a larger 'teacher' model, using the teacher's answers (and sometimes its probabilities or reasoning) as training data. Many small, cheap models are built this way.\n\nFor a PM, distillation turns an expensive prototype into an affordable production feature: use the big model to define quality, then distil a narrow task into a small model for lower cost and latency. Check the provider's terms, since some forbid using outputs to train competing models, and keep evaluating the student against the teacher."
+   },
+   {
+    "title": "Video understanding: frame sampling and its cost",
+    "body": "Models that accept video usually do not watch every frame; they sample frames at some rate and turn each into image tokens, sometimes with audio transcribed separately. Qwen4-35B-A3B, released this week, accepts video input.\n\nFor a PM, the sampling rate is a cost-quality dial: more frames catch brief events but use more tokens and time. Choose based on the task (a one-second safety incident versus the gist of a lecture), test whether answers cite the right timestamps, and estimate cost per minute of video before pricing a feature."
+   },
+   {
+    "title": "Autoformalisation faithfulness: does the formal statement say what the text says?",
+    "body": "Autoformalisation is using AI to translate natural-language claims (a maths paper, a policy, a contract rule) into a formal language that a computer can check. A proof checker can confirm the formal version is correct, but not that it matches the original meaning.\n\nFor a PM, this gap is the real risk in 'verified by AI' features, as seen in DeepMind's Formal Papers warning about translation errors. Budget for human review of the statements, not just the proofs, and report faithfulness separately from proof success."
+   },
+   {
+    "title": "Cost per completed task versus price per token",
+    "body": "Price per token is what providers list; cost per completed task is what you actually pay, including reasoning tokens, retries, tool calls and failed attempts. A cheaper-per-token model that thinks for longer or fails more often can cost more per task.\n\nFor a PM, cost per successful task is the number to put in a business case and use when choosing models. Measure it on real workloads, report it with the success rate, and recheck it after every model or prompt change."
+   },
+   {
+    "title": "Bundling and unbundling: when an AI feature becomes its own product",
+    "body": "Bundling packages several capabilities together (an assistant inside an office suite); unbundling spins one out as a standalone product. AI features move both ways: chat features get bundled into platforms, while standalone tools carve out single workflows.\n\nFor a PM, the question is where the feature wins. Bundled, it gets distribution but competes for attention and is priced as part of a suite. Standalone, it can charge directly but must win distribution itself. Track attach rate and standalone retention to judge which way to go."
+   },
+   {
+    "title": "Wrapper risk: thin AI products squeezed by model providers and funding",
+    "body": "A 'wrapper' is a product whose main value comes from a third-party model with a thin layer of interface and prompts on top. Its margins depend on someone else's prices, and its features can be copied when the provider ships them.\n\nFor a PM, the defence is owning something the model provider does not: proprietary data, deep workflow integration, distribution or trust in a niche. Rocket's planned shutdown shows how fragile a high-burn app builder can be when funding stalls. Watch gross margin, retention and how dependent you are on one supplier."
+   },
+   {
+    "title": "Long-term holdout groups for AI features",
+    "body": "A holdout is a small share of users kept without a feature (or without all recent AI changes) for months, while everyone else gets them. It measures the cumulative, long-run effect that short A/B tests miss.\n\nFor a PM, holdouts answer the leadership question 'did all this AI work actually move retention or revenue?' The costs are that some users get a worse product and the group must stay clean. Keep it small (for example 1–5%), define the metrics in advance, and review it each quarter."
+   },
+   {
+    "title": "Multi-armed bandits for choosing between prompts or models",
+    "body": "A multi-armed bandit is an experiment that shifts traffic toward better-performing variants while it runs, instead of splitting traffic evenly until the end like a classic A/B test.\n\nFor a PM, bandits suit many variants and fast feedback (several prompt versions, model choices, or onboarding messages) where you care more about earning during the test than about a precise effect estimate. They are weaker for slow outcomes like retention and make clean causal reporting harder. Use A/B tests for big decisions and bandits for ongoing tuning."
+   },
+   {
+    "title": "Guardrail metrics: what must not get worse",
+    "body": "Guardrail metrics are numbers an experiment must not harm, tracked alongside the main success metric: for an AI feature, things like latency, cost per user, complaint rate, safety flags or support contacts.\n\nFor a PM, guardrails stop a 'win' on engagement from shipping with hidden damage. Agree them and their limits before launch, so a regression blocks the rollout automatically rather than starting a debate. Keep the list short, since each extra metric increases the chance of a false alarm."
+   },
+   {
+    "title": "Verification status labels: showing whether AI output has been checked",
+    "body": "A verification label tells users the state of an AI result: unreviewed, checked by a tool, checked by a person, or disputed. It separates 'the model said this' from 'this has been confirmed'.\n\nFor a PM, it is a cheap trust pattern for high-stakes outputs such as research claims, financial figures or legal text, as OpenAI's unverified maths claim shows. Design the states, who can change them and what each allows (for example, export only when verified). Measure how often users act on unverified items."
+   },
+   {
+    "title": "AI-moderated user interviews",
+    "body": "AI-moderated interviews use an AI interviewer to run research sessions by voice or text: asking scripted questions, following up on answers and summarising themes across many participants.\n\nFor a PM, they expand reach and speed (many sessions, many languages, any time zone) but lose some depth, rapport and the ability to notice what is not said. Use them for breadth and screening, keep human interviews for deep discovery, and check AI summaries against raw transcripts. Tell participants they are talking to an AI and get consent for recording."
+   },
+   {
+    "title": "Unified Payments Interface (UPI) mandates and AI agents paying on a user's behalf in India",
+    "body": "UPI already supports mandates, where a user pre-authorises recurring or future debits within limits. Agent payments extend the idea: a user lets an AI agent pay within set caps and categories.\n\nFor a PM in India, the design questions are spending limits, which payments need a fresh confirmation, how the user sees what the agent spent, and who handles disputes. Follow Reserve Bank of India and National Payments Corporation of India (NPCI) rules for authentication. Track mandate completion, disputes per thousand payments and revocations."
+   },
+   {
+    "title": "Verifiable parental consent for children's data under India's Digital Personal Data Protection (DPDP) Act",
+    "body": "The DPDP Act requires verifiable consent from a parent or lawful guardian before processing a child's personal data, and restricts tracking, behavioural monitoring and targeted advertising aimed at children.\n\nFor a PM building AI tutors, companions or consumer apps used by teenagers in India, this shapes onboarding (age checks and parent verification), data retention and personalisation. The trade-off is friction versus compliance; design a parent flow that is quick but robust, and avoid using children's chats for training without a clear legal basis."
+   },
+   {
+    "title": "Creator compensation models for AI-generated content",
+    "body": "Platforms that pay creators from a shared pool must decide how AI-generated work shares in it: equally, at a discount, or not at all. YouTube's move to exclude fully AI-generated tracks from subscription payouts is one answer.\n\nFor a PM, the choice affects creator trust, supply of content and fraud (mass uploads of cheap AI content to farm payouts). It needs reliable detection or disclosure, an appeals route and clear definitions of 'fully AI' versus 'AI-assisted'. Track payout share to human creators and disputed classifications."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Automated containment: revoking credentials and isolating systems at machine speed",
+   "body": "Automated containment means that when a detection fires, software immediately revokes tokens, disables an account or application identity, or cuts a machine off the network, without waiting for an analyst. The FBI's 5 December warning about AI-automated intrusions recommends exactly this.\n\nFor a PM, the trade-off is speed versus false lock-outs: revoke too eagerly and you break legitimate users, integrations and agents. Decide which signals justify automatic action, which need one-click human approval, and how to restore access fast. Track time from detection to containment alongside the false-containment rate."
+  },
+  "india": [
+   {
+    "text": "Update: Inc42 ran an analysis on 6 December ('Rocket Crash: Reality Check For India's AI Dream') on Accel-backed vibe-coding startup Rocket (formerly DhiWise), which tells users it will shut down on 31 December after a planned funding round fell through. Users must export code, data and custom domains before then.",
+    "url": "https://inc42.com/buzz/accel-backed-vibe-coding-startup-rocket-to-shut-down-on-december-31/"
+   }
+  ],
+  "question": {
+   "q": "The FBI says attackers now use AI agents to automate intrusions. You are the PM for an identity and access product used by mid-size companies. What would you build in the next two quarters, and how would you measure success?",
+   "framing": "Clarify the users (security admins, IT teams) and the threat: machine-speed credential stuffing and take-over of application and agent identities. Goal: shrink time from detection to containment without breaking legitimate access.",
+   "tradeoff": "Automatic revocation and isolation stop attacks fast but cause false lock-outs of real users, integrations and AI agents. Propose tiered responses: automatic action for high-confidence signals, one-click approval for medium, and fast self-service recovery.",
+   "metric": "North star: median time from detection to containment. Guardrails: false-containment rate, time to restore wrongly revoked access, and admin alert volume. Recommend starting with an inventory of non-human identities plus automated revoke playbooks."
+  },
+  "alsoNotable": [
+   {
+    "text": "Google DeepMind reportedly published 'Formal Papers', AI-generated Lean 4 formalisations of about 28,000 published maths and computer-science papers, warning that mistakes are expected; reports say about 4% include a refuted-results section. Figures come from secondary reports, not checked against the GitHub README.",
+    "url": "https://vibemathlab.com/news/deepmind-formal-papers-lean-library-2026-12"
+   },
+   {
+    "text": "YouTube says it is rolling out a change that excludes fully AI-generated tracks from music subscription payouts, so more of what subscribers pay goes to human artists, and is labelling AI-assisted songs (announced 4 December).",
+    "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "ChatGPT",
+    "category": "General AI assistants",
+    "url": "https://chatgpt.com",
+    "what": "OpenAI's general-purpose AI assistant for chat, writing, analysis, search and file work.",
+    "does": "Lets a PM draft, critique and rework documents, analyse uploaded data and research a market in one place.",
+    "examples": [
+     "Turn rough interview notes into a problem statement and three hypotheses",
+     "Upload a usage CSV and ask for a cohort breakdown with a chart",
+     "Role-play a sceptical engineering lead to stress-test a spec"
+    ],
+    "pricing": "Free plan; Go about ₹399/month and Plus about ₹1,999/month in India (may change)"
+   },
+   {
+    "name": "Miro",
+    "category": "Design and ideation",
+    "url": "https://miro.com",
+    "what": "An online whiteboard with built-in AI that clusters notes, generates diagrams and drafts prototypes on the canvas.",
+    "does": "Speeds up workshops and synthesis: a PM can turn sticky notes into themes, user flows or a first prototype in the same board the team uses.",
+    "examples": [
+     "Cluster 200 sticky notes from a discovery workshop into themes",
+     "Generate a user-flow diagram from a written feature description",
+     "Draft a quick clickable prototype screen to discuss with design"
+    ],
+    "pricing": "Free plan with a small monthly AI credit allowance; paid plans add more credits (may change)"
+   },
+   {
+    "name": "Napkin AI",
+    "category": "Presentations and communication",
+    "url": "https://www.napkin.ai",
+    "what": "A tool that turns written text into diagrams, flowcharts and infographics.",
+    "does": "Helps a PM make strategy docs and updates easier to scan by converting paragraphs into clear visuals that can be edited and exported.",
+    "examples": [
+     "Turn a strategy memo's key argument into a one-slide framework",
+     "Convert a launch plan into a timeline graphic",
+     "Visualise a metric tree for a stakeholder update"
+    ],
+    "pricing": "Free plan with weekly AI credits (exports may carry Napkin branding); paid plans available (may change)"
+   },
+   {
+    "name": "Hotjar",
+    "category": "Usability testing",
+    "url": "https://www.hotjar.com",
+    "what": "A behaviour analytics tool (now part of Contentsquare) with heatmaps, session recordings, on-site surveys and feedback widgets.",
+    "does": "Shows a PM where users click, scroll and get stuck, and lets them ask in-context questions on the page.",
+    "examples": [
+     "Watch recordings of users who abandoned a sign-up form",
+     "Compare heatmaps before and after a pricing-page redesign",
+     "Run a one-question exit survey on a new AI feature page"
+    ],
+    "pricing": "Free plan with limited daily sessions; paid plans from about $40/month (may change)"
+   },
+   {
+    "name": "Statsig",
+    "category": "Analytics and experimentation",
+    "url": "https://www.statsig.com",
+    "what": "A platform for feature flags, A/B testing and product analytics.",
+    "does": "Lets a PM roll out features gradually, run experiments with guardrail metrics and read results without building their own statistics pipeline.",
+    "examples": [
+     "Roll out a new AI summary feature to 10% of users behind a flag",
+     "Run an A/B test of two prompts with latency and cost as guardrails",
+     "Keep a long-term holdout to measure the cumulative effect of AI features"
+    ],
+    "pricing": "Free Developer tier; Pro from $150/month (may change)"
+   },
+   {
+    "name": "Atlassian Rovo",
+    "category": "Specs and docs",
+    "url": "https://www.atlassian.com/software/rovo",
+    "what": "Atlassian's AI layer across Jira and Confluence: search, chat and agents grounded in a team's own work.",
+    "does": "Helps a PM find and summarise past decisions, draft Confluence pages and connect specs to Jira work without leaving those tools.",
+    "examples": [
+     "Ask what was decided about a feature across old Confluence pages and tickets",
+     "Draft a product requirements page from a Jira epic",
+     "Summarise open bugs linked to an upcoming launch"
+    ],
+    "pricing": "Included in paid Jira and Confluence plans with monthly Rovo credits; extra use billed (may change)"
+   },
+   {
+    "name": "Fathom",
+    "category": "Meetings and notes",
+    "url": "https://www.fathom.ai",
+    "what": "An AI meeting notetaker for Zoom, Google Meet and Microsoft Teams.",
+    "does": "Records and transcribes calls, then produces summaries and action items so a PM can stay present in customer and team meetings.",
+    "examples": [
+     "Capture action items from a sprint review automatically",
+     "Share a summary of a customer call with engineering",
+     "Search past calls for every mention of a competitor"
+    ],
+    "pricing": "Free plan with unlimited recording and limited advanced summaries; paid plans from about $15–20 per user/month (may change)"
+   },
+   {
+    "name": "n8n",
+    "category": "Automation and agents",
+    "url": "https://n8n.io",
+    "what": "A workflow automation platform with AI agent nodes that can be self-hosted or used in the cloud.",
+    "does": "Lets a PM connect tools and build small AI workflows, such as routing and summarising feedback, without a full engineering project.",
+    "examples": [
+     "Send new app-store reviews to an AI step that tags them and posts to Slack",
+     "Build a weekly digest of support tickets about a feature",
+     "Prototype an internal agent that answers questions from a product FAQ"
+    ],
+    "pricing": "Self-hosted Community Edition free; cloud plans from about €20/month (may change)"
+   },
+   {
+    "name": "GitHub Copilot",
+    "category": "Building and coding",
+    "url": "https://github.com/features/copilot",
+    "what": "GitHub's AI coding assistant, available in editors and on GitHub.",
+    "does": "Helps a technical PM read unfamiliar code, write small scripts and prototypes, and understand what a pull request changes.",
+    "examples": [
+     "Ask Copilot to explain how a feature flag is wired in the codebase",
+     "Write a quick script to pull metrics from an API",
+     "Summarise what a large pull request changes before a launch review"
+    ],
+    "pricing": "Free tier with limited use; Pro $10/month (may change)"
+   },
+   {
+    "name": "Enterpret",
+    "category": "Feedback and roadmapping",
+    "url": "https://www.enterpret.com",
+    "what": "An AI platform that unifies customer feedback from support, reviews, surveys and calls into one taxonomy.",
+    "does": "Helps a PM quantify which problems customers raise most and link themes to revenue or segments when prioritising the roadmap.",
+    "examples": [
+     "See the top complaint themes after a release, with volume trends",
+     "Find every piece of feedback about a competitor feature",
+     "Back a roadmap proposal with counts of affected enterprise accounts"
+    ],
+    "pricing": "Custom pricing by data volume and integrations (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy blocked these hosts); items written from web search results. Light weekend news day: some items published 4–5 December were included because no earlier digest covered them."
+   ],
+   "singleSource": [
+    "Apple AI agent App Store (one reporter, Bloomberg's Mark Gurman; Apple has not confirmed)",
+    "Google DeepMind Formal Papers counts (secondary reports only)"
+   ]
+  },
+  "createdAt": "2026-12-07T01:50:00Z"
+ },
+ {
   "date": "2026-12-06",
   "subject": "AI PM Digest – Sun, 06 Dec 2026 – AI labs restrict crypto-flaw findings",
   "headline": "AI labs restrict access to cryptography findings",
