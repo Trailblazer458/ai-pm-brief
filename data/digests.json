@@ -1,5 +1,380 @@
 [
  {
+  "date": "2026-12-08",
+  "subject": "AI PM Digest – Tue, 08 Dec 2026 – Rivals team up on agent context",
+  "headline": "Nvidia, OpenAI, Microsoft and Notion team up on portable agent context",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Nvidia, OpenAI, Microsoft and Notion form an 'Interoperable Context' group so users can carry their context across artificial intelligence (AI) agents",
+    "what": "Bloomberg reported on 7 December that the four companies, in an effort started by Notion, published a joint letter (at interoperable-context.org) committing to expand support for standards that let knowledge bases, reusable skills and instructions move between AI agents. Reports say it builds on existing standards such as the Model Context Protocol (MCP), AGENTS.md and Agent Skills; coverage conflicts on whether memories are included, and governance is not yet described.",
+    "why": "If context becomes portable, switching costs drop and the moat moves from 'we hold your data' to 'we use your context best'. Product managers (PMs) for agent and workspace products need a view on what context to export and import, and how to keep it secure.",
+    "take": "Interview take: portability standards turn context from a lock-in asset into a quality contest, so differentiation shifts to how well a product uses shared context.",
+    "url": "https://www.techmeme.com/261207/p47",
+    "source": "Bloomberg (via Techmeme); also MLQ.ai, Techstrong.ai"
+   },
+   {
+    "title": "Update: the US National Security Agency (NSA) weighs restrictions on AI-powered cryptography research; Google, OpenAI and Anthropic have paused such work",
+    "what": "Reuters reported late on 6 December, citing two sources, that the NSA asked the three labs to pause AI cryptography research while it considers rules such as security clearances for this work and a first look at significant findings; Anthropic's pause reportedly began in October and Google's in November. Coverage continued on 7 December; the NSA, Anthropic and Google did not comment to Reuters.",
+    "why": "This is the first sign that governments may gate specific research areas inside AI labs, not just model releases. PMs at labs and security-heavy products may face clearance rules, review delays and restrictions on what a model is allowed to do.",
+    "take": "Interview take: capability-specific controls (one domain gated, the rest free) are becoming a real policy tool, and products need a plan to switch off one capability without breaking others.",
+    "url": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html",
+    "source": "Reuters (via CNBC); also The Block, Decrypt, The Next Web"
+   },
+   {
+    "title": "OpenAI chief scientist Jakub Pachocki proposes an enforceable, industry-wide 'stopping point' for pretraining, measured by perplexity",
+    "what": "In a 7 December MIT Technology Review interview, Pachocki argued that labs need a shared limit on how capable models become and proposed internal pretraining perplexity scores (how uncertain a model is when predicting the next token) as the yardstick. Write-ups say it is unresolved how the threshold would be chosen, who would audit it, and what happens after a breach.",
+    "why": "A capability cap tied to a training metric could change release cadence and push more progress into post-training and product work. PMs who plan around 'the next model will fix it' should watch whether labs adopt shared limits.",
+    "take": "Interview take: a single metric is easy to verify but easy to game; strong answers discuss pairing it with capability evaluations.",
+    "url": "https://thenextweb.com/news/jakub-pachocki-stopping-point-mit-technology-review",
+    "source": "MIT Technology Review (via The Next Web); also Techmeme, MLQ.ai"
+   },
+   {
+    "title": "California lawmakers introduce the Assure Act, which would put state auditors inside large AI companies and allow emergency halts of model training",
+    "what": "The Wall Street Journal reported on 7 December that the bill would embed auditors in major AI developers and give state officials emergency powers to halt model training; reports name Assemblywoman Rebecca Bauer-Kahan as author. The bill text was not yet public and no votes have taken place.",
+    "why": "If passed, labs would carry a new operational risk: a regulator-ordered pause. PMs building on frontier models would want contingency plans and multi-model options.",
+    "take": "Interview take: regulation is moving from disclosure to direct intervention; mention business continuity when discussing model dependency.",
+    "url": "https://www.techmeme.com/261207/p52",
+    "source": "Wall Street Journal (via Techmeme); also AI Affairs, Chip Dispatch"
+   },
+   {
+    "title": "Update: Dario Amodei says Anthropic would back a global, verifiable pause in AI development only if China joins, and rejects a unilateral United States (US) pause",
+    "what": "In a 7 December post on X, the Anthropic chief executive said neither Anthropic nor the US AI industry should pause alone, but a truly global, verifiable pause including China would be worth doing, while calling that outcome very unlikely. His fallback plan is strong regulation in democracies plus chip export controls and crackdowns on unauthorised distillation.",
+    "why": "Frontier lab leaders are publicly debating pacing, which signals possible slower or more conditional releases. PMs should treat model roadmaps as less predictable than in past years.",
+    "take": "Interview take: know the difference between unilateral pauses, verifiable global pauses and pacing through regulation.",
+    "url": "https://thenextweb.com/news/amodei-global-ai-pause-only-if-china-joins",
+    "source": "The Next Web; Dario Amodei on X; Unite.AI; Techmeme"
+   },
+   {
+    "title": "Major Claude outage hits Claude.ai, the application programming interface (API) and Claude Code on Monday; Anthropic shares fall about 7.5%",
+    "what": "Anthropic investigated a major outage early on 7 December that affected Claude.ai, its API, Claude Code and Claude Cowork; it later said it had identified the cause and most models had recovered, without naming the cause. Benzinga tied a roughly 7.5% fall in Anthropic shares that day to the disruption and cited Reuters saying the issue was fixed.",
+    "why": "Every AI feature built on one provider inherits that provider's downtime. PMs need fallback models, graceful degradation and clear customer communication plans.",
+    "take": "Interview take: reliability is a product feature; describe what your product does when the model is unavailable.",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63921195/anthropic-stock-falls-monday-whats-happening",
+    "source": "Benzinga; also IBTimes Australia, TokenPost, Crypto Briefing"
+   },
+   {
+    "title": "JPMorgan Chase is reportedly in talks with AI companies to let agents use customers' Chase cards for purchases (single source)",
+    "what": "The Information reported on 7 December that JPMorgan Chase is discussing integrations that would let AI agents make purchases with customers' Chase cards. In November the Wall Street Journal had reported that the bank was blocking agents that were given card numbers directly.",
+    "why": "A move from blocking to sanctioned integrations would show banks prefer controlled, tokenised agent payments over shared card numbers. PMs building agentic checkout should design for bank-approved credentials, not stored card details.",
+    "take": "Interview take: agentic commerce depends on payment rails trusting the agent; integrations beat workarounds.",
+    "url": "https://www.techmeme.com/261207/p50",
+    "source": "The Information (via Techmeme)"
+   },
+   {
+    "title": "WPP raises its 2026 global advertising growth forecast to 11% and expects AI search ads to grow from $9.8 billion in 2026 to $22.9 billion in 2027 (single source)",
+    "what": "The Wall Street Journal reported on 7 December that WPP lifted its 2026 forecast from 8.9% (June) to 11% and projected strong growth in advertising placed inside AI search. Earlier WPP Media forecasts used different AI-search figures, so treat the exact numbers with care.",
+    "why": "Advertising is becoming a serious business model for AI assistants and answer engines. PMs should weigh ad revenue against user trust and answer quality.",
+    "take": "Interview take: if asked how an AI assistant should monetise, discuss ads versus subscriptions and how to keep answers trustworthy.",
+    "url": "https://www.techmeme.com/261207/p32",
+    "source": "Wall Street Journal (via Techmeme)"
+   },
+   {
+    "title": "Asset managers are hiring specialists to rebuild their websites so AI tools recommend their investment products (single source)",
+    "what": "The Financial Times reported on 7 December that fund managers are revamping their websites to improve the chances that AI assistants recommend their products to users.",
+    "why": "Optimising for AI answers is spreading to regulated industries. PMs should treat AI assistants as a distribution channel with their own content and data requirements.",
+    "take": "Interview take: when discussing acquisition channels, include AI answer engines alongside search and social.",
+    "url": "https://www.techmeme.com/261207/p20",
+    "source": "Financial Times (via Techmeme)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "OpenEuroLLM released Prelude 9B on 7 December, a text-only foundation model trained on Europe's Leonardo supercomputer with data across 35 languages; model files, training data, code, intermediate checkpoints, logs and evaluation results are released under the Apache 2.0 licence (reported by release trackers; single source).",
+    "url": "https://www.nocode.mba/ai-release-tracker/2026/12"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Toat",
+    "what": "An AI assistant that runs on its own phone line and handles tasks so you do not have to use your device; it was among the most-voted AI launches on Product Hunt on 7 December (134 votes in one digest; single source).",
+    "test": "Ten-minute test: give it one small real errand by phone or message (for example, 'find two dinner slots for Friday and text me options'), then note how many follow-up questions it needed and whether it confirmed before acting.",
+    "url": "https://github.com/duanyytop/agents-radar/issues/4652"
+   }
+  ],
+  "tool": {
+   "name": "Toat",
+   "what": "An AI assistant that runs on its own phone line and handles tasks so you do not have to use your device; it was among the most-voted AI launches on Product Hunt on 7 December (134 votes in one digest; single source).",
+   "test": "Ten-minute test: give it one small real errand by phone or message (for example, 'find two dinner slots for Friday and text me options'), then note how many follow-up questions it needed and whether it confirmed before acting.",
+   "url": "https://github.com/duanyytop/agents-radar/issues/4652"
+  },
+  "concepts": [
+   {
+    "title": "Interoperable context: open standards for moving knowledge, skills and instructions between AI agents",
+    "body": "Interoperable context means agreed formats so the things an agent knows about your work (knowledge bases, reusable skills, standing instructions) can be read by a different agent or product. Today's Nvidia, OpenAI, Microsoft and Notion group builds on standards such as the Model Context Protocol (MCP) and AGENTS.md.\n\nFor a product manager (PM), this is a strategy and design decision. Supporting import lowers the cost of switching to your product; supporting export builds trust but lowers lock-in. Decide which context types to make portable, how permissions travel with them, and measure whether imported context actually improves first-week task success."
+   },
+   {
+    "title": "Context provenance: tracking where each piece of agent context came from",
+    "body": "Context provenance is a record of the source of every item an agent uses: which app, which document, who wrote it and when. When context flows between products, provenance lets the agent and the user judge how far to trust it.\n\nFor a PM, provenance supports debugging ('why did the agent do that?'), security (spotting injected or tampered instructions) and compliance. Build it into the data model early; adding it after context starts arriving from partners is much harder. A useful metric is the share of agent actions whose supporting context can be traced to a source."
+   },
+   {
+    "title": "Network tokenisation of payment cards for AI agents",
+    "body": "Network tokenisation replaces a real card number with a token issued by the card network or bank, limited to a specific merchant, device or agent. If the token leaks, it cannot be reused elsewhere, and the bank can revoke it without cancelling the card.\n\nFor a PM building agentic checkout, tokens are the bank-approved alternative to asking users to paste card numbers into an agent, which some banks block. Today's report that JPMorgan Chase is discussing card integrations for agents points this way. Trade-offs include integration effort per network and issuer, versus higher approval rates and user trust."
+   },
+   {
+    "title": "Context freshness: expiring stale instructions and knowledge in agent context",
+    "body": "Context freshness is about making sure the instructions and facts an agent relies on are still current. Saved context ages: a pricing rule changes, a team member leaves, a project ends, yet the agent keeps using the old note.\n\nFor a PM, stale context produces confident but wrong actions that are hard to trace. Options include expiry dates on context items, 'last confirmed' timestamps and periodic prompts asking owners to review. Portable context across products makes this harder, because an item may be copied into several places. Track the share of agent errors caused by outdated context."
+   },
+   {
+    "title": "Fully open models: releasing training data, code and checkpoints, not just weights",
+    "body": "A 'fully open' model release includes the training data, training code, intermediate checkpoints and evaluation logs, not only the final weights. Today's Prelude 9B release from OpenEuroLLM is described this way. Most 'open-weight' models release only the weights and a licence.\n\nFor a PM, full openness matters when you must audit what a model learned from, reproduce results, or satisfy regulators and public-sector buyers. The trade-off is that fully open models are often smaller and behind the frontier in capability. Choose them when transparency and control are the requirement, not peak benchmark scores."
+   },
+   {
+    "title": "Pretraining loss curves: how labs track progress during a training run",
+    "body": "During pretraining, labs track the model's loss (how wrong its next-token predictions are) on held-out text. The curve usually falls quickly at first and then more slowly; perplexity is a transformed version of the same loss. Today's proposal from OpenAI's chief scientist would turn a value on this curve into a shared stopping point.\n\nFor a PM, a lower loss generally means a more capable base model, but it does not show which product-relevant skills improved. That is why launch decisions rest on task evaluations, not loss alone. Ask model teams which evaluations moved, not just how far loss fell."
+   },
+   {
+    "title": "Sensitive-research gating: security clearances and government pre-review of AI findings",
+    "body": "Sensitive-research gating means limiting who can work on, or see, certain kinds of AI research, for example by requiring security clearances or giving a government agency an early look at significant findings. The reported United States National Security Agency (NSA) proposals for AI cryptography research are an example.\n\nFor a PM, gating can restrict hiring for some teams, delay publication or features, and require separate access controls inside the product. Plan for one capability being restricted while the rest of the model stays available, and keep a clear record of which features depend on a gated domain."
+   },
+   {
+    "title": "Deskilling: protecting user expertise when AI does the work",
+    "body": "Deskilling is the gradual loss of a person's own skill when an AI tool performs the task for them. Today's Financial Times report on clinicians raises exactly this concern, and it applies equally to coding, writing and analysis.\n\nFor a PM, deskilling is a long-term risk to users and to the product: if people can no longer check the AI's output, errors go unnoticed. Design choices include showing reasoning, asking users to confirm key steps, and offering a 'do it with me' mode. Track how often users catch and correct AI mistakes over time."
+   },
+   {
+    "title": "Compute thresholds as a regulatory trigger",
+    "body": "Many AI rules apply only to models trained with more than a set amount of computing power, measured in floating-point operations (FLOPs), or to companies above a revenue level. These thresholds decide who must run safety tests, file reports or accept audits. Reports say California's new Assure Act would lower existing thresholds.\n\nFor a PM, thresholds determine whether your model or vendor falls under a law, and lowered thresholds can pull in smaller companies. When choosing a model or planning your own training run, check which side of each threshold you sit on and what obligations follow."
+   },
+   {
+    "title": "Emergency halt powers: planning for a regulator-ordered model suspension",
+    "body": "An emergency halt power lets a regulator order a company to stop training, using or releasing an AI model when a serious safety concern arises. California's proposed Assure Act would give state officials such powers.\n\nFor a PM, this is a business-continuity risk similar to a long outage. If your feature depends on one model and that model is suspended, what happens? Mitigations include tested fallback models, the ability to switch features off cleanly, and contract terms with providers on notice periods. Add 'regulatory suspension' to your risk register alongside outages and price changes."
+   },
+   {
+    "title": "Standards consortia as competitive strategy",
+    "body": "A standards consortium is a group of companies that agree on shared technical formats, such as today's Interoperable Context group. Companies join to shape the standard, grow the overall market and avoid being locked out by a rival's format.\n\nFor a PM, the decision is whether to join, follow or ignore. Joining early gives influence and credibility but commits engineering effort and may help competitors. Following later is cheaper but leaves you implementing rules others wrote. Watch who is missing from a consortium; absences often signal competing standards and future fragmentation."
+   },
+   {
+    "title": "Data gravity: why accumulated user context can become a moat, and what portability does to it",
+    "body": "Data gravity is the idea that the more data and context a user builds up in a product, the harder it is to leave, because that history would be lost. For AI products, saved instructions, memories and files make the assistant more useful over time.\n\nFor a PM, portability standards weaken this kind of moat. If users can take their context with them, retention must come from product quality: better results from the same context, better workflows and trust. Track retention among users who imported context from elsewhere, compared with users who started fresh."
+   },
+   {
+    "title": "Measuring context reuse: does stored context actually improve task success?",
+    "body": "Context reuse measures how often saved context (instructions, memories, knowledge files) is actually used by the agent, and whether it improves outcomes. Saving context is easy; showing that it helps is harder.\n\nFor a PM, useful measures include the share of sessions where stored context was retrieved, task success with versus without that context, and the rate at which users correct context-driven mistakes. Run holdouts where some users' stored context is not used. If reuse is low or does not raise success, the memory feature is adding cost and risk without value."
+   },
+   {
+    "title": "Appropriate-reliance metrics: measuring whether users trust AI the right amount",
+    "body": "Appropriate reliance means users accept AI output when it is right and catch it when it is wrong. Overreliance (accepting errors) and underreliance (ignoring good output) both reduce value.\n\nFor a PM, measure it by sampling cases where the correct answer is known: how often users accepted wrong outputs, and how often they rejected or redid correct ones. Pair this with confidence signals in the interface and test whether they move the numbers. This turns 'trust' from a vague goal into a metric that design and model changes can be tested against."
+   },
+   {
+    "title": "Graceful degradation: keeping a product useful when the model provider is down",
+    "body": "Graceful degradation means a product keeps working in a reduced way when one part fails, instead of breaking completely. For AI features, that could mean switching to a smaller backup model, showing cached results or letting users continue manually. Monday's major Claude outage is a reminder that this happens.\n\nFor a PM, decide in advance which features need a fallback and what the reduced experience looks like. Test it regularly, since untested fallbacks often fail. Measure the share of user sessions that completed their task during a provider incident."
+   },
+   {
+    "title": "Incident communication for AI products: status pages and in-product notices",
+    "body": "Incident communication is how you tell users something is broken and what to expect: a public status page, an in-product banner and follow-up notes after the fix. For AI products, incidents include outages and also quality drops, such as a model producing worse answers.\n\nFor a PM, clear, early, honest messages reduce support tickets and protect trust. Agree templates and owners before an incident, decide when a quality problem counts as an incident, and publish a short post-incident summary. Track time from detection to first customer message."
+   },
+   {
+    "title": "Context controls: letting users see and edit what an agent knows about them",
+    "body": "Context controls are interface features that show users the instructions, memories and files an agent is using, and let them edit, pause or delete items. They turn a hidden store of context into something users can inspect.\n\nFor a PM, these controls support trust, privacy law compliance and debugging by users themselves. As context starts moving between products, users will also want to see where each item came from. Measure usage of the controls and whether users who edit their context report better results, but avoid burying the controls deep in settings."
+   },
+   {
+    "title": "Global capability centres (GCCs) and the AI skills India's employers now ask for",
+    "body": "Global capability centres are offshore units that multinational companies run in India for technology, operations and research. They are a large source of AI jobs, and their job ads show which skills are in demand; Analytics India Magazine reports that agent skills overtook generative AI as the most-named AI skill in 2026.\n\nFor a PM candidate in India, GCCs are a major employer of AI product roles, often building internal tools for global users. Interview stories about agents, the Model Context Protocol (MCP) and AI governance match current demand better than generic machine-learning experience."
+   },
+   {
+    "title": "Reliability as a competitive feature in AI vendor selection",
+    "body": "When companies choose an AI model provider, reliability (uptime, consistent latency and stable quality) is increasingly weighed alongside price and capability. Outages such as Monday's Claude incident make this concrete for buyers.\n\nFor a PM choosing a vendor, ask for historical uptime, incident reports, service-level commitments and how quality changes are announced. For a PM at a provider, reliability can justify higher prices and win enterprise deals. A practical approach is to compare cost per successful task, including failed and retried calls, rather than list price alone."
+   },
+   {
+    "title": "Dense versus mixture-of-experts models: choosing for latency and hosting",
+    "body": "A dense model uses all its parameters for every token, while a mixture-of-experts (MoE) model activates only some 'expert' parts per token. Small dense models such as the 9-billion-parameter Prelude are simple to host; MoE models can offer more capability per unit of compute but need more memory to hold all experts.\n\nFor a PM, the choice affects hosting cost, latency and where the model can run. Dense small models suit on-device or low-memory deployments; MoE models suit high-volume cloud serving. Ask engineering for cost and latency at your real traffic, not just benchmark scores."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Interoperable context: open standards for moving knowledge, skills and instructions between AI agents",
+   "body": "Interoperable context means agreed formats so the things an agent knows about your work (knowledge bases, reusable skills, standing instructions) can be read by a different agent or product. Today's Nvidia, OpenAI, Microsoft and Notion group builds on standards such as the Model Context Protocol (MCP) and AGENTS.md.\n\nFor a product manager (PM), this is a strategy and design decision. Supporting import lowers the cost of switching to your product; supporting export builds trust but lowers lock-in. Decide which context types to make portable, how permissions travel with them, and measure whether imported context actually improves first-week task success."
+  },
+  "india": [
+   {
+    "text": "Inc42 reported on 7 December, citing a report, that HCLTech is in talks to launch a $500 million fund to invest in artificial intelligence and deep-technology startups; HCLTech has already invested $150 million in Sarvam AI (single source).",
+    "url": "https://inc42.com/buzz/hcltech-plans-500-mn-fund-for-ai-deeptech-startups-report/"
+   },
+   {
+    "text": "Analytics India Magazine (AIM) found that 'agents' overtook generative AI as the most-named AI skill in job ads from India's global capability centres (GCCs) in 2026, with Model Context Protocol (MCP) and AI governance mentions doubling and classic deep learning slipping (single source).",
+    "url": "https://analyticsindiamag.com/"
+   }
+  ],
+  "question": {
+   "q": "You are the product manager for a workspace app that has just joined an industry standard letting users move their agent context (knowledge, skills and instructions) to other AI products. What should you make portable, and how will you know it worked?",
+   "framing": "Clarify goals: grow adoption by lowering the cost of switching in, while keeping users who could now leave more easily. Segment context types (knowledge bases, skills, instructions, memories) by user value, sensitivity and ease of export, and start with low-risk, high-value types.",
+   "tradeoff": "Openness versus lock-in and security: exporting context builds trust and helps the ecosystem but weakens the data-gravity moat, and importing context from other apps raises prompt-injection and provenance risks. Mitigate with permission scopes, provenance labels and review before imported instructions take effect.",
+   "metric": "Primary: task success in the first two weeks for users who imported context versus those who started fresh. Guardrails: net churn to competitors, security incidents from imported context, and support tickets. Recommendation: ship import first with provenance labels, then export, and review churn monthly."
+  },
+  "alsoNotable": [
+   {
+    "text": "A LessWrong analysis ('Quantifying the mathocalypse') counts 32 of the 100 most-studied open maths problems as resolved in about six months, more than in 1992–2025 combined; the count is the author's own and unverified.",
+    "url": "https://www.lesswrong.com/posts/SXH88HHG4kcSdAe3J/quantifying-the-mathocalypse"
+   },
+   {
+    "text": "Financial Times: healthcare's adoption of AI raises questions about clinical accountability and the deskilling of doctors and nurses who rely on it.",
+    "url": "https://www.techmeme.com/261207/p23"
+   },
+   {
+    "text": "New York Times: Amazon, eBay, Target, Walmart and Macy's have restricted or removed some AI toys ahead of the holidays, but sellers can bypass bans by rebranding products.",
+    "url": "https://www.techmeme.com/261207/p28"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Marvin (HeyMarvin)",
+    "category": "Customer research",
+    "url": "https://heymarvin.com",
+    "what": "An AI-powered research repository for storing, analysing and sharing customer interviews and feedback.",
+    "does": "It transcribes and tags interviews, groups insights into themes and lets you ask questions across your research; listings also describe an AI-moderated interviewer and notetaker.",
+    "examples": [
+     "Upload 10 customer interview recordings and ask which pain points appear most often",
+     "Search all past research for evidence before writing a product requirements document",
+     "Share a highlight reel of user quotes with engineering before a planning meeting"
+    ],
+    "pricing": "Free tier with limited uploads; paid plans quoted on request (may change)"
+   },
+   {
+    "name": "Magic Patterns",
+    "category": "Prototyping",
+    "url": "https://www.magicpatterns.com",
+    "what": "An AI tool that generates interactive user interface prototypes from text prompts or screenshots.",
+    "does": "It lets a PM turn a feature idea into a clickable prototype quickly, edit it by chatting and share it for feedback before design or engineering time is spent.",
+    "examples": [
+     "Turn a one-paragraph feature idea into a clickable prototype for a stakeholder review",
+     "Recreate a competitor's screen from a screenshot and test a variation of it",
+     "Produce three layout options for a settings page to test with users"
+    ],
+    "pricing": "Paid plans from about $17–20 per month; free tier reported with limited credits (may change)"
+   },
+   {
+    "name": "Google Stitch",
+    "category": "Design",
+    "url": "https://stitch.withgoogle.com",
+    "what": "A Google Labs tool that generates user interface designs and front-end code from text, sketches or screenshots.",
+    "does": "It helps a PM explore screen designs from a description or rough sketch, generate several screens at once and export to Figma or code for the design team to refine.",
+    "examples": [
+     "Turn a whiteboard sketch photo into a high-fidelity mobile screen",
+     "Generate a full onboarding flow from a written description to discuss with design",
+     "Save design rules in a DESIGN.md file so new screens stay consistent"
+    ],
+    "pricing": "Free Google Labs tool, per third-party reviews (may change)"
+   },
+   {
+    "name": "Heap",
+    "category": "Analytics",
+    "url": "https://heap.io",
+    "what": "A product analytics platform (part of Contentsquare) that automatically captures user interactions, with an AI assistant called CoPilot.",
+    "does": "It lets a PM analyse funnels, retention and feature usage without asking engineers to add tracking first, and ask analytics questions in plain language.",
+    "examples": [
+     "Ask CoPilot which step of the sign-up funnel loses the most users this month",
+     "Compare retention of users who used a new AI feature against those who did not",
+     "Retroactively analyse a button nobody remembered to track before launch"
+    ],
+    "pricing": "14-day free trial; paid plans priced on request (may change)"
+   },
+   {
+    "name": "Unwrap.ai",
+    "category": "Feedback analysis",
+    "url": "https://unwrap.ai",
+    "what": "An AI platform that gathers and analyses customer feedback from surveys, reviews, support tickets and social media.",
+    "does": "It groups feedback into themes, tracks sentiment and alerts the team to rising issues, so a PM can prioritise using evidence rather than anecdotes.",
+    "examples": [
+     "Find the top five complaints in app-store reviews after a release",
+     "Get an alert when a new issue suddenly spikes in support tickets",
+     "Quantify how many customers asked for a feature before it enters the roadmap"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "Read AI",
+    "category": "Meetings and notes",
+    "url": "https://www.read.ai",
+    "what": "An AI meeting assistant that records, transcribes and summarises meetings and lets you search across them.",
+    "does": "It produces summaries and action items from calls and lets a PM ask questions across past meetings, emails and messages.",
+    "examples": [
+     "Get action items from a sprint review without taking notes",
+     "Search all customer calls from last month for mentions of pricing",
+     "Send a summary to stakeholders who missed a decision meeting"
+    ],
+    "pricing": "Free plan with 5 meetings per month; Pro from about $15 per user per month billed annually (may change)"
+   },
+   {
+    "name": "Lyssna",
+    "category": "Usability testing",
+    "url": "https://www.lyssna.com",
+    "what": "A remote user research platform (formerly UsabilityHub) for usability tests, first-click tests, preference tests and surveys.",
+    "does": "It lets a PM test designs and copy with real users quickly, recruit from a participant panel and use AI summaries to read results faster.",
+    "examples": [
+     "Run a five-second test on a new landing page headline",
+     "Use a preference test to compare two versions of an AI feature's results screen",
+     "Run a first-click test to check whether users find a new menu item"
+    ],
+    "pricing": "Free plan available; Growth plan around $199 per month (may change)"
+   },
+   {
+    "name": "Pitch",
+    "category": "Presentations",
+    "url": "https://pitch.com",
+    "what": "A collaborative presentation tool with an AI agent that drafts decks from a prompt.",
+    "does": "It helps a PM produce a clean first draft of a product review, roadmap or launch deck and then edit it with colleagues in real time.",
+    "examples": [
+     "Turn a written quarterly update into a 10-slide roadmap review deck",
+     "Draft a launch deck for the sales team from a product requirements document",
+     "Build a reusable template for monthly metrics reviews"
+    ],
+    "pricing": "Free plan with AI credits; Plus from about €10 per month billed yearly (may change)"
+   },
+   {
+    "name": "Kiro",
+    "category": "Building and coding",
+    "url": "https://kiro.dev",
+    "what": "An AI coding environment from Amazon Web Services (AWS) built around 'spec-driven' development: it writes requirements and a design before writing code.",
+    "does": "It lets a PM turn a feature idea into structured requirements, a technical design and tasks, and build working prototypes with an agent that follows the spec.",
+    "examples": [
+     "Turn a feature brief into user stories with acceptance criteria",
+     "Build a small internal tool from a written spec",
+     "Review the generated design document to spot missing edge cases before engineering starts"
+    ],
+    "pricing": "Free tier with limited requests; Pro from about $20 per month (may change)"
+   },
+   {
+    "name": "Dust",
+    "category": "Automation and agents",
+    "url": "https://dust.tt",
+    "what": "A platform for building AI agents that work over a company's own data and tools, such as Slack, Notion and Google Drive.",
+    "does": "It lets a PM build custom assistants that answer questions from internal documents or automate routine tasks without writing code.",
+    "examples": [
+     "Build an agent that answers 'what did we decide about X?' from meeting notes and docs",
+     "Create an assistant that drafts weekly product updates from Jira and Slack",
+     "Give support staff an agent that finds the right help article for a ticket"
+    ],
+    "pricing": "Pro about €29–30 per user per month; Enterprise custom (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme feed",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy blocked these hosts); items were written from web search results and headline snippets."
+   ],
+   "singleSource": [
+    "JPMorgan Chase agent card integrations (The Information)",
+    "WPP AI search ad forecast figures (Wall Street Journal)",
+    "Asset managers optimising for AI recommendations (Financial Times)",
+    "HCLTech $500 million fund (Inc42, citing a report)",
+    "GCC job-ad skills analysis (Analytics India Magazine)",
+    "OpenEuroLLM Prelude 9B (release trackers)",
+    "Toat (Product Hunt digest)"
+   ]
+  },
+  "createdAt": "2026-12-08T01:50:00Z"
+ },
+ {
   "date": "2026-12-07",
   "subject": "AI PM Digest – Mon, 07 Dec 2026 – FBI warns of AI-automated hacking",
   "headline": "FBI warns hackers use AI agents to automate attacks",
