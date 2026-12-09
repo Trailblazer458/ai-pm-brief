@@ -1,5 +1,341 @@
 [
  {
+  "date": "2026-12-09",
+  "subject": "AI PM Digest – Wed, 09 Dec 2026 – Microsoft asks Congress for AI law",
+  "headline": "Microsoft asks Congress for an AI safety law",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Microsoft asks the US Congress to pass an artificial intelligence (AI) safety law in the first half of 2027, including government evaluations of frontier models",
+    "what": "On 8 December, Microsoft vice chair and president Brad Smith urged Congress to legislate in the first half of 2027. Reported priorities include legal limits on the most dangerous AI capabilities, government evaluations of advanced frontier models, stronger international collaboration, and requiring cloud providers to verify the customers who access AI models; the Washington Post reported Microsoft also said some AI may be too dangerous for private firms to possess.",
+    "why": "If adopted, mandated pre-release testing and customer verification would add a regulatory gate to model launches and to API (application programming interface) sign-up flows. Product managers (PMs) should expect longer release timelines, verification friction in onboarding, and compliance evidence becoming part of the launch checklist.",
+    "take": "A major AI vendor asking for regulation is also a strategy move: rules that large firms can absorb raise the bar for smaller rivals. The administration has pushed back, arguing a slowdown would benefit China.",
+    "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+    "source": "CNBC, Nextgov, Washington Post, TechCrunch"
+   },
+   {
+    "title": "Update: Anthropic bans using Claude to develop new attacks on widely used cryptography",
+    "what": "Anthropic's usage policy now prohibits developing new or improved attacks on widely used cryptography, including work on the mathematics that encryption relies on. Reports say it covers Claude Opus 5.5, Fable 5.2 and Mythos 5.2 and also binds partners in its Cyber Verification Program, while fixing outdated cipher suites and updating code to current best practice stays allowed; it follows a 5 December joint disclosure with OpenAI of weaknesses in some cryptography standards.",
+    "why": "This is a narrow, domain-specific ban inside a general model, which is hard to enforce without blocking legitimate security work. PMs building on a model provider should track usage-policy changes as a dependency risk, because a policy update can remove a use case overnight.",
+    "take": "Capability-specific restrictions are becoming the norm; the product challenge is precise enforcement at the boundary, measured by both misuse caught and legitimate users wrongly blocked.",
+    "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+    "source": "TechCrunch, CNBC, The Next Web, Investing.com"
+   },
+   {
+    "title": "OpenAI gives ChatGPT Dots (its always-on personal agents) their own email addresses, called Dotmail (single source)",
+    "what": "9to5Mac reported on 8 December that OpenAI is rolling out Dotmail addresses for Dots to Pro and Business users, in preview for Enterprise, with Plus 'coming soon'. Only messages from the email address on the user's account can give a Dot instructions.",
+    "why": "An agent with its own inbox can receive and act on mail without a human in the loop, which opens new workflows and a new attack surface: any inbound email is untrusted input. The sender rule shows a simple design choice PMs can copy, limiting who can command an agent.",
+    "take": "Giving agents their own communication channels is a step towards agents as accounts; interviewers will look for how you handle authority, injection risk and disclosure to recipients.",
+    "url": "https://9to5mac.com/2026/12/08/openai-rolls-out-dotmail-email-addresses-for-chatgpt-dots-heres-how-to-set-it-up",
+    "source": "9to5Mac"
+   },
+   {
+    "title": "OpenAI asks a court to dismiss lawsuits over the Tumbler Ridge school shooting, arguing it had no duty to warn police",
+    "what": "TechCrunch reported that OpenAI moved to dismiss lawsuits over a February school shooting in Canada, arguing it owed no duty to warn police, after a judge rejected its bid to keep some ChatGPT conversation excerpts sealed. Bloomberg separately reported OpenAI saying the shooter also used Grok and other chatbots.",
+    "why": "The case tests whether AI providers have legal obligations to escalate dangerous conversations. PMs for consumer chat products need clear escalation policies, logging and review processes that balance user privacy with safety.",
+    "take": "Escalation policy is a product decision with legal exposure; expect interview questions on how you would design detection, human review and thresholds for contacting authorities.",
+    "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+    "source": "TechCrunch, Bloomberg (via digest)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Google reportedly released Nano Banana 3, an image model that edits pictures in layers, in the Gemini app on 8 December, with a redesigned image experience (gallery, custom styles, object-level editing) for Google AI Pro and Ultra subscribers. Reported by release trackers; not found on Google's own pages (single source).",
+    "url": "https://releasebot.io/updates/google/gemini"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Evals by Agnost AI",
+    "what": "Ranked first on Product Hunt on 8 December (246 points in one live tracker). A third-party listing describes it as analysing production conversations from chat and voice agents to surface recurring failures, behaviour drift and churn signals, then turning them into evaluations and fixes (single source).",
+    "test": "If you have a chatbot or agent transcript export, connect a small sample and check whether the failure themes it surfaces match what your support team already knows; note one theme you had missed.",
+    "url": "https://huntmonitor.co/day/2026-12-08/"
+   }
+  ],
+  "tool": {
+   "name": "Evals by Agnost AI",
+   "what": "Ranked first on Product Hunt on 8 December (246 points in one live tracker). A third-party listing describes it as analysing production conversations from chat and voice agents to surface recurring failures, behaviour drift and churn signals, then turning them into evaluations and fixes (single source).",
+   "test": "If you have a chatbot or agent transcript export, connect a small sample and check whether the failure themes it surfaces match what your support team already knows; note one theme you had missed.",
+   "url": "https://huntmonitor.co/day/2026-12-08/"
+  },
+  "concepts": [
+   {
+    "title": "Government pre-deployment testing of frontier models: planning launches around mandated evaluations",
+    "body": "Pre-deployment testing means a government body evaluates an advanced model for dangerous capabilities before it can be released. Microsoft's call for government evaluations of frontier models, and India's reported consultation on safety checks, both point towards this.\n\nFor a product manager (PM), it turns a launch date into something partly outside your control. Build the test window into the roadmap, keep evaluation evidence ready (capability tests, red-team results, mitigations), and plan staged rollouts so a delayed approval in one market does not block everything. Track time from model freeze to approval as a planning metric."
+   },
+   {
+    "title": "Licence-to-deploy regimes for frontier artificial intelligence (AI)",
+    "body": "A licensing regime would require developers of the most capable models to hold a government licence before deploying them, with conditions such as testing, incident reporting and customer verification. It is one of the tools behind proposals like Microsoft's to legally limit the most dangerous capabilities.\n\nFor a PM, licensing changes who can compete and how fast. Licensed providers may pass compliance costs into prices; smaller teams may depend more on licensed platforms. When choosing a model vendor, ask whether its licence conditions could restrict your use case or regions."
+   },
+   {
+    "title": "Duty to warn: when an AI provider escalates dangerous user conversations",
+    "body": "A duty to warn is a legal or ethical obligation to alert someone, such as police, when a user appears to pose a serious threat. OpenAI's motion in the Tumbler Ridge lawsuits argues it had no such duty, so courts are testing the question.\n\nFor a PM, escalation is a product policy: what signals trigger review, who reviews, what threshold leads to contacting authorities, and how users are told. Too little exposes users and the company to harm; too much erodes privacy and trust. Measure review latency, false escalations and consistency across reviewers."
+   },
+   {
+    "title": "Narrow-domain misuse classifiers: enforcing a single-topic ban without over-blocking",
+    "body": "A narrow-domain classifier detects requests in one restricted area, such as new attacks on cryptography, while leaving neighbouring legitimate work alone. Anthropic's new cryptography restriction is an example of a ban that must sit inside a general-purpose model.\n\nFor a PM, the hard part is the boundary. Build a test set of borderline prompts (allowed: fixing outdated cipher suites; disallowed: new attacks) and track both the catch rate on misuse and the false-block rate on legitimate users. Provide a clear message and an appeal or verification path for professionals."
+   },
+   {
+    "title": "Usage-policy dependency risk: when your model provider bans a use case you rely on",
+    "body": "Every model provider has a usage policy, and it can change. If your product relies on a capability that a provider later restricts, your feature can break or become non-compliant overnight, as security tools building on Claude may find after the cryptography ban.\n\nFor a PM, treat the provider's policy as a dependency. Map your use cases against current policies, watch for policy updates, keep a tested fallback model where feasible, and ask vendors about verification programmes for legitimate specialist use. Include policy change as a line in your risk register."
+   },
+   {
+    "title": "Compliance readiness as an enterprise sales feature",
+    "body": "Compliance readiness means having the documents and controls buyers ask for: evaluation reports, data-handling terms, audit logs, incident processes and alignment with emerging AI laws. As governments move towards mandatory testing, enterprise buyers increasingly ask for this evidence during procurement.\n\nFor a PM, compliance can shorten or lengthen sales cycles. Prioritising audit logs, admin controls and a published evaluation summary can unblock deals more than a new feature. Track security-review time and the share of deals stalled on compliance questions."
+   },
+   {
+    "title": "Text watermarking for AI output: what it can and cannot prove",
+    "body": "Text watermarking hides a statistical signal in the words a model chooses, so a detector with the right key can later estimate whether text was machine-generated. A reported EU rollout of watermarking for ChatGPT text has put the idea in the news.\n\nFor a PM, watermarks help with provenance and regulatory disclosure, but they weaken when text is short, heavily edited, paraphrased or translated, and a missing watermark does not prove a human wrote it. Never present detection as certain to users; show confidence and avoid punitive decisions based on it alone."
+   },
+   {
+    "title": "Inbound email as an agent attack surface",
+    "body": "When an agent can read email, every incoming message is untrusted input that might contain hidden instructions (a form of prompt injection). OpenAI's Dotmail design, where only the user's own address can give instructions, is one mitigation.\n\nFor a PM, decide which senders can command the agent, which messages are treated only as data, and which actions need explicit user approval, such as sending money or forwarding files. Test with adversarial emails before launch and track blocked injection attempts and any actions taken on untrusted mail."
+   },
+   {
+    "title": "Disclosure for messages an agent sends on a user's behalf",
+    "body": "When an agent emails, books or negotiates for a user, recipients may not know they are dealing with software. Disclosure means making clear, in the message or its signature, that an AI agent sent it and for whom.\n\nFor a PM, disclosure protects trust and may be required by law in some places, but it can lower response rates. Decide the default wording, whether users can edit it, and how replies route back to the human. Measure reply rate, complaint rate and how often recipients ask to reach a person."
+   },
+   {
+    "title": "Designing for asynchronous agents: check-ins, digests and interruptions",
+    "body": "Asynchronous agents keep working after the user leaves, such as always-on personal agents with their own inboxes. The interface must then decide when to interrupt the user, when to batch updates into a digest, and when to wait.\n\nFor a PM, too many notifications cause fatigue and uninstalls; too few hide mistakes. Define which events are urgent (approvals, failures, money), which go into a daily digest, and give users control over frequency. Track notification opt-out rate, time to approve pending actions and tasks abandoned while waiting."
+   },
+   {
+    "title": "Turning production failures into new evaluation cases",
+    "body": "This is the practice of taking real conversations where an AI feature failed, anonymising them, and adding them to your evaluation set so the same failure is tested before every future release. Tools such as Evals by Agnost AI, which topped Product Hunt today, aim to automate this loop.\n\nFor a PM, it keeps evaluations tied to what users actually do rather than what the team imagined. Set a weekly cadence, agree privacy rules for using real data, and track how many shipped regressions were already covered by an evaluation case."
+   },
+   {
+    "title": "Traces, spans and sessions: the data model of agent observability",
+    "body": "A span is one step, such as a model call or tool call; a trace is all the spans for one request; a session groups traces from one user conversation or task. Agent observability tools record these so teams can see exactly where a run went wrong.\n\nFor a PM, this structure decides which questions you can answer: which tool fails most, where latency comes from, which step makes a task cost more. Ask engineering to log user outcome and cost on each trace, so product metrics and debugging data live in one place."
+   },
+   {
+    "title": "Failure-mode clustering of production conversations",
+    "body": "Failure-mode clustering groups many failed or unhappy conversations into recurring themes, such as 'wrong refund policy' or 'agent loops on login', often using a model to label and group them. It turns thousands of transcripts into a short, ranked list.\n\nFor a PM, clusters become a prioritised backlog: size each by frequency and business impact, then fix the largest. Watch cluster size over time to see whether a fix worked, and sample real conversations from each cluster so the labels do not drift from reality."
+   },
+   {
+    "title": "Inter-rater agreement for human evaluation labels",
+    "body": "Inter-rater agreement measures how often different human reviewers give the same label to the same AI output. Statistics such as Cohen's kappa adjust for agreement that would happen by chance.\n\nFor a PM, low agreement means your rubric is unclear, so your quality scores, and any model-as-judge calibrated on them, are unreliable. Before trusting an evaluation, have two or more reviewers label a shared sample, rewrite rubric items with the most disagreement, and report agreement alongside the score."
+   },
+   {
+    "title": "Leading versus lagging indicators for AI safety",
+    "body": "Lagging indicators count harms after they happen, such as incidents or complaints. Leading indicators signal risk earlier, such as the rate of borderline requests, red-team success rates or classifier near-misses.\n\nFor a PM, relying only on lagging indicators means you learn about problems from users or the press. Pair them: put a few leading indicators on the weekly dashboard with thresholds that trigger review. As regulators move towards mandated testing, leading indicators also become the evidence you show auditors."
+   },
+   {
+    "title": "Classifier cascades: a cheap filter first, an expensive model second",
+    "body": "A cascade runs a small, fast classifier on every request and sends only uncertain or high-risk cases to a larger, slower model or a human. It is a common way to enforce safety policies at scale.\n\nFor a PM, cascades trade cost and latency against accuracy. Tune the first-stage threshold so most traffic passes cheaply while risky cases still get a careful look. Track the share of traffic escalated, the added latency for escalated users, and misses that slipped through the first stage."
+   },
+   {
+    "title": "Trained-in refusals versus external safety filters",
+    "body": "A model can be trained to refuse certain requests itself, or a separate filter can check inputs and outputs around it. Most providers use both.\n\nFor a PM, trained-in behaviour is harder to bypass with simple tricks but slower to change, since it needs retraining. External filters can be updated in days when a new policy appears, such as a fresh cryptography ban, but add latency and can be inconsistent with the model's own behaviour. Ask which layer enforces each policy you depend on."
+   },
+   {
+    "title": "Instruction-based image editing models",
+    "body": "Instruction-based editing models change an existing image from a plain-language request, such as 'remove the chair' or 'make the sky darker', rather than generating a new image from scratch. Newer tools add layers or object-level selection, as reported for Google's latest Gemini image update.\n\nFor a PM, the key quality measure is whether untouched parts of the image stay the same. Evaluate edit accuracy, preservation of the rest of the image and the number of retries per accepted edit, and design for quick undo."
+   },
+   {
+    "title": "Per-agent pricing: charging for agent identities instead of human seats",
+    "body": "Per-agent pricing charges for each AI agent a customer deploys, often tied to an agent identity with its own permissions, rather than per human user. Agent identity features, such as Salesforce's, make agents countable.\n\nFor a PM, this pricing grows with automation instead of shrinking as agents replace people. But customers may resist paying for idle agents. Model scenarios against seat pricing and usage pricing, and track agents per account, active-agent rate and revenue per account as automation increases."
+   },
+   {
+    "title": "Non-destructive editing in generative tools: layers, history and versions",
+    "body": "Non-destructive editing keeps the original and every change separately, so users can undo, compare or branch without losing work. Layers and version history are the classic patterns, now coming to AI image and document tools.\n\nFor a PM, this lowers the cost of trying an AI suggestion, which increases experimentation and trust. Decide how long history is stored and how versions are shown. Track undo rate, version-restore rate and the share of sessions where users try more than one AI variant."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Government pre-deployment testing of frontier models: planning launches around mandated evaluations",
+   "body": "Pre-deployment testing means a government body evaluates an advanced model for dangerous capabilities before it can be released. Microsoft's call for government evaluations of frontier models, and India's reported consultation on safety checks, both point towards this.\n\nFor a product manager (PM), it turns a launch date into something partly outside your control. Build the test window into the roadmap, keep evaluation evidence ready (capability tests, red-team results, mitigations), and plan staged rollouts so a delayed approval in one market does not block everything. Track time from model freeze to approval as a planning metric."
+  },
+  "india": [
+   {
+    "text": "Business Standard reported on 8 December that Lenskart has invested in the maiden funding round of Comify, an AI customer-engagement startup (single source).",
+    "url": "https://business-standard.com/companies/news/lenskart-invests-comify-ai-customer-engagement-maiden-funding-round-126120800330_1.html"
+   },
+   {
+    "text": "Launchbase's weekly tracker (updated 8 December) says Indian tech startups raised about $201.3 million across 12 deals from 30 November to 6 December, with AI accounting for five deals worth about $44.6 million (single source).",
+    "url": "https://launchbase.in/articles/indian-startup-funding-weekly-30-november-6-december-2026"
+   }
+  ],
+  "question": {
+   "q": "Suppose a new law requires government safety evaluations before any frontier model is released. You are the product manager for a model provider's API. How would you change your launch process, and how would you measure whether it is working?",
+   "framing": "Clarify scope: which models are covered, how long evaluations take, and which markets require them. Separate what must wait for approval (the new model) from what can ship independently (tooling, older models, features). Map stakeholders: research, policy, legal, sales and key customers.",
+   "tradeoff": "Speed versus assurance and market access: preparing evidence early and staging rollouts by market keeps momentum, but launching where rules are lighter first risks reputational and regulatory backlash. Investing in strong internal evaluations costs time now but shortens external review later.",
+   "metric": "Primary: time from model freeze to approved release, plus share of approvals passed first time. Guardrails: post-launch safety incidents, customer churn due to delays, and enterprise deals blocked on compliance. Recommendation: build a standing evaluation-evidence pipeline and give customers a public release calendar with dependencies."
+  },
+  "alsoNotable": [
+   {
+    "text": "Salesforce said Agent Identity and Scoped Access, which give AI agents their own identities and permissions separate from employees, were scheduled for general availability on 8 December (single source for the date).",
+    "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/"
+   },
+   {
+    "text": "A report says ChatGPT and Codex text in the European Union (EU) now carries an invisible watermark, with OpenAI publishing reference code ('textGrain'); exact date unconfirmed (single source).",
+    "url": "https://i10x.ai/news/chatgpt-text-watermark-eu-textgrain-open-source-code-detection-limits"
+   },
+   {
+    "text": "Kora Security raised a $20 million seed round for AI security tools, according to a TechStartups funding roundup for 8 December (single source).",
+    "url": "https://techstartups.com/2026/12/08/startup-funding-news-today-december-8-2026-viktor-navi-georgiamune-kora-security-nox-metals-rayneo-more/"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Listen Labs",
+    "category": "Customer research",
+    "what": "An AI platform that runs and analyses customer interviews at scale.",
+    "does": "It uses an AI interviewer to hold many qualitative interviews in parallel and then summarises themes, so a PM can get interview depth at survey speed.",
+    "examples": [
+     "Run 50 short interviews on why trial users did not convert, within a few days",
+     "Test three positioning statements with target buyers before a launch",
+     "Gather reactions to an agent feature concept from different user segments"
+    ],
+    "url": "https://listenlabs.ai",
+    "pricing": "No public pricing; contact sales (may change)"
+   },
+   {
+    "name": "Kraftful",
+    "category": "Feedback analysis",
+    "what": "An AI tool that analyses user feedback from reviews, surveys, support tickets and call transcripts.",
+    "does": "It groups feedback into themes, tracks them over time and can draft user stories for Jira or Linear. G2 lists it as acquired by Amplitude.",
+    "examples": [
+     "Summarise top complaints from app-store reviews after a release",
+     "Turn a month of support tickets into a ranked list of feature requests",
+     "Draft user stories from a recurring feedback theme for sprint planning"
+    ],
+    "url": "https://www.kraftful.com",
+    "pricing": ""
+   },
+   {
+    "name": "Relume",
+    "category": "Design",
+    "what": "An AI site builder that generates sitemaps and wireframes from a text brief.",
+    "does": "It turns a product or landing-page description into a sitemap and component-based wireframes that can be exported to Figma, Webflow or React, which helps a PM sketch page structure quickly.",
+    "examples": [
+     "Draft the page structure for a new feature's landing page",
+     "Produce wireframes to align design and marketing before a kickoff",
+     "Compare two information-architecture options for a help centre"
+    ],
+    "url": "https://www.relume.io",
+    "pricing": "Free plan limited to one project; paid plans available, check site (may change)"
+   },
+   {
+    "name": "LaunchDarkly",
+    "category": "Experimentation",
+    "what": "A feature-management platform for feature flags, staged releases and experiments, including configuration for AI features.",
+    "does": "It lets a PM roll out a feature or a new prompt or model to a percentage of users, run experiments and roll back quickly without a redeploy.",
+    "examples": [
+     "Roll out a new model version to 5% of users and watch quality metrics",
+     "A/B test two prompt variants for an AI summary feature",
+     "Kill-switch an AI feature instantly if a safety issue appears"
+    ],
+    "url": "https://launchdarkly.com",
+    "pricing": "Free Developer plan; paid tiers on pricing page (may change)"
+   },
+   {
+    "name": "Braintrust",
+    "category": "AI evaluation",
+    "what": "A platform for evaluating and monitoring large language model (LLM) applications.",
+    "does": "It helps teams build evaluation datasets, score outputs (including with model-based judges) and compare prompt or model versions, giving a PM evidence before a release.",
+    "examples": [
+     "Compare two models on your own golden dataset before switching",
+     "Track whether a prompt change improved or hurt answer quality",
+     "Review low-scoring production traces to find new failure cases"
+    ],
+    "url": "https://www.braintrust.dev",
+    "pricing": "Free Starter plan; Pro from $249/month (may change)"
+   },
+   {
+    "name": "Tactiq",
+    "category": "Meeting notes",
+    "what": "A browser extension that transcribes Google Meet, Zoom and Microsoft Teams calls and creates AI summaries.",
+    "does": "It captures live transcripts and turns them into summaries, action items or follow-up drafts, so a PM can focus on the conversation.",
+    "examples": [
+     "Transcribe customer discovery calls and pull out quotes",
+     "Generate action items after a sprint review",
+     "Draft a stakeholder update from a planning meeting"
+    ],
+    "url": "https://tactiq.io",
+    "pricing": "Free plan with 10 transcripts a month; paid plans from about $12/month (may change)"
+   },
+   {
+    "name": "UXtweak",
+    "category": "Usability testing",
+    "what": "A user-research platform for usability tests, card sorting, tree testing and session recordings.",
+    "does": "It lets a PM run unmoderated tests on prototypes or live sites and see where users struggle, with AI help for analysis.",
+    "examples": [
+     "Run a five-task usability test on a new onboarding prototype",
+     "Tree-test the navigation for a redesigned settings page",
+     "Check whether users find a new AI feature entry point"
+    ],
+    "url": "https://www.uxtweak.com",
+    "pricing": "Free plan (limited studies and responses); paid plans available (may change)"
+   },
+   {
+    "name": "Plus AI",
+    "category": "Presentations",
+    "what": "An AI presentation maker that works inside Google Slides and PowerPoint.",
+    "does": "It drafts and edits slides from a prompt or document inside the tools a PM already uses, keeping brand templates.",
+    "examples": [
+     "Turn a product requirements document into a review deck",
+     "Draft a quarterly roadmap presentation for leadership",
+     "Reformat messy slides into a consistent template before a meeting"
+    ],
+    "url": "https://plusai.com",
+    "pricing": "7-day free trial; Basic from $10 per user/month billed annually (may change)"
+   },
+   {
+    "name": "NotebookLM",
+    "category": "Research assistant",
+    "what": "Google's AI research notebook that answers questions grounded in sources you upload.",
+    "does": "It lets a PM load documents, transcripts or links and ask questions with citations to those sources, and can generate summaries and audio overviews.",
+    "examples": [
+     "Upload competitor docs and ask how their pricing differs from yours",
+     "Load interview transcripts and ask for recurring pain points with citations",
+     "Create a briefing on a new regulation before a policy meeting"
+    ],
+    "url": "https://notebooklm.google",
+    "pricing": "Free with a Google account; higher limits with paid Google AI plans (may change)"
+   },
+   {
+    "name": "Make",
+    "category": "Automation and agents",
+    "what": "A visual automation platform for connecting apps into workflows, with AI agents in beta.",
+    "does": "It lets a PM build no-code workflows, such as routing feedback or syncing tools, and add AI steps or agents without engineering help.",
+    "examples": [
+     "Send new Typeform feedback to an AI classifier and then to the right Slack channel",
+     "Create Jira tickets from tagged support conversations automatically",
+     "Build a weekly digest of product metrics emailed to the team"
+    ],
+    "url": "https://www.make.com",
+    "pricing": "Free plan with 1,000 credits a month; paid plans from about $9–12/month (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme feed",
+    "Product Hunt feed",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy blocked all fetched hosts; items written from search results)"
+   ],
+   "singleSource": [
+    "OpenAI Dotmail (9to5Mac)",
+    "Nano Banana 3",
+    "Evals by Agnost AI description",
+    "Lenskart–Comify",
+    "Launchbase weekly India funding",
+    "Salesforce Agent Identity GA date",
+    "ChatGPT EU watermark",
+    "Kora Security seed"
+   ]
+  },
+  "createdAt": "2026-12-09T01:45:00Z"
+ },
+ {
   "date": "2026-12-08",
   "subject": "AI PM Digest – Tue, 08 Dec 2026 – Rivals team up on agent context",
   "headline": "Nvidia, OpenAI, Microsoft and Notion team up on portable agent context",
