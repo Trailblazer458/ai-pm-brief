@@ -1,5 +1,377 @@
 [
  {
+  "date": "2026-12-10",
+  "subject": "AI PM Digest – Thu, 10 Dec 2026 – Google takes Gemini agent global",
+  "headline": "Google takes its Gemini agent global and lets it run rivals' models",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Google starts a global rollout of its Gemini agent for work, adds customisable AI coworker agents called 'minis', and lets businesses use Anthropic's Claude (now) and OpenAI models (soon) inside it",
+    "what": "From 9 December Google began a phased global rollout of the Gemini agent across web and mobile and into Google Workspace accounts over the coming weeks. It also previewed 'minis', AI coworker agents created from a natural-language prompt, given a character avatar, and handed recurring tasks; they have their own identities and their actions are auditable. Admins can switch on Claude now, with OpenAI models reported to follow in preview the week of 14 December.",
+    "why": "A frontier lab is now selling an agent layer that runs rivals' models, so the competitive battle moves from 'best model' to 'best agent, governance and distribution'. For PMs building on Workspace or competing with it, identity, audit and admin controls are now table stakes for enterprise agents.",
+    "take": "If asked 'Why would Google host a competitor's model?', answer: it protects the Workspace seat and agent surface, where the customer relationship and data live, while models commoditise.",
+    "url": "https://9to5google.com/2026/12/09/gemini-agent-google-workspace/",
+    "source": "9to5Google, Google Cloud blog, Axios (via Techmeme)"
+   },
+   {
+    "title": "UK competition regulator (Competition and Markets Authority, CMA) opens an investigation into whether Meta is blocking rival AI agents from WhatsApp, and says it is minded to impose interim measures",
+    "what": "On 9 December the CMA opened a Competition Act investigation into whether Meta abuses a dominant position by keeping third-party AI agents off WhatsApp while promoting its own assistants. The CMA says it is minded to order Meta to restore previous terms so rival agents can operate while the case runs; it has made no finding of wrongdoing, and Meta denies it.",
+    "why": "Messaging apps are a key distribution channel for AI assistants, especially in WhatsApp-heavy markets like India. Following the European Commission's June interim order, this raises the odds that third-party agents keep access, which affects channel strategy for any AI product that reaches users through chat.",
+    "take": "Platform risk is a strategy question: never let a single platform you do not control be your only distribution channel, and model what happens if access is revoked.",
+    "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+    "source": "GOV.UK (CMA), UPI, Bloomberg (via Techmeme)"
+   },
+   {
+    "title": "OpenAI is testing, with a small group, letting its Dots agents place outbound phone calls on users' behalf; the agents disclose that they are AI (single source)",
+    "what": "Bloomberg reports OpenAI is testing outbound calling for Dots, its always-on personal agents, with a limited group of users. The agents tell the person they call that they are an AI.",
+    "why": "Calling businesses for users moves agents from reading and drafting to acting in the real world, which raises new product questions: consent, disclosure, what counts as task success, and who is liable when a call goes wrong.",
+    "take": "For any agent that acts externally, define a disclosure policy, a confirmation step before irreversible commitments, and a success metric based on outcomes rather than calls placed.",
+    "url": "https://www.techmeme.com/261209/p51",
+    "source": "Bloomberg (via Techmeme)"
+   },
+   {
+    "title": "OpenAI details new ChatGPT measures to prevent violence-related harm: in-chat warnings, ending conversations and restricting account access",
+    "what": "OpenAI described interventions for users who show concerning interest in violence, including in-chat warnings, ending the conversation and restricting access to the account. OpenAI's community-safety page also says it notifies law enforcement when conversations indicate an imminent and credible risk of harm to others.",
+    "why": "This turns safety policy into product design: a ladder of increasingly strong responses, each with its own false-positive cost to legitimate users. It follows lawsuits over whether AI providers should act on dangerous conversations.",
+    "take": "Interviewers may ask how to balance safety and helpfulness; talk about graduated responses, appeal paths, and measuring both harm prevented and wrongful enforcement.",
+    "url": "https://www.techmeme.com/261209/p52",
+    "source": "CNBC (via Techmeme), OpenAI"
+   },
+   {
+    "title": "Apple says ChatGPT was the most downloaded free iPhone app in the United States for the second year in a row, followed by Gemini",
+    "what": "Apple's year-end list puts ChatGPT first among free iPhone apps in the US for the second straight year, followed by Gemini, TikTok, WhatsApp, Google and Threads.",
+    "why": "AI assistants now lead consumer app distribution, and Gemini's rise to second shows Google's distribution muscle. Downloads, though, say little about retention or paid conversion, which are what PMs are judged on.",
+    "take": "Use this as an example of why you would pair a reach metric (downloads) with engagement and retention metrics before claiming product-market fit.",
+    "url": "https://www.techmeme.com/261209/p45",
+    "source": "TechCrunch (via Techmeme)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Meta released Muse Ember 1.1, an update to its smallest Muse model for agent subtasks; reports say it scores higher on intelligence benchmarks and cuts application programming interface (API) prices by about 30%, with free access through 15 December. Meta's own pricing page was not checked.",
+    "url": "https://www.marktechpost.com/2026/12/09/meta-muse-ember-1-1-release/"
+   },
+   {
+    "text": "Niantic Spatial introduced Vega, a foundation model it says can build real-world 3D maps from photos, drone footage and sensor data within minutes (MIT Technology Review via Techmeme; single source).",
+    "url": "https://www.techmeme.com/261209/p3"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Canva Cora",
+    "what": "Canva's new AI assistant, released 8 December, which builds and edits posters, websites, presentations, spreadsheets and charts across Canva and replaces more than a dozen separate agents; Canva says it cuts its AI inference costs by over 90% versus Canva AI 2.0, and it is rolling out to free and paid users over the coming weeks.",
+    "test": "Upload one product screenshot and ask Cora for a launch announcement, a one-slide summary and a social post; check whether the outputs open as editable layers and how many fixes you need.",
+    "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/"
+   }
+  ],
+  "tool": {
+   "name": "Canva Cora",
+   "what": "Canva's new AI assistant, released 8 December, which builds and edits posters, websites, presentations, spreadsheets and charts across Canva and replaces more than a dozen separate agents; Canva says it cuts its AI inference costs by over 90% versus Canva AI 2.0, and it is rolling out to free and paid users over the coming weeks.",
+   "test": "Upload one product screenshot and ask Cora for a launch announcement, a one-slide summary and a social post; check whether the outputs open as editable layers and how many fixes you need.",
+   "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/"
+  },
+  "concepts": [
+   {
+    "title": "Personal versus team agents: deciding who an agent works for",
+    "body": "A personal agent acts for one person, using that person's email, files and permissions. A team agent serves a group, with shared instructions, shared memory and its own identity. Google's 'minis' come in both forms, which is why the distinction matters today.\n\nFor a PM, the choice drives permissions, data exposure and accountability. A team agent must not leak one member's private data to another, needs a named owner, and needs clear rules for whose requests win. Personal agents are easier to launch; team agents are stickier because they embed in a workflow. Track adoption per seat for personal agents and tasks completed per team for shared ones."
+   },
+   {
+    "title": "Anthropomorphism in workplace agents: avatars, names and personality",
+    "body": "Anthropomorphism means giving software human-like traits such as a name, face or personality. Google lets users give each 'mini' a character avatar, a choice that shapes how people relate to an agent.\n\nHuman-like cues can raise engagement and make delegation feel natural, but they also raise trust beyond what the system deserves and can make errors feel like betrayal. A PM decides how far to go: a friendly name may help adoption, while human faces or emotional language can mislead. Test whether persona changes affect over-reliance, such as people skipping review of an agent's work, not just satisfaction scores."
+   },
+   {
+    "title": "Phased rollouts for enterprise AI features: waves, eligibility and admin opt-in",
+    "body": "A phased rollout releases a feature in waves, for example new self-service customers first, then existing business plans, then large enterprises, often with admins choosing when to switch it on. Google's Gemini agent is rolling out this way over several weeks.\n\nPhasing lets teams watch cost, quality and support load before scaling, and respects enterprise change-management. The trade-off is slower adoption and confused messaging when some customers can see a feature and others cannot. PMs should define the gate for each wave in advance, for example error rate, support tickets per thousand users, and inference cost per active user."
+   },
+   {
+    "title": "Consolidating specialist agents into one generalist agent",
+    "body": "Many products start with several narrow agents, one for images, one for copy, one for layouts, each with its own prompts. Consolidation replaces them with one agent that plans and calls tools as needed. Canva says Cora replaces more than a dozen separate agents.\n\nA single agent gives users one place to ask, shares context across tasks and can cut cost by removing duplicated calls. The risks are a bigger blast radius when it fails and harder evaluation, because one change touches every use case. PMs should keep per-task evaluations even after consolidation, so a gain in one area does not hide a regression in another."
+   },
+   {
+    "title": "Re-architecting a product to cut inference cost",
+    "body": "Inference cost is what you pay each time a model runs. When it grows faster than revenue, teams may redesign the product: fewer model calls per task, smaller models for routine steps, caching and better routing. Canva says Cora cuts its AI inference costs by over 90% compared with its previous system.\n\nFor a PM, a cost-driven redesign is a product decision, not just an engineering one, because it can change quality, speed and what free users get. Set a quality floor before the work starts, measure cost per successful task, and decide in advance how savings will be used: margin, lower prices or a more generous free tier."
+   },
+   {
+    "title": "Switching costs in AI products: what keeps users from leaving",
+    "body": "Switching costs are the effort, risk or money a user faces when moving to a competitor. In AI products they come from saved context and memory, custom agents, integrations, team workflows and learned habits, not from the model, which rivals can match.\n\nWith Google offering rivals' models inside its own agent, the model alone is a weak lock-in. PMs should build legitimate switching costs, such as accumulated workspace knowledge and well-integrated workflows, while avoiding hostile ones such as blocking data export, which regulators increasingly challenge. A useful signal is how retention differs between users with many saved agents or integrations and users with none."
+   },
+   {
+    "title": "Interim measures in competition cases: when regulators act before a ruling",
+    "body": "Interim measures are temporary orders a competition authority can impose during an investigation, before deciding whether the law was broken, to prevent serious and irreversible harm. The UK CMA says it is minded to use them to keep rival AI agents on WhatsApp while it investigates Meta.\n\nFor PMs at large platforms, interim measures mean a policy change can be reversed within weeks, so plan reversible rollouts and keep the old terms documented. For PMs at challengers, they offer a route to protect distribution quickly. Either way, record the business rationale for access restrictions, because regulators will ask whether they were about safety, cost or excluding rivals."
+   },
+   {
+    "title": "Messaging apps as a distribution channel for AI assistants",
+    "body": "Messaging apps such as WhatsApp let AI assistants reach users without a new app download: users chat with a business or assistant number in an app they already open many times a day. This is a key channel in markets like India, where WhatsApp is ubiquitous.\n\nThe benefit is low acquisition friction and familiar interaction. The risk is platform dependence: the platform controls pricing, message rules and access, as the CMA and European Commission cases over Meta's restrictions show. PMs should model the cost per conversation charged by the platform, keep a direct channel such as an app or web experience, and own the user relationship where possible."
+   },
+   {
+    "title": "Graduated enforcement ladders: warn, end the conversation, suspend",
+    "body": "A graduated enforcement ladder applies increasingly strong responses as risky behaviour repeats: first a warning or safer answer, then ending the conversation, then temporarily restricting the account, and in extreme cases escalation outside the product. OpenAI described this kind of ladder for violence-related conversations.\n\nLadders balance safety against wrongful enforcement, because each step has a false-positive cost to legitimate users such as researchers, novelists or journalists. PMs decide the thresholds for moving up a step, when steps reset, and how users can appeal. Measure how often each step fires, how often it is overturned on review, and whether harmful behaviour actually stops."
+   },
+   {
+    "title": "Audit trails for agent actions",
+    "body": "An audit trail is a tamper-resistant record of what an agent did: which tool it called, with what data, on whose authority, and what changed as a result. Google says the actions of its 'minis' are fully auditable.\n\nEnterprise buyers increasingly require audit trails before allowing agents to send email, change records or spend money, because they need to investigate mistakes and show compliance. PMs must decide what to log, how long to keep it, who can see it, and how to present it so an admin can answer 'what did this agent do yesterday?' in minutes. Poor audit design often stalls enterprise deals."
+   },
+   {
+    "title": "Deepfake detection as a product capability",
+    "body": "Deepfake detection tries to identify images, audio or video that were generated or manipulated by AI. India's approved Responsible AI projects include deepfake detection research, alongside bias mitigation and explainability.\n\nFor PMs on platforms that host user content, detection is never perfect: false positives harm real creators and false negatives let fraud through, and generators keep improving. Treat detection as one signal among several, combine it with provenance labels and user reports, and design what happens on a match, such as a label, reduced reach or human review. Track precision and recall separately for high-harm categories such as financial scams and impersonation of public figures."
+   },
+   {
+    "title": "Geospatial foundation models: models grounded in real-world places",
+    "body": "A geospatial foundation model is trained on large volumes of location-tagged data, such as photos, drone footage and sensor scans, so it can understand and reconstruct real places at real-world scale. Niantic Spatial's newly announced Vega is described as building 3D maps from such inputs within minutes.\n\nThese models enable products in mapping, logistics, construction, robotics and augmented reality. PM questions include data rights (who owns the images of a place), privacy for people captured in scans, how often maps must refresh, and accuracy requirements, since a centimetre-level error matters for a robot but not for a tourist app."
+   },
+   {
+    "title": "Mechanistic interpretability: looking inside a model",
+    "body": "Mechanistic interpretability studies a model's internal parts, such as neurons and circuits, to explain how it produces an output, rather than only testing its inputs and outputs. World Mechanics' new funding is for tools that explain what physical AI models learn.\n\nFor PMs, interpretability is still mostly a research field, but it is beginning to support debugging, safety audits and regulator conversations, especially in high-stakes domains like robotics, finance and health. It does not yet make a model fully explainable to an end user. Use it to answer engineering questions, and keep user-facing explanations to simpler, honest patterns such as sources and confidence."
+   },
+   {
+    "title": "Sensor fusion in multimodal models",
+    "body": "Sensor fusion means combining several kinds of input, such as camera images, video, depth sensors, GPS and motion data, into one understanding of the world. Multimodal models increasingly do this directly, as in Niantic Spatial's description of Vega using photos, drone footage and sensor data.\n\nFor PMs building physical or field products, each added sensor can improve accuracy but adds hardware cost, battery drain, privacy exposure and failure modes when one input is missing or noisy. Specify how the product should degrade when a sensor fails, and evaluate on real-world conditions such as poor light, rain or weak signal, not only clean test data."
+   },
+   {
+    "title": "Planner–executor split: a large model plans, a small model executes",
+    "body": "In a planner–executor design, a capable, expensive model breaks a task into steps and a cheaper, faster model carries out the routine steps. Meta positions Muse Ember for exactly these repeated agent subtasks.\n\nThe split can cut cost and latency sharply, because most steps in an agent run are simple. The risk is that the small model fails on a step the planner assumed was easy, and errors compound. PMs should measure end-to-end task success, not per-step cost alone, and define escalation rules: when the executor is uncertain or fails a check, hand the step back to the larger model."
+   },
+   {
+    "title": "Downloads versus active usage: why app-chart rankings mislead",
+    "body": "App-store rankings mostly reflect downloads or download velocity, which measure reach and marketing, not whether people keep using a product. ChatGPT and Gemini topping Apple's US list shows strong distribution, but not retention.\n\nFor AI products this gap is especially wide, because curiosity drives many installs that never become habits. PMs should pair downloads with activation (first successful task), day-7 and day-30 retention, and weekly active users divided by installs. In interviews, explaining why a top chart position does not prove product-market fit shows metric maturity."
+   },
+   {
+    "title": "North-star metrics for AI coworker agents",
+    "body": "A north-star metric is the single measure that best captures the value a product delivers. For AI coworker agents like Google's minis, candidates include tasks successfully delegated per active user per week, or hours of work completed by agents and accepted by people.\n\nThe metric should reward real outcomes, not activity: counting agent runs rewards noisy agents, while counting accepted results rewards useful ones. Pair it with guardrails such as error or rollback rate and cost per accepted task. Review it with customers, because enterprise buyers will judge renewals on business outcomes, not on how often an agent ran."
+   },
+   {
+    "title": "Admin consoles for AI: designing controls for IT buyers",
+    "body": "An admin console is where IT teams turn AI features on or off, choose which models are allowed, set data and spending limits, and review usage. Google says admins can switch on Claude inside the Gemini agent and that minis inherit the same governance controls.\n\nIn enterprise software the admin is often the real buyer, so admin experience can decide a deal even if end users love the product. PMs should design sensible defaults, clear policy language, per-group controls and usage reports. Track time-to-enable for new customers and the share of seats where AI is switched on, since blocked admins quietly cap adoption."
+   },
+   {
+    "title": "Responsible AI research funding under India's IndiaAI Mission",
+    "body": "The IndiaAI Mission funds projects under a 'Safe and Trusted AI' pillar, and 13 Responsible AI projects have been approved at educational institutions, covering bias mitigation, explainability, privacy-preserving AI, machine unlearning, deepfake detection and AI risk assessment.\n\nFor PMs in India, these projects are early sources of tools, datasets and methods suited to Indian languages and contexts, and they signal what regulators consider important. Following them helps you anticipate future expectations, find academic partners for evaluation, and build compliance features ahead of rules rather than after them."
+   },
+   {
+    "title": "Model risk management for AI in Indian finance: what the Reserve Bank of India expects",
+    "body": "Model risk management is the discipline of validating, monitoring and controlling models so their errors do not cause financial or customer harm. MediaNama reports the Reserve Bank of India's (RBI) final guidance asks regulated entities to apply it to AI, including kill switches, human oversight and controls for agentic AI.\n\nFor PMs at Indian banks, lenders and fintechs, this means AI features need documented validation, monitoring for drift, a way to switch an agent off quickly, and clear human accountability. Build these into the product plan and timeline from the start, because retrofitting them can delay launches and unsettle partner banks."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Personal versus team agents: deciding who an agent works for",
+   "body": "A personal agent acts for one person, using that person's email, files and permissions. A team agent serves a group, with shared instructions, shared memory and its own identity. Google's 'minis' come in both forms, which is why the distinction matters today.\n\nFor a PM, the choice drives permissions, data exposure and accountability. A team agent must not leak one member's private data to another, needs a named owner, and needs clear rules for whose requests win. Personal agents are easier to launch; team agents are stickier because they embed in a workflow. Track adoption per seat for personal agents and tasks completed per team for shared ones."
+  },
+  "india": [
+   {
+    "text": "A Broadband India Forum (BIF) roundtable on India's AI priorities on 9 December noted that the government has approved 13 Responsible AI projects covering bias mitigation, privacy-preserving AI, deepfake detection and explainability (ANI; single source for the roundtable).",
+    "url": "https://www.aninews.in/news/business/right-data-right-models-trusted-safeguards-bif-roundtable-sets-priorities-for-india8217s-ai-future20261209175219/"
+   }
+  ],
+  "question": {
+   "q": "You are the PM for an AI coworker-agent product like Google's 'minis'. Should you launch personal agents or team agents first, and how would you measure success?",
+   "framing": "Clarify the user and buyer: end users want quick personal help; IT admins and team leads buy shared agents that embed in workflows. Personal agents are simpler (one owner, one set of permissions); team agents raise data-sharing, ownership and governance questions.",
+   "tradeoff": "Personal-first gives faster adoption and learning with lower risk but weaker lock-in; team-first gives stronger retention and enterprise value but slower rollout and higher risk of permission leaks. A common answer: launch personal agents broadly, and team agents to design partners with strict admin controls.",
+   "metric": "North star: tasks successfully delegated and accepted per active user per week. Guardrails: error or rollback rate, permission incidents, and cost per accepted task. For team agents, add weekly active teams and the share of tasks completed without human rework."
+  },
+  "alsoNotable": [
+   {
+    "text": "Brain Co., which helps insurers, banks, real estate firms and others adopt AI, raised a $150 million Series B at a $1 billion valuation (Fortune via Techmeme).",
+    "url": "https://www.techmeme.com/261209/p38"
+   },
+   {
+    "text": "Hercules, which lets businesses use AI to create customer relationship management (CRM), enterprise resource planning (ERP) and supply-chain applications, raised a $41 million Series A led by General Catalyst (TechCrunch via Techmeme).",
+    "url": "https://www.techmeme.com/261209/p40"
+   },
+   {
+    "text": "Astrocade, which lets users create video games from natural-language prompts, raised a $60 million Series B-1 and says it has more than 15 million monthly active users (TechCrunch via Techmeme).",
+    "url": "https://www.techmeme.com/261209/p37"
+   },
+   {
+    "text": "Update on AI and cryptography: University of Michigan's Paul Grubbs argues that AI-lab and National Security Agency (NSA) concerns are legitimate but that restrictions could be catastrophic for public research.",
+    "url": "https://www.techmeme.com/261209/p16"
+   },
+   {
+    "text": "Malaysia is reportedly preparing two separate sovereign AI systems, one built on US technology and one on Chinese technology, following a US request (Bloomberg via Techmeme; single source).",
+    "url": "https://www.techmeme.com/261209/p14"
+   },
+   {
+    "text": "Inco AI raised a $45 million seed round led by B Capital, E14 and Tectonic to cut the cost and latency of AI inference (single source).",
+    "url": "https://techstartups.com/2026/12/09/startup-funding-news-today-december-9-2026-overland-ai-brain-co-ceres-inco-ai-mecka-mottu-more/"
+   },
+   {
+    "text": "World Mechanics raised a $30 million pre-seed round led by Andreessen Horowitz to build tools that explain what physical AI models learn (single source).",
+    "url": "https://www.startuphub.ai/ai-news/funding-round/2026/world-mechanics-raises-30m-to-explain-robot-ai"
+   },
+   {
+    "text": "Benjamin Todd argues AI is progressing quickly in 'unverifiable' fuzzy domains such as social judgment, though hard-to-verify tasks may still bottleneck progress.",
+    "url": "https://www.techmeme.com/261209/p17"
+   },
+   {
+    "text": "A US official says JPMorgan CEO Jamie Dimon is among executives set to attend a White House roundtable on AI and critical-infrastructure security (CNBC via Techmeme; single source).",
+    "url": "https://www.techmeme.com/261209/p5"
+   },
+   {
+    "text": "Bloomberg reviews Amazon's $100 card-sized Bee Eclipse AI notetaker: useful advice from conversations, but it cannot keep original audio because of privacy safeguards.",
+    "url": "https://www.techmeme.com/261209/p29"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Canva (with Cora)",
+    "category": "Design",
+    "what": "An online design platform whose new AI assistant, Cora, creates and edits designs, presentations, websites and charts from prompts.",
+    "does": "Lets a PM produce launch visuals, one-pagers and simple decks without a designer, with results that open as editable designs.",
+    "examples": [
+     "Turn a product screenshot into a launch announcement graphic and social post",
+     "Draft a one-page feature summary for a stakeholder review",
+     "Mock up a simple landing page to test messaging with users"
+    ],
+    "url": "https://www.canva.com",
+    "pricing": "Free plan available; Cora rolling out to free and paid users (may change)"
+   },
+   {
+    "name": "Google Gemini",
+    "category": "General AI assistants",
+    "what": "Google's AI assistant, available as an app and inside Google Workspace, now with an agent that can carry out multi-step work tasks.",
+    "does": "Helps a PM summarise documents and email threads, draft specs, and, in Workspace, delegate recurring tasks to agents.",
+    "examples": [
+     "Summarise a long customer email thread in Gmail before a call",
+     "Draft a product requirements outline from meeting notes in Docs",
+     "Ask for a competitor comparison grounded in web search"
+    ],
+    "url": "https://gemini.google.com",
+    "pricing": "Free tier available; paid Google AI plans and Workspace plans (may change)"
+   },
+   {
+    "name": "Claude Code",
+    "category": "Building and coding",
+    "what": "Anthropic's agentic coding tool that works in a terminal, IDE or browser to read, write and run code in a project.",
+    "does": "Lets a PM build working prototypes, write data scripts, and understand an unfamiliar codebase by asking questions in plain language.",
+    "examples": [
+     "Build a clickable prototype of a new onboarding flow",
+     "Write a script that cleans an exported survey CSV",
+     "Ask how a feature is implemented before a technical review"
+    ],
+    "url": "https://claude.com/product/claude-code",
+    "pricing": "Included in Claude Pro at about $20/month and higher plans; not on the free plan (may change)"
+   },
+   {
+    "name": "Fireflies.ai",
+    "category": "Meetings and notes",
+    "what": "An AI meeting assistant that records, transcribes and summarises calls on Zoom, Google Meet and Microsoft Teams.",
+    "does": "Captures decisions and action items from customer and team meetings and makes past calls searchable.",
+    "examples": [
+     "Search all customer calls for mentions of a pricing objection",
+     "Send automatic action items after a sprint review",
+     "Share a summary of a user interview with the design team"
+    ],
+    "url": "https://fireflies.ai",
+    "pricing": "Free plan; Pro from $10/seat/month billed annually (may change)"
+   },
+   {
+    "name": "Aha! Roadmaps",
+    "category": "Feedback and roadmapping",
+    "what": "Product roadmapping software with an AI assistant for writing and organising strategy, features and ideas.",
+    "does": "Helps a PM connect goals to initiatives and features, draft feature descriptions, and manage idea portals for customer feedback.",
+    "examples": [
+     "Draft feature descriptions and user stories from a goal",
+     "Group incoming customer ideas into themes",
+     "Build a roadmap view for an executive review"
+    ],
+    "url": "https://www.aha.io",
+    "pricing": "Roadmaps from about $59/user/month; AI credits included in paid plans (may change)"
+   },
+   {
+    "name": "Pendo",
+    "category": "Analytics and experimentation",
+    "what": "A product analytics and in-app guidance platform that also offers agent analytics for measuring how people use AI features.",
+    "does": "Shows a PM which features and AI prompts users engage with, where they drop off, and lets them run in-app guides and surveys.",
+    "examples": [
+     "See which prompts users send to your AI assistant and where they abandon",
+     "Launch an in-app guide for a new feature and measure completion",
+     "Run an in-app survey after users try an AI feature"
+    ],
+    "url": "https://www.pendo.io",
+    "pricing": "Free plan for up to 500 monthly active users; free agent analytics allowance of 500 prompts/month (may change)"
+   },
+   {
+    "name": "Gong",
+    "category": "Discovery and customer research",
+    "what": "A revenue AI platform that records and analyses customer calls, emails and meetings.",
+    "does": "Gives a PM direct access to what customers say in sales and success calls, so they can find recurring needs and objections.",
+    "examples": [
+     "Find every call in the last quarter where customers mentioned a competitor",
+     "Pull verbatim quotes on a missing feature for a business case",
+     "Track how often a new feature comes up after launch"
+    ],
+    "url": "https://www.gong.io",
+    "pricing": ""
+   },
+   {
+    "name": "ClickUp Brain",
+    "category": "Specs and docs",
+    "what": "The AI layer inside ClickUp's project management and docs workspace.",
+    "does": "Helps a PM write specs and docs, summarise tasks and threads, and answer questions about project status across the workspace.",
+    "examples": [
+     "Draft a spec from a short feature brief",
+     "Summarise status across all tasks in a release",
+     "Generate a stakeholder update from recent task activity"
+    ],
+    "url": "https://clickup.com/ai",
+    "pricing": "AI add-on reported at about $9/user/month, or bundled in newer plans (may change)"
+   },
+   {
+    "name": "Lindy",
+    "category": "Automation and agents",
+    "what": "A platform for building AI agents that automate workflows across email, calendars, CRMs and other apps.",
+    "does": "Lets a PM set up agents that triage inboxes, schedule meetings, and route feedback without writing code.",
+    "examples": [
+     "Route tagged customer feedback emails into a spreadsheet",
+     "Have an agent schedule user interviews from a sign-up form",
+     "Send a weekly digest of new support tickets mentioning a feature"
+    ],
+    "url": "https://www.lindy.ai",
+    "pricing": "7-day free trial; paid plans start around $30–50/month depending on source (may change)"
+   },
+   {
+    "name": "Prezi",
+    "category": "Presentations and communication",
+    "what": "A presentation tool with AI features that turn text or documents into non-linear, zooming presentations.",
+    "does": "Helps a PM turn a document or outline into a presentation quickly for reviews, demos or interviews.",
+    "examples": [
+     "Turn a product requirements document into a review deck",
+     "Build a case-study presentation for an interview",
+     "Create a visual walkthrough of a user journey"
+    ],
+    "url": "https://prezi.com",
+    "pricing": "Free plan; paid plans reported from about $4/month (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme feed",
+    "Product Hunt feed",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy blocked all fetched hosts; items were written from web search results and Techmeme headline pages)"
+   ],
+   "singleSource": [
+    "OpenAI Dots outbound calls (Bloomberg)",
+    "Niantic Spatial Vega",
+    "BIF roundtable (ANI)",
+    "Malaysia dual sovereign AI (Bloomberg)",
+    "Inco AI seed",
+    "World Mechanics pre-seed",
+    "White House AI infrastructure roundtable (CNBC)",
+    "Muse Ember 1.1 price cut (secondary reports, not Meta's page)"
+   ]
+  },
+  "createdAt": "2026-12-10T01:45:00Z"
+ },
+ {
   "date": "2026-12-09",
   "subject": "AI PM Digest – Wed, 09 Dec 2026 – Microsoft asks Congress for AI law",
   "headline": "Microsoft asks Congress for an AI safety law",
