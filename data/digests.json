@@ -1,5 +1,371 @@
 [
  {
+  "date": "2026-12-11",
+  "subject": "AI PM Digest – Fri, 11 Dec 2026 – OpenAI's Codex finds critical Microsoft flaw",
+  "headline": "OpenAI's Codex helps find critical Microsoft flaw",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "OpenAI says its Codex agent helped a security researcher find NemesIIS, a critical flaw chain in Microsoft Exchange and SharePoint, which attackers began exploiting within hours of disclosure",
+    "what": "Adam Kues of Searchlight Cyber used OpenAI's Codex and Daybreak models to find NemesIIS, a chain of logic flaws in .NET Framework code shared by Exchange Server and SharePoint Server; on the Exchange servers tested it allowed remote code execution without signing in. It was reported to Microsoft on 2 December, patched on 8 December, and exploitation began within hours of disclosure, according to SecurityWeek.",
+    "why": "Artificial intelligence (AI) is now shortening both bug discovery and the attacker's window after a patch, so product teams must treat update speed, safe defaults and customer patch adoption as product features, not operations chores.",
+    "take": "If asked about AI agents in security, say the product question is no longer 'can AI find bugs' but 'how fast can our customers absorb fixes'.",
+    "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/",
+    "source": "SecurityWeek (also Sulat, ai.info, MLQ)"
+   },
+   {
+    "title": "Broadcom's AI semiconductor revenue reaches $22.3 billion in its fiscal fourth quarter, up 245% year on year, and it guides $26.0 billion for the next quarter",
+    "what": "Broadcom's earnings release filed with the US Securities and Exchange Commission (SEC) reports fiscal Q4 2026 AI semiconductor revenue of $22.3 billion, up 245% year on year, above the $21.7 billion it had guided. Chief executive Hock Tan expects $26.0 billion of AI semiconductor revenue in Q1 of fiscal 2027.",
+    "why": "Custom chips and networking for hyperscalers are scaling fast, which shapes how much inference capacity exists and what model prices product teams can plan around over the next year.",
+    "take": "Use it to show you understand that AI unit economics depend on the hardware layer, and that more custom silicon supply tends to push per-token prices down over time.",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "source": "Broadcom 8-K filing (SEC)"
+   },
+   {
+    "title": "Nvidia files its delayed quarterly report, which daily digests say lists 11 risk factors versus three last quarter, including possibly material export-control fines",
+    "what": "Nvidia had delayed its Form 10-Q quarterly report after finding material weaknesses in internal controls during a board investigation that also examined possible export-control violations. Digests covering the filing report 11 risk factors versus three last quarter, including export-control fines that could be material and government investigations involving chief executive Jensen Huang (details from secondary digests).",
+    "why": "Nvidia supplies most of the compute behind AI products; governance and export-control risk at the dominant supplier is a platform risk that can reach model availability and prices.",
+    "take": "A strong answer on AI strategy names supplier concentration as a risk and explains how multi-provider architecture hedges it.",
+    "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-10-2026-google-ships-agent-coworkers-nvidias-damaging-10-q-codex-gec",
+    "source": "DEV Community daily digest; background from The Next Web and South China Morning Post"
+   },
+   {
+    "title": "A bipartisan trio of US House lawmakers releases draft legislation setting safety requirements for frontier AI developers",
+    "what": "Nextgov reports that three House lawmakers released draft legislation this week proposing safety requirements for frontier artificial intelligence (AI) firms, building on an outline from November, with formal introduction planned in the next Congress. The earlier Great American AI Act discussion draft it builds on covered transparency, critical safety incident reporting, whistleblower protections and independent verification for large frontier developers, with three-year pre-emption of some state laws.",
+    "why": "Together with Microsoft's call for a law last week, federal rules on model evaluation and incident reporting look more likely, which would add launch gates and reporting duties for teams building on frontier models.",
+    "take": "Be ready to explain the difference between rules for model developers and rules for the companies deploying their models.",
+    "url": "https://www.nextgov.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417586/",
+    "source": "Nextgov/FCW (also Route Fifty, Future of Privacy Forum)"
+   }
+  ],
+  "modelsPricing": [],
+  "tools": [
+   {
+    "name": "Proton Lumo Code",
+    "what": "A free, open-source coding agent from Proton for macOS, Windows and Linux, according to a daily digest (single source; not confirmed on Proton's own site).",
+    "test": "Install it, open a small personal repository, ask it to add one feature and write a test, and note which actions it asks you to approve.",
+    "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-10-2026-google-ships-agent-coworkers-nvidias-damaging-10-q-codex-gec"
+   },
+   {
+    "name": "Whalesync Workflows",
+    "what": "Lets users describe an automation in plain language; an AI agent builds the steps and Whalesync runs them, per a Product Hunt digest (single source).",
+    "test": "Describe one weekly chore, such as copying new feedback rows from a sheet into a Notion database, and check whether the generated steps are correct.",
+    "url": "https://github.com/HuggerHustle/ai-radar/issues/442"
+   }
+  ],
+  "tool": {
+   "name": "Proton Lumo Code",
+   "what": "A free, open-source coding agent from Proton for macOS, Windows and Linux, according to a daily digest (single source; not confirmed on Proton's own site).",
+   "test": "Install it, open a small personal repository, ask it to add one feature and write a test, and note which actions it asks you to approve.",
+   "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-10-2026-google-ships-agent-coworkers-nvidias-damaging-10-q-codex-gec"
+  },
+  "concepts": [
+   {
+    "title": "Patch-to-exploit window: designing for fast customer updates",
+    "body": "The patch-to-exploit window is the time between a fix being published and attackers using the flaw against systems that have not updated. Attackers can now read a patch, work out the flaw and exploit it within hours, as with NemesIIS today.\n\nFor a product manager (PM), this makes update experience a security feature: automatic updates by default, clear in-product prompts for administrators, and temporary mitigations for customers who cannot patch yet. Useful metrics are the share of installs on the latest version after 24 and 72 hours, and the median time for customers to adopt a security fix."
+   },
+   {
+    "title": "Threat modelling for product managers",
+    "body": "Threat modelling is a structured way to ask, before building, who might attack a feature, what they want, and how they could get it: for example, spoofing a user, tampering with data, leaking information or abusing permissions.\n\nFor AI features, a PM should run a short threat-model session at spec time covering prompt injection, data leakage through outputs and misuse of agent actions. The output is a list of mitigations with owners, written into the spec next to the acceptance criteria, so security is designed in rather than patched on after launch."
+   },
+   {
+    "title": "Data poisoning: attacks through training and retrieval data",
+    "body": "Data poisoning means an attacker plants misleading or malicious content in data a model learns from or retrieves, such as public web pages, shared documents or user feedback, so the model later behaves the way the attacker wants.\n\nPMs decide which data sources a feature trusts. Trade-offs include allowing open user-generated content versus restricting to vetted sources, and how quickly new content is indexed. Mitigations include source allow-lists, provenance tracking, review of feedback used for training, and monitoring for sudden shifts in answers on sensitive topics."
+   },
+   {
+    "title": "Secure-by-default configuration for AI features",
+    "body": "Secure by default means the safest reasonable setting is the one a customer gets without doing anything: agent actions need approval, data sharing is off, and access is limited to the least needed.\n\nMost customers never change defaults, so the default is the real policy. The PM trade-off is friction versus risk: stricter defaults can lower activation. A common pattern is safe defaults with clear, logged opt-ins for administrators, and tracking how many workspaces change each setting to learn whether a default is too strict."
+   },
+   {
+    "title": "Temperature and top-p: the sampling controls behind model creativity",
+    "body": "When a model generates text it picks each next token from a probability distribution. Temperature reshapes that distribution (low means more predictable, high means more varied), and top-p limits choices to the smallest set of tokens covering a chosen share of probability.\n\nFor a PM these settings are product decisions: low temperature suits extraction, classification and support answers where consistency matters, while higher values suit brainstorming. Changing them changes evaluation results, so they should be versioned with the prompt and tested like any other change."
+   },
+   {
+    "title": "Speculative decoding: a small model drafts, a big model checks",
+    "body": "Speculative decoding speeds up generation by having a small, fast draft model propose several tokens, which the large model then verifies in one pass. When the guesses are right, many tokens are accepted at once, so output arrives faster with the same quality as the large model alone.\n\nPMs meet this as lower latency and sometimes lower cost from providers or self-hosted stacks. It helps most on predictable text such as code and structured output. It is a reason latency can improve without a model change, so benchmark speed per workload rather than trusting a single number."
+   },
+   {
+    "title": "Scaling laws: how model size, data and compute predict quality",
+    "body": "Scaling laws are empirical relationships showing that model performance improves predictably as you increase parameters, training data and compute, with diminishing returns at each step.\n\nThey explain why labs spend heavily on chips, which links today's Broadcom and Nvidia news to product roadmaps. For a PM, they set expectations: the next model is likely to be better at many tasks, so avoid building features that only patch today's weaknesses, and design products that gain automatically when the underlying model improves."
+   },
+   {
+    "title": "Chunking strategies for retrieval-augmented generation",
+    "body": "Retrieval-augmented generation (RAG) splits documents into chunks, stores them, and retrieves the most relevant chunks to give the model as context. Chunking choices include fixed size, splitting by headings or paragraphs, and overlapping chunks so ideas are not cut in half.\n\nChunk size is a real trade-off: small chunks retrieve precisely but lose context; large chunks keep context but add noise and token cost. A PM should ask the team to compare chunking options on a golden question set and track answer accuracy and cost per query, not pick a default blindly."
+   },
+   {
+    "title": "Hybrid search: combining keyword and vector retrieval",
+    "body": "Hybrid search runs a keyword search (good at exact terms like product codes, names and error messages) and a vector search (good at meaning and paraphrases), then merges the results.\n\nFor PMs it matters because users mix both kinds of query: 'refund policy' and 'order 48213 not arrived'. Pure vector search can miss exact identifiers, and pure keyword search misses synonyms. Measure recall on real query logs split by query type, and expect hybrid to help most in support, commerce and internal-knowledge products."
+   },
+   {
+    "title": "Semantic caching: reusing answers to similar questions",
+    "body": "A semantic cache stores previous questions and answers and, when a new question means nearly the same thing, returns the stored answer instead of calling the model again.\n\nIt can cut cost and latency for repetitive traffic such as FAQs. The PM trade-offs are freshness and personalisation: a cached answer may be outdated or wrong for a different user's context. Decide which intents are safe to cache, set expiry rules, and monitor cache hit rate alongside complaint rate on cached answers."
+   },
+   {
+    "title": "Outcome-based pricing: charging per resolved task",
+    "body": "Outcome-based pricing charges customers for results, such as a resolved support ticket or a booked meeting, rather than for seats or tokens.\n\nIt aligns price with value and is attractive for AI agents that replace work, but it shifts risk to the vendor: you pay for failed attempts and must agree with customers on what counts as an outcome. PMs need clear outcome definitions, audit logs customers trust, and a margin model that holds when the agent needs several tries."
+   },
+   {
+    "title": "Customer acquisition cost payback for AI products",
+    "body": "Customer acquisition cost (CAC) payback is how many months of gross profit from a customer it takes to recover what you spent to win them.\n\nIn AI products inference costs reduce gross margin, so payback can be much longer than in traditional software even at the same price. PMs influence this through usage limits, model routing to cheaper models, and pricing tiers. When presenting a growth plan, show payback using real cost per active user, not list price alone."
+   },
+   {
+    "title": "Novelty effect in AI feature experiments",
+    "body": "The novelty effect is a temporary lift in usage that happens because something is new, not because it is better. AI features are especially prone to it: people try the shiny new assistant, then many stop.\n\nPMs should run experiments long enough to see the curve flatten, compare new and existing users separately, and judge success on retention of the feature after several weeks. A launch that looks like a win in week one can be flat by week four."
+   },
+   {
+    "title": "Engagement traps: when more time in an AI product means it is failing",
+    "body": "For many AI products, more messages or longer sessions can mean the assistant is not solving the problem and users are rephrasing or correcting it.\n\nPMs should pair engagement metrics with task-success measures: did the user complete the job, how many turns did it take, and did they come back for a new task rather than retry the same one. Good north-star candidates are tasks completed per user, with turns per successful task as a diagnostic."
+   },
+   {
+    "title": "Calibration: does the model's confidence match its accuracy",
+    "body": "A model is well calibrated if, among answers it marks as 90% confident, about 90% are correct. Calibration is measured with reliability charts or expected calibration error.\n\nPMs care because confidence scores drive product behaviour: auto-approve when confident, route to a human when not. If confidence is poorly calibrated, these thresholds either let errors through or overload reviewers. Check calibration on your own data before using any confidence score to make decisions."
+   },
+   {
+    "title": "Suggested prompts: designing for the blank-box problem",
+    "body": "An empty chat box gives users no idea what the product can do. Suggested prompts, starter chips and contextual examples show capabilities and help users get a first good result.\n\nPMs should pick suggestions from real successful tasks, tailor them to context (the page, role or data the user has), and refresh them as capabilities change. Measure click-through on suggestions and success rate of suggested versus typed prompts to learn which capabilities users actually value."
+   },
+   {
+    "title": "Citations and source attribution in AI answers",
+    "body": "Citation design shows users where an AI answer came from: inline links, footnotes, quoted snippets or a sources panel.\n\nGood citations build trust and let users verify claims, which matters in health, finance and enterprise knowledge tools. The PM trade-offs are clutter versus transparency, and making sure citations actually support the sentence they sit next to. Track citation click rate and run audits on whether cited sources really back the claims."
+   },
+   {
+    "title": "Critical safety incident reporting under proposed frontier AI laws",
+    "body": "Several proposed laws, including the House draft in today's news and the earlier Great American AI Act draft, would require large frontier model developers to report serious safety incidents to a government body within set time limits.\n\nFor PMs at labs and at companies building on frontier models, this means defining what counts as an incident, logging enough to investigate it, and having a clear path from a user report to a legal decision. Products built on third-party models may also need contract terms on how providers share incident information."
+   },
+   {
+    "title": "Whistleblower protections in AI safety laws",
+    "body": "Whistleblower provisions protect employees who report safety risks or legal violations at AI developers from retaliation, and sometimes give them a direct channel to regulators.\n\nThe idea appears in several frontier AI proposals. For PMs it means internal escalation channels for safety concerns need to work well, because problems ignored inside can now go outside. Teams should document safety trade-offs in launch reviews so decisions can be explained later."
+   },
+   {
+    "title": "Code-mixed language handling (Hinglish and similar)",
+    "body": "Code-mixing is when users switch languages within a sentence, such as Hindi and English written in Latin script ('kal meeting reschedule kar do'). It is very common in Indian messaging and voice input.\n\nModels trained mostly on single-language text can misread intent or reply in the wrong language or script. PMs building for India should collect real code-mixed queries for evaluation, decide reply-language rules (match the user, or follow a setting), and measure task success separately for code-mixed inputs."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Patch-to-exploit window: designing for fast customer updates",
+   "body": "The patch-to-exploit window is the time between a fix being published and attackers using the flaw against systems that have not updated. Attackers can now read a patch, work out the flaw and exploit it within hours, as with NemesIIS today.\n\nFor a product manager (PM), this makes update experience a security feature: automatic updates by default, clear in-product prompts for administrators, and temporary mitigations for customers who cannot patch yet. Useful metrics are the share of installs on the latest version after 24 and 72 hours, and the median time for customers to adopt a security fix."
+  },
+  "india": [
+   {
+    "text": "Fireflies.ai, whose chief executive calls India its second-largest market by users, is reported to be planning cheaper India-specific subscriptions; Inc42 also reports recorder pre-orders opening in January.",
+    "url": "https://letsdatascience.com/news/fireflies-plans-new-workplace-tools-and-india-specific-prici-c072255d"
+   },
+   {
+    "text": "Analytics India Magazine (AIM) reported on 9 December that Indian AI companies raised $1.6 billion in the first nine months of 2026, with the number of rounds down 42%, as investors became more selective.",
+    "url": "https://analyticsindiamag.com/ai-features/how-vc-funds-changed-their-investment-strategies-in-2026-1"
+   },
+   {
+    "text": "AI startup Curium raised $9 million in a round led by General Catalyst with Nexus Venture Partners and Vicus Ventures; Tech Mahindra partnered with Bengaluru robotics startup CynLr (single source).",
+    "url": "https://tice.news/tice-dispatch/startup-news-december-10-2026-12896554"
+   }
+  ],
+  "question": {
+   "q": "You are the product manager for an enterprise software product used on customers' own servers. AI tools now find serious flaws quickly and attackers exploit them within hours of a patch. How would you change the product to protect customers?",
+   "framing": "Users are customer IT administrators who must balance uptime with security; the goal is to shrink the time customers stay exposed after a fix ships, without breaking their systems.",
+   "tradeoff": "Automatic updates protect more customers faster but risk outages and loss of administrator control; options include auto-applied temporary mitigations, staged rollouts, and clear in-product alerts with a one-click update path.",
+   "metric": "North star: median hours from fix release to customer adoption, plus the share of installs patched within 24 and 72 hours; guardrails are update-caused incidents and support tickets. Recommend default automatic security updates with an opt-out for administrators."
+  },
+  "alsoNotable": [
+   {
+    "text": "US Democrats signal sweeping AI rules, including a new federal AI regulator, a ban on recursive self-improvement and legislated chip export controls (single source).",
+    "url": "https://en.sedaily.com/world/2026/12/10/us-democrats-signal-sweeping-ai-rules-checking-big-tech"
+   },
+   {
+    "text": "OpenAI fixed elevated errors affecting ChatGPT on the web, Projects and Work on 10 December and marked the incident resolved.",
+    "url": "https://www.esecurityplanet.com/threats/news-chatgpt-down-openai-web-dots-work-errors-december-10-2026/"
+   },
+   {
+    "text": "Runlayer, which secures enterprise AI agents, reportedly raised a $90 million Series B led by Iconiq, with Satya Nadella and Mustafa Suleyman investing (single source).",
+    "url": "https://www.newsminimalist.com/articles/runlayer-raises-dollar90m-led-by-iconiq-with-nadella-and-suleyman-investing-2a064a59"
+   },
+   {
+    "text": "Physical AI startup ZaiNar raised $190 million at a $3.5 billion valuation, according to Axios Pro (single source).",
+    "url": "https://www.axios.com/pro/enterprise-software-deals/2026/12/10/zainar-physical-ai-funding"
+   },
+   {
+    "text": "Ascertain raised $24 million to automate healthcare administration, such as insurance approvals, with agentic AI.",
+    "url": "https://techstartups.com/2026/12/10/health-tech-startup-ascertain-raises-24m-to-automate-healthcares-administrative-workflows-with-agentic-ai/"
+   },
+   {
+    "text": "The Neuron reports that Exa, a search engine for AI agents, raised $500 million at a $7 billion valuation; Newcomer had reported talks at that valuation in November (not confirmed by the company).",
+    "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-10-2026/"
+   },
+   {
+    "text": "Marketing-technology launches: Attio added always-on customer relationship management (CRM) agents, ACI launched agentic commerce for AI-initiated purchases, and Giga launched Envoy, a shopping agent inside retailers' own apps (single source).",
+    "url": "https://agilebrandguide.com/yesterdays-marketing-technology-ai-news-december-10-2026/"
+   },
+   {
+    "text": "Adora launched Ask Adora, an agent that coordinates specialist agents for enterprise advertising and marketing workflows (single source).",
+    "url": "https://martech.org/the-latest-ai-powered-martech-news-and-releases/"
+   },
+   {
+    "text": "Anthropic's Claude release notes (9 December) list a beta IP Allowlist application programming interface (API), customer-managed encryption keys and general availability of Security Center for enterprise users (third-party log; single source).",
+    "url": "https://releasebot.io/updates/anthropic/claude"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Looppanel",
+    "category": "Usability testing",
+    "what": "An AI research repository that records, transcribes and analyses user interviews and usability tests.",
+    "does": "It auto-transcribes sessions, tags notes against your research questions and helps you find patterns across many interviews quickly.",
+    "examples": [
+     "Upload ten onboarding usability calls and pull every moment users got stuck",
+     "Tag interview notes by research question before a discovery readout",
+     "Search past research for quotes about pricing before writing a spec"
+    ],
+    "url": "https://www.looppanel.com",
+    "pricing": ""
+   },
+   {
+    "name": "Linear",
+    "category": "Roadmapping and planning",
+    "what": "An issue-tracking and product-planning tool with built-in AI features and an agent.",
+    "does": "It helps PMs plan projects and initiatives, track delivery and use AI to draft, triage and summarise issues.",
+    "examples": [
+     "Turn a spec's acceptance criteria into linked issues for a sprint",
+     "Review a product pipeline view before a quarterly planning meeting",
+     "Ask the agent to summarise what shipped in a project for a stakeholder update"
+    ],
+    "url": "https://linear.app",
+    "pricing": "Free plan; Basic about $10 per user per month billed yearly (may change)"
+   },
+   {
+    "name": "Krisp",
+    "category": "Meetings and notes",
+    "what": "An AI meeting assistant combining noise cancellation with transcription and AI meeting notes.",
+    "does": "It removes background noise on calls and produces transcripts, summaries and action items without a bot joining the meeting.",
+    "examples": [
+     "Take clean notes on customer calls from a noisy home or co-working space",
+     "Get action items after a sprint review without a note-taker",
+     "Search last week's stakeholder calls for a decision on scope"
+    ],
+    "url": "https://krisp.ai",
+    "pricing": "7-day free trial; Core from about $8 per user per month billed annually (may change)"
+   },
+   {
+    "name": "Microsoft Clarity",
+    "category": "Analytics",
+    "what": "A free behaviour-analytics tool with session recordings, heatmaps and Copilot AI summaries.",
+    "does": "It shows where users click, scroll and struggle, and its Copilot summarises recordings and heatmaps into plain-language insights.",
+    "examples": [
+     "Summarise 100 sessions of a new checkout flow to find drop-off causes",
+     "Compare mobile and desktop heatmaps for a landing page before a redesign",
+     "Find rage clicks on an AI feature's entry point after launch"
+    ],
+    "url": "https://clarity.microsoft.com",
+    "pricing": "Free (may change)"
+   },
+   {
+    "name": "Google AI Studio",
+    "category": "Prototyping",
+    "what": "Google's browser workspace for trying Gemini models and building apps from prompts in Build mode.",
+    "does": "PMs can describe an app in plain language and get a working web prototype with code they can edit, export or deploy.",
+    "examples": [
+     "Build a clickable prototype of an AI feature for a customer interview",
+     "Test how a Gemini model handles your real prompts before writing a spec",
+     "Create an internal demo that calls a model to classify feedback"
+    ],
+    "url": "https://aistudio.google.com",
+    "pricing": ""
+   },
+   {
+    "name": "Framer",
+    "category": "Design",
+    "what": "A website design and publishing tool with AI features for generating and editing pages.",
+    "does": "It lets PMs and designers turn prompts into page layouts and publish polished landing pages without engineering help.",
+    "examples": [
+     "Create a waitlist landing page to test demand for a new feature",
+     "Mock up three positioning variants for a launch page and A/B test them",
+     "Publish a beta programme page with signup in an afternoon"
+    ],
+    "url": "https://www.framer.com",
+    "pricing": "Free plan; paid plans from about $10 per site per month, with AI credits (may change)"
+   },
+   {
+    "name": "Zed",
+    "category": "Building and coding",
+    "what": "A fast code editor with a built-in AI agent that can edit code, run commands with permission and connect to Model Context Protocol (MCP) tools.",
+    "does": "Technical PMs can read code, make small changes and prototype with an agent, using Zed's hosted models or their own API keys.",
+    "examples": [
+     "Ask the agent to explain how a feature flag is wired before a spec review",
+     "Make a copy change in the codebase and open it for engineering review",
+     "Prototype a small script that analyses exported feedback"
+    ],
+    "url": "https://zed.dev",
+    "pricing": "Editor free; Pro about $10 per month including $5 of tokens (may change)"
+   },
+   {
+    "name": "Presentations.AI",
+    "category": "Presentations",
+    "what": "An AI presentation maker that turns a prompt or document into a designed slide deck.",
+    "does": "It drafts structured, on-brand slides so PMs spend time on the story rather than formatting.",
+    "examples": [
+     "Turn a one-page product requirements document into a review deck",
+     "Create a quarterly roadmap presentation from bullet notes",
+     "Draft a launch readout for leadership with charts and key metrics"
+    ],
+    "url": "https://www.presentations.ai",
+    "pricing": "Free tier; Pro about $20 per month (may change)"
+   },
+   {
+    "name": "Proton Lumo",
+    "category": "General AI assistant",
+    "what": "A privacy-focused AI assistant from Proton that does not use conversations for training, available on web, mobile and desktop.",
+    "does": "It handles everyday writing, research and analysis for PMs who need to work with sensitive material and want stronger privacy defaults.",
+    "examples": [
+     "Summarise confidential interview notes without sending them to an ad-supported service",
+     "Draft a competitive analysis from pasted public sources",
+     "Create reusable skills for weekly status-update drafting"
+    ],
+    "url": "https://lumo.proton.me",
+    "pricing": "Free tier; Lumo Plus about $12.99 per month (may change)"
+   },
+   {
+    "name": "Pipedream",
+    "category": "Automation and agents",
+    "what": "A developer-friendly workflow automation platform with thousands of app connectors and AI steps.",
+    "does": "PMs can connect tools such as forms, spreadsheets, Slack and models to automate research, feedback and reporting chores.",
+    "examples": [
+     "Classify new feedback-form entries with a model and post themes to Slack",
+     "Pull weekly metrics from an API into a sheet for a status update",
+     "Alert the team when an app-store review mentions a new feature"
+    ],
+    "url": "https://pipedream.com",
+    "pricing": "Free plan available; paid tiers vary (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy); items written from web search results"
+   ],
+   "singleSource": [
+    "Proton Lumo Code",
+    "Whalesync Workflows",
+    "US Democrats' AI plan",
+    "Runlayer funding",
+    "ZaiNar funding",
+    "Attio/ACI/Giga launches",
+    "Ask Adora",
+    "Anthropic security features",
+    "Curium funding and Tech Mahindra–CynLr"
+   ]
+  },
+  "createdAt": "2026-12-11T01:45:00Z"
+ },
+ {
   "date": "2026-12-10",
   "subject": "AI PM Digest – Thu, 10 Dec 2026 – Google takes Gemini agent global",
   "headline": "Google takes its Gemini agent global and lets it run rivals' models",
