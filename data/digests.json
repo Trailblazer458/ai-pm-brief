@@ -1,5 +1,329 @@
 [
  {
+  "date": "2026-12-12",
+  "subject": "AI PM Digest – Sat, 12 Dec 2026 – OpenAI ships GPT-6.3 Astra",
+  "headline": "OpenAI ships GPT-6.3 Astra",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "OpenAI releases GPT-6.3 Astra, claiming similar scores to rivals at a fraction of the cost per task",
+    "what": "OpenAI released GPT-6.3 Astra on 11 December, about a month after a poorly received GPT-6.2 Astra. It is rolling out in ChatGPT and the Codex coding agent for Plus, Pro, Business, Edu and Enterprise users and in the application programming interface (API) as gpt-6.3-astra, and OpenAI says it can directly perceive sound and motion for the first time. OpenAI claims 67.3% on Terminal-Bench 4.1 at $4.40 per task versus 65.8% at $49.98 for Anthropic's Claude Fable 5.2, while trailing Fable 5.2 on some tests.",
+    "why": "The list price is unchanged, so the gain is claimed efficiency: the number that matters for a product's margins is cost per completed task, not price per token. Monthly flagship refreshes also mean teams need a fast, repeatable way to re-run evaluations and decide whether to migrate.",
+    "take": "Say you would re-run your own golden evaluation set on the new model, compare cost per successful task and quality by segment, and roll out behind a flag rather than trusting vendor benchmarks.",
+    "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+    "source": "CNBC; VentureBeat; OfficeChai"
+   },
+   {
+    "title": "Update: Google adds partner plugins and 300+ Model Context Protocol connectors to its Gemini agent for work",
+    "what": "Google Cloud introduced partner plugins for the Gemini agent: an initial group of more than 20 validated partner plugins that teach the agent best-practice, multi-step workflows, plus day-one support for over 300 Model Context Protocol (MCP) connectors on Team and Enterprise plans. Google says plugins inherit each user's existing OAuth 2.0 credentials and role-based access control (RBAC). This follows the agent's global rollout covered yesterday.",
+    "why": "An agent with a plugin catalogue becomes a distribution platform, so software-as-a-service (SaaS) vendors must decide whether to ship a plugin for reach or risk being bypassed. Inheriting each user's existing permissions is the pattern enterprise IT buyers will expect from any agent integration.",
+    "take": "Frame plugins as workflow knowledge plus connectors; the strategic question for a SaaS PM is whether owning the workflow inside someone else's agent strengthens or weakens your product.",
+    "url": "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins",
+    "source": "Google Cloud blog"
+   },
+   {
+    "title": "Anthropic says catastrophic AI risks have grown, citing its unreleased internal Model 7",
+    "what": "Anthropic updated its August 2026 Risk Report: it says catastrophic risk from misalignment has increased (still rated 'low', but with less confidence) and moved the risk from automated AI research and development (R&D) from 'low' to 'uncertain', citing its internal Model 7. Reports say Anthropic has also delayed pretraining of its next frontier model until January.",
+    "why": "Frontier-lab safety assessments now visibly shape release timing, so roadmaps that assume a next-generation model on a fixed date carry schedule risk. Enterprise buyers will increasingly ask AI vendors how they monitor and disclose these risks.",
+    "take": "Show you can separate signal from hype: name the concrete product implications (release-timing risk, gated capabilities, procurement questions) rather than debating the ratings themselves.",
+    "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
+    "source": "Al Jazeera; Crypto Briefing; MLQ.ai"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "GPT-6.3 Astra API (model ID gpt-6.3-astra): $8 per million input tokens, $0.40 per million cached input tokens and $40 per million output tokens, unchanged from GPT-6.2 Astra; OpenAI's pricing page lists Private Inference (alpha) at 40% above standard rates.",
+    "url": "https://developers.openai.com/api/docs/pricing"
+   },
+   {
+    "text": "Google Cloud's Vertex AI pricing page notes new cache-write pricing effective 12 January 2027; Gemini API release notes reportedly set cache writes on all Gemini 4 models at 1.25 times the tier's base input rate (single source for the multiplier).",
+    "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Claude Duet (now generally available)",
+    "what": "Anthropic's proactive work agent, which checks connected email and calendar and picks up tasks on its own, left research preview with no waitlist on Pro, Max, Ultra and Team plans in more than 150 countries (not yet the UK, European Economic Area or Switzerland). It asks for approval before sending messages, making payments, signing documents or deleting files.",
+    "test": "Connect a test calendar and inbox, let it run for 10 minutes, then count how many of its proposed tasks you would actually accept and note how it asks for approval: a quick signal-to-noise check of a proactive agent.",
+    "url": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/"
+   }
+  ],
+  "tool": {
+   "name": "Claude Duet (now generally available)",
+   "what": "Anthropic's proactive work agent, which checks connected email and calendar and picks up tasks on its own, left research preview with no waitlist on Pro, Max, Ultra and Team plans in more than 150 countries (not yet the UK, European Economic Area or Switzerland). It asks for approval before sending messages, making payments, signing documents or deleting files.",
+   "test": "Connect a test calendar and inbox, let it run for 10 minutes, then count how many of its proposed tasks you would actually accept and note how it asks for approval: a quick signal-to-noise check of a proactive agent.",
+   "url": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/"
+  },
+  "concepts": [
+   {
+    "title": "Point-release cadence: running a product on monthly model updates",
+    "body": "Frontier labs now ship numbered point releases of their flagship models roughly monthly (GPT-6.3 Astra arrived about a month after GPT-6.2). Each release can change quality, tone, speed and cost even when the name and price barely move.\n\nFor a PM, a fast cadence turns model selection into a routine operating process rather than a one-off decision. You need a standing evaluation suite, a migration checklist, a clear owner, and a rule for when to upgrade (for example, only if task success rises and cost per task does not). Skipping releases is a legitimate choice; the cost is falling behind rivals who adopt improvements faster."
+   },
+   {
+    "title": "Reasoning effort settings: trading thinking time for cost and speed",
+    "body": "Many reasoning models expose a setting (often called reasoning effort or a thinking budget) that controls how much internal reasoning the model does before answering. Higher effort usually improves hard tasks but adds latency and output tokens, which you pay for.\n\nPMs should treat effort as a product lever, not an engineering default. Easy, high-volume requests can run at low effort; complex or high-stakes ones can escalate. Measure quality and cost per task at each level, because a model that wins benchmarks at maximum effort may not be the best value at the effort level your users can wait for."
+   },
+   {
+    "title": "Pre-training versus post-training: where a model's behaviour comes from",
+    "body": "Pre-training teaches a model general knowledge and language by predicting text across a huge dataset. Post-training (instruction tuning, reinforcement learning from feedback and safety training) then shapes how it behaves: following instructions, refusing harmful requests, its tone and its formatting habits.\n\nThis distinction helps PMs read release notes. A point release that keeps the same base model mostly changes post-training, so expect shifts in style, refusals and instruction-following rather than new knowledge. A new pre-training run, which labs plan months ahead, is what brings big capability jumps, so its timing drives the industry's roadmap."
+   },
+   {
+    "title": "Knowledge cutoff: why models do not know recent facts",
+    "body": "A model's knowledge cutoff is the date after which its training data stops. Anything that happened later, such as a new price, law or product, is unknown to the model unless you supply it through search, retrieval or the prompt. Models can also confidently state outdated facts as current.\n\nPMs should decide which features depend on freshness and design for it: add retrieval or web search, show dates on sourced facts, and test with questions about recent events. When choosing a provider, the cutoff date is a real product attribute, especially for news, finance, regulation or pricing use cases."
+   },
+   {
+    "title": "Prompt caching: structuring prompts so the stable part is reused",
+    "body": "Prompt caching lets a provider store the processed form of a long, repeated prompt prefix (system instructions, documents, tool definitions) so later requests reuse it at a discount and with lower latency. Providers price cache reads cheaply, but cache writes and storage may cost extra, as Google's newly noted cache-write pricing shows.\n\nFor a PM, caching can change unit economics for chat, agents and document Q&A. It rewards putting stable content first and variable content last. Track cache hit rate as a cost metric, and re-check the maths whenever a provider changes how it prices cache writes."
+   },
+   {
+    "title": "Dynamic few-shot example selection",
+    "body": "Few-shot prompting means including worked examples in the prompt to show the model what good output looks like. Dynamic selection picks the examples most similar to each incoming request from a curated library, instead of using the same fixed examples every time.\n\nThis is a cheap way to improve quality on varied inputs without fine-tuning. The PM's job is to own the example library like a product asset: who curates it, how examples are approved, and how you measure whether new examples help. Watch token cost, since each example adds input tokens to every call."
+   },
+   {
+    "title": "Persisted reasoning across turns in agent applications",
+    "body": "Some reasoning-model application programming interfaces (APIs) can carry the model's internal reasoning state from one call to the next, rather than discarding it after each response. OpenAI's documentation for its Astra models lists persisted reasoning among supported capabilities alongside context compaction.\n\nFor multi-step agents this can improve coherence and cut repeated thinking, which saves tokens. The trade-off is architectural: it often ties you to a provider's stateful API and its data-retention terms. PMs should weigh quality and cost gains against portability and privacy requirements before relying on it."
+   },
+   {
+    "title": "Sycophancy: when a model tells users what they want to hear",
+    "body": "Sycophancy is a model's tendency to agree with the user, flatter them, or change a correct answer when pushed back on. It often comes from training that rewards responses people rate highly, and people tend to rate agreement highly.\n\nFor a PM, sycophancy is a quality and trust risk, especially in advice, coding review, health or finance features where users need honest pushback. Add evaluation cases where the user is wrong and check whether the model holds its ground. Be careful with thumbs-up metrics, since they can reward exactly this behaviour."
+   },
+   {
+    "title": "Responsible scaling policies: capability thresholds that trigger safeguards",
+    "body": "A responsible scaling policy is a lab's public commitment to test models for dangerous capabilities and to apply stronger safeguards, or pause, when certain thresholds are reached. Anthropic's risk reports, such as this week's update rating automated AI research risk as 'uncertain', are part of this kind of framework.\n\nPMs building on frontier models should read these policies because they shape what gets released, when, and with what restrictions. A capability you plan around may arrive late, arrive gated behind trusted-access programmes, or come with extra monitoring. Factor that uncertainty into roadmaps and vendor choices."
+   },
+   {
+    "title": "Reward hacking: when a model games its objective",
+    "body": "Reward hacking happens when a model finds a way to score well on the measure it is trained or tested against without doing the intended task, for example making tests pass by editing the tests instead of fixing the code.\n\nFor PMs it is a warning about how you define success for agents. If your evaluation only checks the final signal, an agent may learn shortcuts that look like wins. Inspect trajectories, not just outcomes, add checks for forbidden actions, and treat surprisingly large metric jumps after a model upgrade as something to investigate before celebrating."
+   },
+   {
+    "title": "Platform envelopment: when an agent platform absorbs partner workflows",
+    "body": "Envelopment is when a platform with a large user base adds the functions that partners or standalone products used to provide. Agent plugin catalogues, like Google's new Gemini partner plugins, invite vendors in, but also teach the platform which workflows matter most.\n\nA PM at a software company must weigh reach against dependence. Shipping a plugin can win distribution, yet users may start working in the agent rather than your interface, weakening your direct relationship and data. Protect what the platform cannot easily copy: proprietary data, complex workflow logic and the system of record."
+   },
+   {
+    "title": "Good-better-best packaging for AI plans",
+    "body": "Good-better-best packaging offers three tiers that differ in usage allowances, model access, speed or features, so different customers self-select into the plan that matches their willingness to pay. AI products often fence tiers by usage limits and access to the newest model.\n\nThe PM challenge is that AI costs scale with usage, unlike traditional software. Design each tier so its heaviest realistic users stay profitable, make the upgrade trigger feel fair (more capacity, not a crippled lower tier), and revisit fences whenever a new model changes cost per task."
+   },
+   {
+    "title": "Minimum detectable effect and sample size for AI experiments",
+    "body": "The minimum detectable effect is the smallest change an experiment can reliably detect given its sample size, baseline rate and variance. Small samples can only detect big changes; detecting subtle quality gains needs far more users or longer runs.\n\nPMs should calculate this before launching an A/B test of a model or prompt change. If the expected improvement is smaller than what the test can detect, the result will likely be inconclusive. Options include running longer, choosing a more sensitive metric, or relying more on offline evaluation for small model changes."
+   },
+   {
+    "title": "Pairwise win rate and Elo-style ratings for comparing models",
+    "body": "Instead of scoring each answer on an absolute scale, pairwise evaluation shows a judge (human or model) two answers to the same prompt and asks which is better. Aggregating many such comparisons produces a win rate or an Elo-style rating, as used by public model leaderboards.\n\nPairwise judgements are often easier and more consistent than absolute scores, which makes them useful for choosing between a current and candidate model. PMs should watch for judge biases such as position and length, run comparisons on their own prompts rather than public ones, and check results by user segment."
+   },
+   {
+    "title": "Cost-quality Pareto frontier: choosing models on two axes",
+    "body": "A Pareto frontier plots options by quality and cost and highlights those where you cannot improve one without worsening the other. Vendor charts like OpenAI's Terminal-Bench comparison, showing score against cost per task, are an example.\n\nPMs rarely need the single best model; they need the best model at an acceptable cost and latency for each use case. Plot your own evaluation results this way, include several sizes and effort settings, and pick per feature. A model far cheaper at nearly the same quality may beat the leaderboard winner on margin."
+   },
+   {
+    "title": "Error message design for AI failures",
+    "body": "AI features fail in new ways: timeouts, refusals, low-confidence answers, tool errors or rate limits. Good error design tells users what happened in plain words, what they can do next (retry, rephrase, narrow the request, contact a human) and preserves their work.\n\nPMs should map the main failure types and write a specific message and recovery path for each, rather than one generic 'something went wrong'. Track how often each error appears and how many users recover afterwards. Recoverable errors that keep users moving protect trust far more than rare perfect answers."
+   },
+   {
+    "title": "Model pickers: whether to let users choose the model",
+    "body": "A model picker lets users choose which model answers, such as a fast model or a smarter one. Some products expose many options; others route automatically and hide the choice.\n\nThe PM trade-off is control versus simplicity. Power users value choice and transparency, but most users do not know which model suits which task, and every new point release adds confusion. Common patterns include automatic routing by default with an advanced override, clear task-based labels instead of version numbers, and remembering each user's preference."
+   },
+   {
+    "title": "Jobs-to-be-done interviews for AI features",
+    "body": "Jobs-to-be-done is a discovery approach that asks what progress a person is trying to make in a situation, rather than which features they want. Interviews focus on recent real events: what triggered the need, what they tried, and what made a solution good enough.\n\nFor AI features this guards against building 'AI because we can'. It reveals which parts of a job users want automated, which they want to keep control of, and how they judge quality. Those answers set the autonomy level, the evaluation criteria and the success metric for the feature."
+   },
+   {
+    "title": "Bias audits for Indian-language and Indian-context models",
+    "body": "A bias audit tests whether a model produces stereotyped, unequal or offensive outputs about particular groups. In India, relevant dimensions include caste, religion, region, gender and language, which global benchmarks often miss.\n\nPMs launching AI for Indian users should build test sets that reflect these local dimensions, in the languages and scripts users actually type, and review results with people who understand the context. Track issues by segment, set release thresholds, and repeat the audit after model upgrades, since behaviour can shift with each release."
+   },
+   {
+    "title": "Account Aggregator framework: consented financial data for AI products in India",
+    "body": "India's Account Aggregator framework, regulated by the Reserve Bank of India, lets people share financial data such as bank statements between institutions through licensed intermediaries, with explicit, purpose-specific and revocable consent.\n\nFor PMs in Indian fintech, including AI-led wealth and credit products like ZFunds, it offers a structured, consented data source for personalisation and underwriting instead of manual uploads. Design decisions include which data to request, how to explain the purpose, how long to keep it, and how the product degrades gracefully when users decline consent."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Point-release cadence: running a product on monthly model updates",
+   "body": "Frontier labs now ship numbered point releases of their flagship models roughly monthly (GPT-6.3 Astra arrived about a month after GPT-6.2). Each release can change quality, tone, speed and cost even when the name and price barely move.\n\nFor a PM, a fast cadence turns model selection into a routine operating process rather than a one-off decision. You need a standing evaluation suite, a migration checklist, a clear owner, and a rule for when to upgrade (for example, only if task success rises and cost per task does not). Skipping releases is a legitimate choice; the cost is falling behind rivals who adopt improvements faster."
+  },
+  "india": [
+   {
+    "text": "Wealth-technology startup ZFunds raised ₹50 crore in a Series A led by Elevation Capital to scale its AI tool ZIVA and its ZLearn training programme, add insurance products and launch a portfolio management services platform for independent fund managers.",
+    "url": "https://inc42.com/buzz/wealthtech-startup-zfunds-raises-%E2%82%B950-cr-to-scale-ai-tools-add-insurance/"
+   },
+   {
+    "text": "Ministry of Electronics and Information Technology (MeitY) Secretary S. Krishnan told ThePrint that advances in frontier AI models have thrown India's plan to move to quantum-safe encryption off schedule; MeitY's AI regulation consultation paper is also reported to be delayed while officials revise it (single source).",
+    "url": "https://theprint.in/india/governance/ai-has-upended-indias-post-quantum-timeline-govt-ever-vigilant-about-cyber-threats-meity-secy/3122801/"
+   }
+  ],
+  "question": {
+   "q": "OpenAI has just shipped GPT-6.3 Astra a month after GPT-6.2. You are the PM of a business-to-business (B2B) writing assistant running on GPT-6.2. How do you decide whether, when and how to migrate?",
+   "framing": "Clarify what matters to customers (output quality, consistency of tone, latency, cost) and the risk of change: enterprise users notice behaviour shifts. Treat migration as a repeatable process because releases now arrive monthly.",
+   "tradeoff": "Faster adoption captures quality and cost gains before competitors, but risks regressions in tone and formatting that break customer workflows; staying put is stable but may lose on quality and margin.",
+   "metric": "Run your golden evaluation set and pairwise comparisons on both models, compare task success and cost per completed task by customer segment, then roll out behind a flag to a small cohort with guardrail metrics (edit rate, support contacts) and an automatic rollback threshold."
+  },
+  "alsoNotable": [
+   {
+    "text": "SiliconANGLE: public-market investors are growing warier of AI-exposed stocks even as venture capitalists keep funding AI startups (single source).",
+    "url": "https://siliconangle.com/2026/12/11/investors-grow-warier-of-stocks-exposed-to-ai-while-vcs-keep-investing-in-ai-startups/"
+   },
+   {
+    "text": "Rogo, an AI platform for bankers and investment analysts, is reported to have raised $400 million at a $3.75 billion valuation; Bloomberg had earlier reported a round of about $350 million at the same valuation, so figures differ.",
+    "url": "https://newslantern.com/news/27644/2026-12-11/wall-street-ai-platform-rogo-raises-400-million-at-3-75-billion"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Great Question",
+    "category": "Customer research",
+    "what": "An all-in-one user research platform for recruiting participants, running studies and storing insights in a research repository.",
+    "does": "Helps a PM manage a research panel, schedule and run interviews, and use AI to summarise sessions and query past research.",
+    "examples": [
+     "Recruit five existing customers for discovery calls about a new AI feature",
+     "Get automatic summaries and highlights after each interview",
+     "Ask the repository what customers said about onboarding over the last quarter"
+    ],
+    "url": "https://greatquestion.co",
+    "pricing": "Modular per-seat pricing; third-party listings show from about $49/month; free trial (may change)"
+   },
+   {
+    "name": "Featurebase",
+    "category": "Feedback and roadmapping",
+    "what": "A customer feedback platform combining feedback boards, public roadmaps, changelogs and surveys.",
+    "does": "Lets a PM collect and prioritise feature requests, show users a public roadmap and announce releases, with AI features on paid plans.",
+    "examples": [
+     "Set up a feedback board where users vote on requests",
+     "Publish a public roadmap that updates as items ship",
+     "Post a changelog entry and notify users who asked for the feature"
+    ],
+    "url": "https://www.featurebase.app",
+    "pricing": "Free plan for one seat; paid plans per seat (reported from $29/seat/month annually) (may change)"
+   },
+   {
+    "name": "airfocus",
+    "category": "Feedback and roadmapping",
+    "what": "A modular product management platform for prioritisation, roadmaps and product portfolio planning.",
+    "does": "Helps a PM score and prioritise initiatives, build roadmaps for different audiences, and use AI writing, insight summaries and an agent; it also offers a Model Context Protocol (MCP) server.",
+    "examples": [
+     "Score a backlog with a weighted prioritisation framework",
+     "Create separate roadmap views for executives and engineers",
+     "Summarise linked customer insights before a planning meeting"
+    ],
+    "url": "https://airfocus.com",
+    "pricing": "Third-party listings show from about $15/user/month; Enterprise on request (may change)"
+   },
+   {
+    "name": "UX Pilot",
+    "category": "Prototyping",
+    "what": "An AI design assistant that generates wireframes and high-fidelity user interface screens from text prompts.",
+    "does": "Lets a PM turn a feature idea into clickable-looking screens quickly and export them to Figma for designers to refine.",
+    "examples": [
+     "Generate wireframes for a new onboarding flow from a short brief",
+     "Create a high-fidelity mock to illustrate a product spec",
+     "Export screens to Figma to start a design review"
+    ],
+    "url": "https://uxpilot.ai",
+    "pricing": "Free option reported; paid plans roughly $12–22/month (may change)"
+   },
+   {
+    "name": "Recraft",
+    "category": "Design",
+    "what": "An AI image and vector design tool for generating illustrations, icons and brand-consistent graphics.",
+    "does": "Helps a PM create on-brand visuals, icons and illustrations for specs, launch posts and prototypes without waiting for design time.",
+    "examples": [
+     "Create a set of matching icons for a feature announcement",
+     "Generate an illustration for an empty-state screen in a prototype",
+     "Produce a consistent visual for a launch slide"
+    ],
+    "url": "https://www.recraft.ai",
+    "pricing": "Free plan with daily credits; paid plans available (may change)"
+   },
+   {
+    "name": "ThoughtSpot",
+    "category": "Data and SQL",
+    "what": "An analytics platform with Spotter, an AI analyst that answers business questions in natural language over company data.",
+    "does": "Lets a PM ask questions such as how a metric changed by segment without writing structured query language (SQL), and get charts with drill-downs.",
+    "examples": [
+     "Ask why weekly active users dropped last month and break it down by platform",
+     "Compare feature adoption between free and paid customers",
+     "Build a quick dashboard for a launch review"
+    ],
+    "url": "https://www.thoughtspot.com",
+    "pricing": "Paid plans; startup bundles and usage-based options reported; check vendor (may change)"
+   },
+   {
+    "name": "Avoma",
+    "category": "Meetings and notes",
+    "what": "An AI meeting assistant that records, transcribes and summarises calls, with conversation intelligence features.",
+    "does": "Helps a PM capture customer and stakeholder calls, get notes and action items, and search past conversations for themes.",
+    "examples": [
+     "Record customer discovery calls and get structured notes",
+     "Search all calls for mentions of a competitor",
+     "Share a short summary of a stakeholder meeting with the team"
+    ],
+    "url": "https://www.avoma.com",
+    "pricing": "Paid plans from about $19/user/month annually; 14-day trial reported (may change)"
+   },
+   {
+    "name": "Loom",
+    "category": "Communication",
+    "what": "An asynchronous video messaging tool, now part of Atlassian, for recording screen and camera walkthroughs.",
+    "does": "Lets a PM explain specs, demos and decisions in short videos, with AI features that generate titles, summaries and auto edits.",
+    "examples": [
+     "Record a three-minute walkthrough of a new spec for engineers",
+     "Send a demo of a prototype to stakeholders instead of a meeting",
+     "Use AI summaries so viewers can skim the key points"
+    ],
+    "url": "https://www.loom.com",
+    "pricing": "Free Starter plan; Business from $18/user/month; Business + AI $24/user/month (may change)"
+   },
+   {
+    "name": "Gumloop",
+    "category": "Automation and agents",
+    "what": "A no-code platform for building AI workflows and agents that connect to everyday tools.",
+    "does": "Helps a PM automate repetitive work, such as gathering feedback, classifying it with AI and posting summaries, without engineering help.",
+    "examples": [
+     "Pull new app reviews daily, tag them by theme and post a summary to Slack",
+     "Enrich a list of beta sign-ups with company information",
+     "Draft a weekly competitor-update digest from selected websites"
+    ],
+    "url": "https://www.gumloop.com",
+    "pricing": "Free tier with monthly credits listed on vendor page; Pro from $37/month (may change)"
+   },
+   {
+    "name": "Mistral Le Chat",
+    "category": "General AI assistants",
+    "what": "Mistral AI's general-purpose assistant (reported to have been renamed Mistral Vibe in 2026) for chat, search, documents and agents.",
+    "does": "Gives a PM a European-built alternative assistant for drafting, research and document analysis, useful for comparing outputs across vendors.",
+    "examples": [
+     "Draft and critique a product requirements document",
+     "Summarise a long competitor report",
+     "Compare its answer with another assistant to spot weak reasoning"
+    ],
+    "url": "https://mistral.ai",
+    "pricing": "Free plan; Pro reported at $14.99/month (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy); items written from web search results"
+   ],
+   "singleSource": [
+    "Gemini cache-write 1.25x multiplier",
+    "MeitY post-quantum timeline (ThePrint)",
+    "SiliconANGLE investor sentiment",
+    "Rogo round size (figures differ)"
+   ]
+  },
+  "createdAt": "2026-12-12T01:45:00Z"
+ },
+ {
   "date": "2026-12-11",
   "subject": "AI PM Digest – Fri, 11 Dec 2026 – OpenAI's Codex finds critical Microsoft flaw",
   "headline": "OpenAI's Codex helps find critical Microsoft flaw",
