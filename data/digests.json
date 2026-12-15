@@ -1,5 +1,367 @@
 [
  {
+  "date": "2026-12-15",
+  "subject": "AI PM Digest – Tue, 15 Dec 2026 – Google makes Gemini agent free",
+  "headline": "Google makes its Gemini agent free for consumers",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Google rolls out its free Gemini agent to consumers in the US, Canada, Australia and South Korea",
+    "what": "On 14 December Google began rolling out the Gemini agent, its first consumer-facing agent, inside the Gemini app on Android, iOS, web, macOS and Windows. It runs in its own tab, can work on several tasks at once and asks for confirmation before important actions such as purchases; reports say it is free with usage limits, can call local businesses in some launch countries, supports Google Pay checkout in the US, and will reach more countries early next year.",
+    "why": "A free agent that can call businesses and buy things resets what mass-market users expect from any assistant, and squeezes paid agent products. India is not in the first wave, which gives Indian teams a short window and a preview of what their users will soon expect.",
+    "take": "Google went to businesses first (October) and consumers second; be ready to argue when an agent should launch enterprise-first versus consumer-first.",
+    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+    "source": "TechCrunch (also 9to5Google, TestingCatalog)"
+   },
+   {
+    "title": "OpenAI launches Skydive, a real-time way for ChatGPT to operate a Mac",
+    "what": "OpenAI launched Skydive in the ChatGPT desktop app for macOS: instead of repeatedly sending screenshots, it streams a live video feed of the desktop to the model. OpenAI says it is more than 10 times faster than ChatGPT's existing computer use (in one benchmark, average task time fell from about 11 minutes to about 2), and it is rolling out to eligible Pro and Business subscribers, with Windows planned.",
+    "why": "Slowness has been the main reason computer-use agents feel unusable for everyday work, so a big speed jump changes which workflows are worth automating. OpenAI says Skydive's screen images, video and microphone audio are not saved, which shows privacy promises becoming part of the core product.",
+    "take": "Expect 'how would you measure if a computer-use agent is good enough?': task success, time to complete, how often a human has to step in, and trust.",
+    "url": "https://siliconangle.com/2026/12/14/openai-launches-skydive-a-faster-real-time-way-for-chatgpt-to-operate-a-mac/",
+    "source": "SiliconANGLE (also TechSpot, Yahoo Finance)"
+   },
+   {
+    "title": "Update: G20 summit opens in Miami with leaders split on AI governance but calling for guardrails",
+    "what": "The Associated Press reports the Group of Twenty (G20) summit opened on 14 December at Trump National Doral divided over AI governance, trade and Ukraine; Finland's President Alexander Stubb warned of 'an AI catastrophe in one form or another'. The White House has played down expectations of a joint declaration, and G20 ministers had endorsed the US-drafted Carolina Principles in September, which favour sector-specific rules and no new AI regulators.",
+    "why": "A single global AI rulebook is not coming soon, so product teams will keep shipping under a patchwork of national rules. Sector-specific rules mean your compliance work depends on the industry you build for (health, finance, hiring), not just on using AI.",
+    "take": "Know the difference between a horizontal law like the European Union (EU) AI Act and sector-specific regulation, and how each changes a roadmap.",
+    "url": "https://www.local10.com/news/florida/2026/12/14/g20-summit-opens-with-leaders-split-on-ai-governance-trade-and-ukraine/",
+    "source": "Associated Press via Local10 (also KSAT, The Next Web)"
+   },
+   {
+    "title": "Anthropic launches a Claude reseller programme in Japan and Korea (single source)",
+    "what": "Anthropic launched a reseller programme within its Claude Partner Network, starting in Japan and Korea with nine authorised partners, according to StreetInsider. Businesses can still buy Claude directly or through Amazon Bedrock, Google Cloud and Microsoft Foundry.",
+    "why": "Model labs are adding local channel partners to reach enterprises that prefer to buy from trusted local vendors. For a product manager (PM), selling through resellers trades margin and control of the customer relationship for reach and local support.",
+    "take": "Be ready to compare direct sales, cloud marketplaces and resellers as go-to-market routes for an AI product in Asia, including India.",
+    "url": "https://www.streetinsider.com/Corporate+News/Anthropic+launches+Claude+reseller+program+in+Japan+and+Korea/27470355.html",
+    "source": "StreetInsider"
+   },
+   {
+    "title": "South Korea's free 'AI for All' public AI services are set to launch on 15 December",
+    "what": "South Korea's government-backed 'AI for All' services, run by consortia led by SK Telecom, KT and Kakao, are reported to launch on 15 December, letting citizens make reservations, payments and other requests through messengers, phone calls and text messages. At least half of the AI models each service uses must be developed in South Korea; TechRadar reports the country has started testing free AI for the public.",
+    "why": "When a government gives every citizen a free agent, private assistants in that market must compete with 'free and official'. It is also a live test of AI as a public utility, which other countries, India included, are likely to study.",
+    "take": "Think about how you would position a paid assistant against a free, government-backed one: niche depth, better experience, or partnering with it.",
+    "url": "https://lightreading.com/ai-machine-learning/south-korea-to-roll-out-public-ai-services-nationwide",
+    "source": "Light Reading (also TechRadar)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "DeepSeek released V4.1-Flash-1214 on 14 December: it adds parallel tool calls (several independent tool calls in one round trip) and desktop computer use, under the MIT licence. The application programming interface (API) model ID stays deepseek-flash, so existing integrations move to the new build without code changes; DeepSeek's own Terminal-Bench 4.1 score is 61.1 versus 39.2 for the October build, with no independent results yet.",
+    "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
+   },
+   {
+    "text": "GitHub Copilot retired six models across all Copilot experiences on 14 December: Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6 and Kimi K3. Suggested replacements are Claude Fable 5.2, Claude Haiku 5.5, Gemini 4 Hydrogen, Gemini 4 Carbon and Grok 4.7 (none named yet for Kimi K3); admins may need to enable the replacements in Copilot model policies.",
+    "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+   }
+  ],
+  "tools": [
+   {
+    "name": "SoftSync",
+    "what": "An all-in-one AI customer relationship management (CRM) tool for growth teams; the top AI launch on Product Hunt on 14 December by one tracker's count (single source).",
+    "test": "Import 20 sample contacts, ask it to segment them and draft follow-up emails, then note which segments and drafts you would actually use.",
+    "url": "https://www.producthunt.com/products/softsync"
+   },
+   {
+    "name": "DocsAlot Support Widget",
+    "what": "A website support widget that answers visitor questions from your own documentation (single source).",
+    "test": "Point it at a public help centre, ask 10 real customer questions, and count correct answers, cited answers and honest 'I don't know' replies.",
+    "url": "https://www.producthunt.com/products/docsalot-2"
+   },
+   {
+    "name": "ArtifactKit",
+    "what": "An open-source, agent-agnostic hub that collects the outputs of any AI agent in one place (single source).",
+    "test": "Send outputs from two different agents into it and check whether you can find, compare and share them faster than in chat history.",
+    "url": "https://www.producthunt.com/products/artifactkit"
+   },
+   {
+    "name": "Treehouse",
+    "what": "An open-source shared folder where teams and AI agents work on the same files together (single source).",
+    "test": "Create a folder with a one-page spec, let an agent edit it, and check whether you can see and review exactly what the agent changed.",
+    "url": "https://www.producthunt.com/products/treehouse-2"
+   }
+  ],
+  "tool": {
+   "name": "SoftSync",
+   "what": "An all-in-one AI customer relationship management (CRM) tool for growth teams; the top AI launch on Product Hunt on 14 December by one tracker's count (single source).",
+   "test": "Import 20 sample contacts, ask it to segment them and draft follow-up emails, then note which segments and drafts you would actually use.",
+   "url": "https://www.producthunt.com/products/softsync"
+  },
+  "concepts": [
+   {
+    "title": "Enterprise-first versus consumer-first launch sequencing for AI agents",
+    "body": "Deciding which audience gets a new agent first. Enterprise-first means fewer, managed users, admin controls and contracts; consumer-first means scale, fast feedback and brand buzz, but more varied and riskier use. Google launched its Gemini agent for businesses in October and only now for consumers.\n\nFor a PM this is a risk-versus-learning trade-off. Agents that take actions (calls, purchases) can fail in costly ways, so a controlled enterprise cohort lets you harden safeguards before mass launch. Consumer-first wins when distribution and habit formation are the main battle. Write down the risks you need to retire before the next audience."
+   },
+   {
+    "title": "Key-value (KV) cache: why long conversations use so much memory",
+    "body": "When a model generates text, it stores intermediate results for every earlier token (the key-value cache) so it does not recompute them. The cache grows with conversation length, and it lives in scarce, expensive graphics processing unit (GPU) memory.\n\nThis is why long-running agent threads and huge contexts cost more and limit how many users one server can handle. It shapes product choices such as summarising or trimming old context, capping session length, and pricing long-context tiers higher. Ask engineers how context length affects serving cost before promising 'infinite memory'."
+   },
+   {
+    "title": "Action spaces in computer-use models: clicks, keystrokes and coordinates",
+    "body": "A computer-use model does not just write text; it outputs actions such as 'click at x,y', 'type this', 'scroll' or 'press a shortcut'. The set of allowed actions is its action space. OpenAI's Skydive changes how the model sees the screen (live video), but the agent still has to choose correct actions.\n\nA narrow action space is safer and easier to evaluate; a broad one can do more but fails in more ways. PMs decide which actions need confirmation (payments, sending, deleting) and which apps are off-limits. Track which action types fail most often, not just overall task success."
+   },
+   {
+    "title": "Needle-in-a-haystack tests and their limits for long context",
+    "body": "A 'needle in a haystack' test hides one fact in a long document and checks whether the model can find it. It is a quick way to check that a long context window actually works.\n\nPassing it does not prove the model can reason across many scattered facts, compare sections or follow instructions buried in long inputs. PMs should not treat a vendor's long-context claim as proof their use case works. Build evaluation cases that mirror real tasks, such as 'reconcile these three contract clauses', and measure accuracy as inputs get longer."
+   },
+   {
+    "title": "Model aliases versus pinned snapshots",
+    "body": "Many APIs offer an alias (such as 'latest' or a family name) that silently points to the newest model build, and a pinned snapshot that never changes. DeepSeek's V4.1-Flash-1214 replaced the previous build behind the same model ID, deepseek-flash.\n\nAliases give free upgrades but can change behaviour, cost or output format overnight; snapshots are stable but eventually get retired. A PM should decide per feature: pin for regulated or format-sensitive flows, use aliases for low-risk features, and rerun evaluations whenever an alias moves."
+   },
+   {
+    "title": "Idempotency for agent actions: preventing duplicate orders and payments",
+    "body": "An action is idempotent if doing it twice has the same effect as doing it once. Agents retry when a step times out or a page reloads, so without safeguards they can place the same order or send the same payment twice.\n\nAs agents start buying things, as Google's Gemini agent can with Google Pay in the US, duplicate actions become a top trust risk. PMs should require unique request identifiers, 'already done?' checks before retries, and clear confirmation screens. Track the duplicate-action rate as a guardrail metric."
+   },
+   {
+    "title": "Hybrid on-device and cloud inference",
+    "body": "Some AI features run a small model on the phone or laptop and send only harder requests to a large cloud model. Google's MedGemma 2, for example, comes in a compact version for devices and a larger one for servers.\n\nOn-device processing gives privacy, offline use and lower serving cost; the cloud gives higher quality. The PM decides the routing rule (by task difficulty, connectivity or data sensitivity) and how to tell users where their data goes. This matters in India, where low-end phones and patchy networks are common."
+   },
+   {
+    "title": "Screen-content privacy in computer-use agents",
+    "body": "A computer-use agent sees everything on screen: passwords, bank balances, private chats and other people's data. Privacy design decides what the model may see, what is stored and for how long.\n\nOptions include blocking sensitive apps, masking fields, processing frames without saving them (OpenAI says Skydive does not save screen images, video or audio) and clear indicators while the agent is watching. PMs should map which screens the agent can reach and make retention promises they can verify, because one leak can end adoption."
+   },
+   {
+    "title": "Malicious repository configuration files that hijack coding agents",
+    "body": "Coding agents read configuration and instruction files stored in a project folder. Attackers can plant such files in repositories so that simply opening the folder makes the agent or tool run harmful commands, such as stealing credentials.\n\nFor PMs building developer tools, this means treating repository files as untrusted input. Safeguards include asking before running commands from new folders, sandboxing, and warning when instruction files change. Measure how many risky actions are blocked or confirmed, and design prompts users will actually read."
+   },
+   {
+    "title": "Near-miss reporting for AI agents",
+    "body": "A near miss is an agent error caught before it caused harm, such as a wrong payment blocked at confirmation. Safety-critical industries like aviation log near misses because they reveal problems before real incidents happen.\n\nAn EY survey published on 3 December found that 99% of organisations using agents reported at least one issue or near miss needing intervention in the past year. PMs should make near misses easy to log, review them weekly, and turn them into evaluation cases. A rising near-miss count after a launch is an early warning, not just noise."
+   },
+   {
+    "title": "Free public AI services as competitors: when government provides the assistant",
+    "body": "Some governments fund free AI assistants for all citizens, as South Korea's 'AI for All' programme does through SK Telecom, KT and Kakao. These services can become the default for public tasks such as bookings and paperwork.\n\nFor private AI products, 'free and official' is a hard competitor. Options are to go deeper in a niche, offer a better experience, or become a supplier or integration partner to the public service. PMs should watch which tasks the public assistant covers before choosing where to compete."
+   },
+   {
+    "title": "Model deprecation policies as a platform-trust lever",
+    "body": "Platforms that offer many models eventually retire old ones. GitHub Copilot retired six models on 14 December and named replacements. A deprecation policy sets notice periods, replacement suggestions and migration help.\n\nFor customers who built workflows around a model, sudden retirement breaks prompts and evaluations. Generous notice, clear successor mapping and admin controls build trust; surprise removals cause churn. PMs should publish a predictable schedule and track how many customers have migrated before the cut-off date."
+   },
+   {
+    "title": "Intervention rate: how often a human must step in during an agent task",
+    "body": "Intervention rate is the share of agent tasks where a person had to correct, approve, take over or undo something. It is a direct measure of how autonomous an agent really is.\n\nIt complements task success: two agents can both succeed 90% of the time, but one needs help every third task. PMs should split interventions into planned (confirmation before purchase) and unplanned (fixing mistakes), aim to cut the unplanned kind, and watch that fewer interventions does not simply mean users have stopped checking."
+   },
+   {
+    "title": "Cap-hit rate: measuring how often users run into usage limits",
+    "body": "Cap-hit rate is the share of active users who reach a usage limit in a period. Free agent tiers, like Google's Gemini agent, come with daily or weekly caps.\n\nToo low a rate means you are giving away more than needed; too high means users hit a wall and may leave. PMs use it to size free tiers, time upgrade prompts and forecast paid conversion. Segment it by task type, because a few heavy tasks can drive most cap hits."
+   },
+   {
+    "title": "Funnel analysis for agent tasks",
+    "body": "A task funnel tracks each stage of an agent job: request started, plan shown, user confirmed, actions run, task completed, and result accepted. Drop-off at each step shows where the experience breaks.\n\nOverall success rates hide whether users quit at the plan stage (unclear plan), at confirmation (low trust) or after completion (wrong result). PMs can target fixes precisely and run experiments on one stage at a time. Compare funnels by task type, since booking and research tasks fail in different places."
+   },
+   {
+    "title": "Persistent agent threads: one continuous conversation versus many chats",
+    "body": "Some assistants now keep a single ongoing thread with the agent, which can come back with updates, instead of many separate chats. Reports describe Google's new Gemini agent as a continuous chat in its own tab.\n\nOne thread makes long errands and follow-ups natural, but it can become cluttered and mix unrelated context. PMs must design how tasks are grouped, how users find old results and how the agent signals progress. Test whether users can quickly answer 'what is the agent doing for me right now?'."
+   },
+   {
+    "title": "Live view and take-over controls for computer-use agents",
+    "body": "While a computer-use agent works, users can be shown a live view of what it is doing and given a clear way to pause and take control, then hand back.\n\nA live view builds trust and catches mistakes early, but it costs attention, and users who must watch save little time. PMs decide when watching is required (first runs, sensitive apps) and when it is optional. Measure take-over frequency and the reasons for it, since they point to the steps the agent handles worst."
+   },
+   {
+    "title": "Pre-mortems for AI launches",
+    "body": "A pre-mortem is a meeting before launch where the team imagines the feature has failed badly and lists the reasons why. It surfaces risks people may hesitate to raise.\n\nFor AI features, typical answers include hallucinated facts, abuse, cost overruns, model provider changes and regulatory complaints. PMs turn each scenario into an owner, a mitigation and a metric to watch after launch. It is quick, cheap and a strong signal of product judgement in interviews."
+   },
+   {
+    "title": "Launch-market selection: why global AI features often reach India later",
+    "body": "Big AI launches often start with a short list of countries; Google's Gemini agent began in the US, Canada, Australia and South Korea. Teams choose markets based on legal review, payment and calling integrations, language quality, serving capacity and revenue per user.\n\nFor Indian PMs this cuts both ways: local teams get time to win users before global players arrive, but users already expect global-quality features. When your company decides where to launch, write the criteria down and plan India-specific needs such as Indic languages, Unified Payments Interface (UPI) payments and low-end devices."
+   },
+   {
+    "title": "Open Network for Digital Commerce (ONDC) and AI shopping agents",
+    "body": "ONDC is India's government-backed open network that lets buyer apps and seller apps from different companies transact through shared protocols, instead of one closed marketplace.\n\nFor AI agents that shop on a user's behalf, open protocols could make it easier to search and order across many sellers without scraping websites. PMs building commerce agents in India should consider ONDC as a possible distribution and supply channel, while checking seller coverage, order reliability and how disputes and refunds work."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Enterprise-first versus consumer-first launch sequencing for AI agents",
+   "body": "Deciding which audience gets a new agent first. Enterprise-first means fewer, managed users, admin controls and contracts; consumer-first means scale, fast feedback and brand buzz, but more varied and riskier use. Google launched its Gemini agent for businesses in October and only now for consumers.\n\nFor a PM this is a risk-versus-learning trade-off. Agents that take actions (calls, purchases) can fail in costly ways, so a controlled enterprise cohort lets you harden safeguards before mass launch. Consumer-first wins when distribution and habit formation are the main battle. Write down the risks you need to retire before the next audience."
+  },
+  "india": [
+   {
+    "text": "Prime Minister Narendra Modi and Google chief executive Sundar Pichai met in Miami ahead of the G20 Leaders' Summit to discuss investment in AI infrastructure and hardware manufacturing in India; the report recalls Google's earlier pledge of about $15 billion in India over five years (IANS, single source).",
+    "url": "https://ianslive.in/pm-modi-pichai-discuss-ai-investments-in-india--20261214081803"
+   },
+   {
+    "text": "Bengaluru defence-technology startup ASTRM Intelligence Labs raised $8.3 million led by Elevation Capital, with Mukesh Bansal participating, to build a sovereign AI-native battlefield operating system (Business Standard).",
+    "url": "https://business-standard.com/companies/start-ups/astrm-raises-8-3-mn-to-develop-ai-battlefield-system-for-indian-defence-126121401222_1.html"
+   },
+   {
+    "text": "Melento (formerly SignDesk) acquired enterprise AI platform OneCap, per YourStory's 14 December startup roundup (single source).",
+    "url": "https://yourstory.com/2026/12/startup-news-and-updates-daily-roundup-december-14-2026"
+   }
+  ],
+  "question": {
+   "q": "Google just made its Gemini agent, which can call businesses and make purchases, free to consumers in four countries after launching to businesses first. You are the PM for a new action-taking assistant at an Indian company. Would you launch to consumers or enterprises first, and how would you decide?",
+   "framing": "Clarify the agent's riskiest actions (payments, messages, bookings), the company's distribution strengths, and the goal: learning speed, revenue or user base. Segment possible first users: small businesses, large enterprises, urban consumers.",
+   "tradeoff": "Enterprise-first gives controlled users, admin guardrails and paid contracts but slower learning and long sales cycles; consumer-first gives scale and habit formation but higher abuse risk, support cost and reputational exposure if an agent makes a costly mistake.",
+   "metric": "Recommend a gated consumer beta for low-risk tasks plus a small enterprise pilot for payment flows. Track task success, intervention rate, duplicate or wrong-action rate (guardrail), and week-4 retention; expand only when the wrong-action rate stays under an agreed threshold."
+  },
+  "alsoNotable": [
+   {
+    "text": "Karman Industries raised a $320 million Series B to make cooling systems for AI data centres, with first deliveries planned for summer 2027.",
+    "url": "https://techstartups.com/2026/12/14/startup-funding-news-today-december-14-2026-monzo-karman-industries-neion-bio-more/"
+   },
+   {
+    "text": "Israeli startup ShopperAI raised $9 million in a round led by BRM Group and signed a commercial agreement with a Carrefour franchisee.",
+    "url": "https://www.wireisrael.com/news/shopperai-startup-funding-carrefour-14"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Claude",
+    "category": "General AI assistants",
+    "url": "https://claude.com",
+    "what": "Anthropic's general-purpose AI assistant for chat, writing, analysis and file work.",
+    "does": "Helps a PM draft and critique documents, analyse uploaded data or research, and think through trade-offs with long documents as context.",
+    "examples": [
+     "Upload 30 interview notes and ask for themes with supporting quotes",
+     "Critique a product requirements document (PRD) for missing edge cases",
+     "Turn a messy meeting transcript into decisions and owners"
+    ],
+    "pricing": "Free plan; Pro about $20 a month (may change)"
+   },
+   {
+    "name": "Typeform",
+    "category": "Customer research",
+    "url": "https://www.typeform.com",
+    "what": "A form and survey builder known for one-question-at-a-time conversational surveys, with AI features on paid plans.",
+    "does": "Lets a PM run quick discovery and feedback surveys; paid tiers add AI help to create forms and summarise responses.",
+    "examples": [
+     "Run a 5-question survey on why users abandon an AI feature",
+     "Screen participants for user interviews",
+     "Collect beta feedback after a launch"
+    ],
+    "pricing": "Free plan capped at about 10 responses a month; paid plans vary by tier (may change)"
+   },
+   {
+    "name": "GitHub Spec Kit",
+    "category": "Specs and docs",
+    "url": "https://github.github.com/spec-kit/",
+    "what": "GitHub's open-source toolkit for spec-driven development, where a written specification drives AI coding agents.",
+    "does": "Gives PMs and engineers templates and commands to turn a spec into a plan and task list that agents such as GitHub Copilot, Claude Code or Gemini CLI can build from.",
+    "examples": [
+     "Write a feature spec and generate an implementation plan from it",
+     "Update the spec after a scope change and regenerate tasks",
+     "Use its templates to standardise acceptance criteria across a team"
+    ],
+    "pricing": "Free and open source (may change)"
+   },
+   {
+    "name": "Rocket.new",
+    "category": "Prototyping",
+    "url": "https://www.rocket.new",
+    "what": "An AI app builder that turns prompts into working web and mobile apps.",
+    "does": "Lets a PM build a clickable, working prototype to test an idea with users before engineering time is committed.",
+    "examples": [
+     "Build a prototype onboarding flow to test with 5 users",
+     "Mock up a dashboard to align stakeholders",
+     "Create a landing page to test demand for a feature"
+    ],
+    "pricing": "Free plan with one-time credits; paid plans from about $20–25 a month (may change)"
+   },
+   {
+    "name": "Whimsical",
+    "category": "Design and diagrams",
+    "url": "https://whimsical.com",
+    "what": "A visual workspace for flowcharts, wireframes and mind maps, with AI that generates diagrams from text.",
+    "does": "Turns a written description into a user flow or process diagram a PM can refine and share; it also offers a Model Context Protocol (MCP) server so assistants like Claude and ChatGPT can create diagrams in your workspace.",
+    "examples": [
+     "Generate a user flow for an agent's purchase confirmation",
+     "Map a support escalation process before automating it",
+     "Sketch low-fidelity wireframes for a review"
+    ],
+    "pricing": "Free plan with limited AI actions; Pro about $10–12 per editor a month (may change)"
+   },
+   {
+    "name": "Contentsquare",
+    "category": "Analytics",
+    "url": "https://contentsquare.com",
+    "what": "A digital experience analytics platform with session replays, heatmaps, funnels and an AI assistant called Sense.",
+    "does": "Shows a PM where users struggle on web and app journeys and lets them ask questions about behaviour in plain language on eligible plans.",
+    "examples": [
+     "Watch replays of users who dropped off at checkout",
+     "Compare heatmaps before and after an AI feature launch",
+     "Ask Sense why conversion fell on a key page"
+    ],
+    "pricing": "Free plan (about 200,000 sessions a month); Growth from about $39 a month (may change)"
+   },
+   {
+    "name": "Circleback",
+    "category": "Meetings and notes",
+    "url": "https://circleback.ai",
+    "what": "An AI meeting notetaker that produces notes, action items and searchable meeting history.",
+    "does": "Captures customer calls and team meetings so a PM can focus on the conversation and later search across meetings.",
+    "examples": [
+     "Record customer discovery calls and pull out pain points",
+     "Send action items after a sprint review",
+     "Ask across past meetings what a stakeholder said about pricing"
+    ],
+    "pricing": "Free plan (30 days of history); Pro about $15 per user a month billed annually (may change)"
+   },
+   {
+    "name": "Optimal Workshop",
+    "category": "Usability testing",
+    "url": "https://www.optimalworkshop.com",
+    "what": "A user research platform for card sorting, tree testing, first-click tests, surveys and interviews, with AI-powered insights.",
+    "does": "Helps a PM test navigation and information architecture with real users and get AI-generated themes from results.",
+    "examples": [
+     "Tree-test a new settings menu for AI privacy controls",
+     "Card-sort features to plan navigation",
+     "Run a first-click test on a redesigned home screen"
+    ],
+    "pricing": "Free trial; Starter about $199 per user a month billed annually (may change)"
+   },
+   {
+    "name": "Grammarly",
+    "category": "Communication",
+    "url": "https://www.grammarly.com",
+    "what": "An AI writing assistant that checks and rewrites text across email, documents and chat.",
+    "does": "Helps a PM write clearer, shorter stakeholder updates, specs and customer messages, and adjust tone for different audiences.",
+    "examples": [
+     "Tighten a launch announcement for executives",
+     "Adjust the tone of a delay notice to customers",
+     "Proofread a PRD before review"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "Activepieces",
+    "category": "Automation and agents",
+    "url": "https://www.activepieces.com",
+    "what": "An open-source workflow automation platform, an alternative to Zapier, with AI steps and agents.",
+    "does": "Lets a PM connect apps and automate repetitive work, such as routing feedback or summarising tickets, without engineering help, and can be self-hosted.",
+    "examples": [
+     "Send new app-store reviews to a sheet with AI-tagged sentiment",
+     "Post a weekly summary of support tickets to Slack",
+     "Create Jira tickets automatically from tagged customer feedback"
+    ],
+    "pricing": "Free self-hosted (MIT licence) and free cloud plan; Plus about $20 a month (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt feed",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy); items written from web search results and GitHub-hosted digests"
+   ],
+   "singleSource": [
+    "Anthropic reseller programme in Japan and Korea (StreetInsider)",
+    "Modi–Pichai Miami meeting (IANS)",
+    "Melento acquisition of OneCap (YourStory roundup)",
+    "Product Hunt launch descriptions (SoftSync, DocsAlot, ArtifactKit, Treehouse)"
+   ]
+  },
+  "createdAt": "2026-12-15T01:45:00Z"
+ },
+ {
   "date": "2026-12-14",
   "subject": "AI PM Digest – Mon, 14 Dec 2026 – Meta shuts WhatsApp to rival assistants",
   "headline": "Meta shuts WhatsApp's business interface to rival AI assistants",
