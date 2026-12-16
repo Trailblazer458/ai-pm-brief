@@ -1,5 +1,342 @@
 [
  {
+  "date": "2026-12-16",
+  "subject": "AI PM Digest – Wed, 16 Dec 2026 – OpenAI pitches federal AI agency",
+  "headline": "OpenAI pitches a new federal AI agency",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "OpenAI pitches a new US federal artificial intelligence (AI) agency, paired with an international counterpart",
+    "what": "Axios reported that OpenAI chief executive Sam Altman and president Greg Brockman were due in Washington on 15 December to urge Congress and the Trump administration to create a federal AI agency. Chief global affairs officer Chris Lehane described an agency with a dual mandate that could set limits on the most capable AI systems, require safety evaluations before further development and inspect companies directly or through independent experts; OpenAI says it will keep working with California and other states meanwhile, and no written proposal has been published.",
+    "why": "If a frontier-model regulator emerges, launch dates for products built on the newest models could depend on government evaluations, not just on the lab's own schedule. Product managers (PMs) building on frontier application programming interfaces (APIs) should expect more paperwork, staged access and possible pauses, and plan buffers for them.",
+    "take": "Be ready to explain why a leading lab might ask for regulation, and the difference between rules that build trust and rules that raise barriers to entry.",
+    "url": "https://axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies",
+    "source": "Axios (also AP via The Washington Times)"
+   },
+   {
+    "title": "Anthropic urges governments to require independent safety evaluators inside frontier AI labs from 2027",
+    "what": "On 15 December Anthropic published seven principles asking governments to pass laws in 2027 that would embed independent verification organisations (IVOs) inside frontier AI companies, with access close to that of internal safety staff: testing internal models, reviewing records and speaking freely with employees. The evaluators would judge catastrophic risk, publish findings and alert the government if a company ignores severe concerns; Anthropic says it already hosts a team from the safety group METR.",
+    "why": "This would make outside testers a standing part of how frontier models are built and released, which can add steps before features reach customers. For a product manager (PM), it is a signal that evaluation evidence and audit trails are becoming launch requirements, not nice-to-haves.",
+    "take": "Contrast Anthropic's 'embedded evaluator' model with OpenAI's 'new federal agency' pitch from the same day: two labs, two different routes to oversight.",
+    "url": "https://www.streetinsider.com/Corporate+News/Anthropic+calls+on+governments+to+mandate+AI+safety+evaluators+in+2027/27479703.html",
+    "source": "StreetInsider (also Fox News, mlq.ai)"
+   },
+   {
+    "title": "Update: G20 leaders adopt the 'Doral Declaration', calling AI 'Super Intelligence' and backing sector-specific, risk-based rules",
+    "what": "The Group of Twenty (G20) summit in Miami closed on 15 December with the Doral Declaration, which uses 'Super Intelligence (SI)' instead of 'artificial intelligence (AI)' throughout, with a footnote saying this is out of respect for the US presidency. It calls for safe, secure and trustworthy deployment, flags cyber risks to critical infrastructure, backs voluntary international cooperation, sector-specific risk-based approaches and worker upskilling; TASS reports Brazil does not recognise the document as a leaders' declaration.",
+    "why": "There will be no single global AI rulebook soon; national and sector rules (health, finance, hiring) will decide compliance work. Product managers (PMs) should map which sector rules apply to each market rather than wait for one global standard.",
+    "take": "Know how a horizontal AI law (like the European Union AI Act) differs from sector-specific regulation, and what each means for a roadmap.",
+    "url": "https://www.aninews.in/news/world/us/greatest-asset-is-people-g20-leaders-flag-cyber-risks-from-ai-call-for-safe-human-centric-innovation20261216040119/",
+    "source": "ANI (also IANS, TASS)"
+   },
+   {
+    "title": "OpenAI says it will not pursue 'full recursive self-improvement' and renames its RSI team 'Research Intelligence'",
+    "what": "In a post dated 14 December attributed to its head of alignment, OpenAI defined full recursive self-improvement (RSI) as a closed loop in which AI systems design, train and use successive models without humans assessing the research or deciding what to adopt, and said it will not pursue it, preferring slower progress to losing control. Automation inside limits that humans set and review, such as running experiments, does not count, and the team formerly called RSI is now Research Intelligence (reported by secondary outlets; original post not checked).",
+    "why": "It shows labs drawing explicit lines around how much autonomy their own AI gets, the same question every product team faces with agents. The 'humans decide what to adopt' principle is a useful pattern for any automated pipeline a product manager (PM) designs.",
+    "take": "Use it to discuss where to put human decision points in an automated workflow, and what you give up in speed.",
+    "url": "https://cryptobriefing.com/openai-renames-rsi-team-research-intelligence/",
+    "source": "Crypto Briefing (also The Neuron, BBN Times)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "OpenAI stopped accepting new self-serve fine-tuning jobs and removed the Fine-tuning tab from its platform dashboard on 15 December (moved up from 6 January 2027); job-creation endpoints are closed, and third-party guides citing OpenAI's deprecations page say existing fine-tuned models keep serving until their base models retire (14 January 2027 or earlier).",
+    "url": "https://opentools.ai/news/openai-fine-tuning-api-shutdown-december-15-export-jobs-checkpoints-guide"
+   },
+   {
+    "text": "Google: from 15 December, Gemini application programming interface (API) requests to gemini-4-argon reportedly route automatically to gemini-4-carbon, and Argon is removed from Google AI Studio's model picker; listed standard rates are the same ($4 per million input tokens, $20 per million output tokens). (single source)",
+    "url": "https://aionx.co/gemini-advanced-reviews/gemini-4-argon-deprecation-carbon/"
+   }
+  ],
+  "tools": [
+   {
+    "name": "DFIRST",
+    "what": "A shared Claude Code agent built for marketing teams; it had the most votes (293) among AI agent products in one automated Product Hunt digest for 15 December. (single source)",
+    "test": "Give it one real campaign brief, ask for a week of channel-specific posts, and have a teammate edit the same output: note what share you would publish unchanged and whether sharing actually worked.",
+    "url": "https://github.com/duanyytop/agents-radar/issues/4750"
+   }
+  ],
+  "tool": {
+   "name": "DFIRST",
+   "what": "A shared Claude Code agent built for marketing teams; it had the most votes (293) among AI agent products in one automated Product Hunt digest for 15 December. (single source)",
+   "test": "Give it one real campaign brief, ask for a week of channel-specific posts, and have a teammate edit the same output: note what share you would publish unchanged and whether sharing actually worked.",
+   "url": "https://github.com/duanyytop/agents-radar/issues/4750"
+  },
+  "concepts": [
+   {
+    "title": "Dual-mandate AI regulators: one agency for safety and adoption",
+    "body": "A dual-mandate regulator is asked to do two jobs at once: protect people from serious harms and help the technology spread. OpenAI's proposed federal artificial intelligence (AI) agency is described this way, with powers to set capability limits and require safety evaluations, alongside a duty to spread AI's benefits.\n\nFor a product manager (PM), the mandate shapes the regulator's behaviour. A safety-only body tends to say 'not yet'; a dual-mandate body may offer fast lanes, sandboxes and guidance in exchange for evidence. Plan for both: keep evaluation results, incident logs and a clear benefits case ready, because you may need to show value and safety in the same review."
+   },
+   {
+    "title": "Sector-specific versus horizontal AI regulation",
+    "body": "A horizontal law, such as the European Union (EU) AI Act, applies one framework to AI across all industries. A sector-specific approach leaves AI to existing regulators in each field: health, banking, hiring, transport. The Group of Twenty (G20) Doral Declaration backed sector-specific, risk-based approaches.\n\nFor a product manager (PM), this changes who you talk to and what evidence you need. Under sector rules, the same chatbot faces light rules in retail and heavy rules in lending. Map each use case to its sector regulator early, and treat a move into a new vertical as a compliance project, not just a feature launch."
+   },
+   {
+    "title": "India's techno-legal approach: governing AI through existing laws",
+    "body": "India has no standalone artificial intelligence (AI) law. The Ministry of Electronics and Information Technology (MeitY) guidance so far applies existing laws, such as the Information Technology Act, the Digital Personal Data Protection (DPDP) Act and copyright law, to AI, and favours 'techno-legal' tools such as technical standards and built-in safeguards rather than a single new statute.\n\nFor a product manager (PM) in India, compliance is spread across several laws and regulators rather than one checklist. Track each obligation (consent, labelling, grievance handling) to its source law, and expect rules to arrive as guidelines, advisories and amendments rather than one big act."
+   },
+   {
+    "title": "Model merging: combining fine-tuned models without retraining",
+    "body": "Model merging blends the weights of two or more versions of the same base model, for example one tuned for legal writing and one for Hindi, into a single model, often by averaging or more careful arithmetic on the weights. No new training run is needed, so it is cheap.\n\nFor a product manager (PM), merging is a way to combine specialisms without serving several models. The trade-off is unpredictability: a merged model can lose some of each skill. Treat it like any new model, with a full evaluation on every slice you care about before it replaces either parent."
+   },
+   {
+    "title": "Batch inference: trading speed for a lower price",
+    "body": "Batch inference means sending many model requests together for processing within a set window, often hours, instead of answering each one instantly. Several providers offer discounted prices for batch jobs because they can run them when their hardware is less busy.\n\nFor a product manager (PM), the question is which work truly needs a real-time answer. Nightly tagging of support tickets, back-filling summaries or running evaluation suites rarely do. Splitting features into 'interactive' and 'batch' paths can cut inference cost noticeably without users noticing any change."
+   },
+   {
+    "title": "Low-rank adaptation (LoRA): fine-tuning with small add-on adapters",
+    "body": "Low-rank adaptation (LoRA) fine-tunes a model by training a small set of extra weights, an 'adapter', while the original model stays frozen. Adapters are small, quick to train and can be swapped in and out at serving time, so one base model can host many customised versions.\n\nFor a product manager (PM), LoRA is the usual route to customisation on open-weight models, which matters now that OpenAI has stopped new self-serve fine-tuning jobs. It makes per-customer or per-language variants affordable, but you own the training data, evaluations and hosting that a provider used to handle."
+   },
+   {
+    "title": "Fine-tuning exit plan: what to do when a provider ends hosted fine-tuning",
+    "body": "A fine-tuning exit plan is a prepared answer to 'what if we can no longer train or run our custom model on this platform?'. OpenAI ended new self-serve fine-tuning jobs on 15 December, and existing tuned models reportedly stop when their base models retire.\n\nFor a product manager (PM), the plan has three parts. First, keep your training data, evaluation sets and job records outside the provider. Second, test whether better prompts, few-shot examples or retrieval can match the tuned model. Third, price an open-weight alternative. Decide early, because quality parity takes weeks to prove."
+   },
+   {
+    "title": "Agent harnesses: the scaffolding around a model",
+    "body": "An agent harness is everything around the model that turns it into a working agent: the loop that calls the model, the tools it may use, memory, permissions, retries and logging. Coding agents such as Claude Code are harnesses, and new products, such as shared marketing agents, are built on top of them.\n\nFor a product manager (PM), much of an agent's quality comes from the harness, not the model. Two products using the same model can differ widely in reliability. When you evaluate or build an agent, test the harness choices (tool design, stop conditions, context handling) as carefully as the model choice."
+   },
+   {
+    "title": "Query rewriting before retrieval",
+    "body": "Query rewriting uses a model to turn a user's question into a better search query before retrieval-augmented generation (RAG) looks for documents. It can expand abbreviations, add synonyms, split a compound question into parts or resolve 'it' from earlier in the chat.\n\nFor a product manager (PM), it is a cheap fix when users ask vague or conversational questions and retrieval misses obvious documents. The trade-off is an extra model call, adding latency and cost, and the risk of drifting from what the user meant. Measure retrieval hit rate with and without rewriting on real queries."
+   },
+   {
+    "title": "Evaluator access levels: black-box, grey-box and white-box testing",
+    "body": "Outside evaluators can test an artificial intelligence (AI) model at different depths. Black-box testers only send prompts and read outputs. Grey-box testers also see things like system prompts, safety settings or training documentation. White-box testers get internal models, weights or employee interviews, close to what Anthropic proposes for embedded evaluators.\n\nFor a product manager (PM), deeper access finds more problems but raises security, confidentiality and cost questions. When an enterprise customer, auditor or regulator asks to test your product, agree up front which level they get, what data they can see and how findings are reported."
+   },
+   {
+    "title": "Human decision points in automated research loops",
+    "body": "As AI systems run more experiments on their own, teams must decide where a human has to review results and choose what to adopt. OpenAI's pledge against 'full recursive self-improvement' draws the line there: automation inside limits is fine, but humans decide what gets scaled.\n\nFor a product manager (PM), the same pattern applies to any automated pipeline, such as an agent that tunes prompts or ships its own fixes. Name the decision points explicitly (promote to production, widen rollout, change permissions), make each one require a human, and log who approved what."
+   },
+   {
+    "title": "Bug bounties for AI safety: paying outsiders to find jailbreaks",
+    "body": "An AI bug bounty pays outside researchers for finding problems such as jailbreaks, prompt injections or data leaks, under published rules about scope, rewards and safe disclosure. It extends a standard security practice to model behaviour.\n\nFor a product manager (PM), a bounty buys many more testers than your red team, but it needs clear severity definitions, a triage team and a budget. Decide what counts as a valid finding (a funny output is not a security issue), and route accepted findings into your evaluation sets so fixes are tested forever."
+   },
+   {
+    "title": "Inference gross margin: where AI products make or lose money",
+    "body": "Inference gross margin is revenue minus the cost of running the models (and related hosting) for a user or plan, divided by revenue. Unlike classic software, every AI request has a real marginal cost, so heavy users can be unprofitable.\n\nFor a product manager (PM), tracking margin by plan, feature and user segment shows where pricing, usage limits, caching or smaller models are needed. A feature with great engagement and negative margin is a pricing problem, not a success. Review it whenever a provider changes prices or routes your traffic to a different model."
+   },
+   {
+    "title": "Open-source-led go-to-market for AI tools",
+    "body": "Open-source-led go-to-market (GTM) means releasing a free, open-source version of a tool to win developers and users, then selling hosting, team features or support. Several AI agent tools now ship free harnesses that run inside an assistant the customer already pays for.\n\nFor a product manager (PM), open source lowers adoption friction and builds trust, but makes the core easy to copy. Be clear which part is free (to spread) and which is paid (to capture value), and track the conversion from open-source users to paying teams."
+   },
+   {
+    "title": "Parity evaluation before a forced model swap",
+    "body": "A parity evaluation checks whether a replacement model matches the old one on your own tasks before you switch. It matters most when the provider forces the change, as when requests to one Gemini model are reportedly routed to another.\n\nFor a product manager (PM), define parity before testing: which metrics, which user segments and how much drop is acceptable. Run your golden dataset on both models, read a sample of differences by hand and check cost and latency too. If you cannot get parity, decide in advance whether to change prompts, switch provider or accept the drop."
+   },
+   {
+    "title": "Input drift monitoring: noticing when users ask different things",
+    "body": "Input drift is a change in what users send to an AI feature compared with what it was designed and tested on, such as new topics, new languages or longer documents. It can quietly lower quality even when the model itself never changed.\n\nFor a product manager (PM), monitor the mix of inputs, for example topic clusters, languages and lengths, week by week, and compare it with your evaluation set. When the mix shifts, update test cases and prompts. Drift often follows launches in new markets or a marketing campaign that brings different users."
+   },
+   {
+    "title": "Dose-response analysis: does more AI usage mean more value?",
+    "body": "Dose-response analysis looks at whether outcomes improve as usage increases: do users who use an AI feature more often retain better, close more tickets or save more time? It borrows the idea from medicine, where a stronger dose should show a stronger effect.\n\nFor a product manager (PM), a clear dose-response pattern supports the claim that the feature creates value; a flat line suggests usage is habit or curiosity. Be careful: heavy users differ from light users in many ways, so confirm with an experiment or a matched comparison before claiming cause and effect."
+   },
+   {
+    "title": "Undo windows for AI actions",
+    "body": "An undo window gives users a short period to reverse something an AI did, such as a sent email, a moved file or a booked slot, before it becomes final. Some actions are naturally reversible; for others, the product deliberately delays execution so undo is possible.\n\nFor a product manager (PM), undo lets you ask for fewer confirmations without raising risk, reducing approval fatigue. Decide which actions get undo, how long the window is and what happens to irreversible steps such as payments. Track undo rate as a quality signal: frequent undos point to actions users did not want."
+   },
+   {
+    "title": "Writing grading rubrics with domain experts",
+    "body": "A grading rubric spells out what a good AI answer looks like for a task: the criteria, the scale and examples of each score. Writing it with domain experts, such as doctors, lawyers or support leads, turns vague 'quality' into checks people and automated judges can apply consistently.\n\nFor a product manager (PM), the rubric is the real product specification for an AI feature. Keep criteria few and observable ('cites the policy section' rather than 'is helpful'), test it by having two experts grade the same answers and revise it until they mostly agree."
+   },
+   {
+    "title": "Progress indicators for long-running AI tasks",
+    "body": "When an AI task takes minutes, such as research, a report or an agent working in a browser, users need to know it is working and roughly how long is left. Progress indicators can show steps completed, the current step, partial results or an estimated finish time.\n\nFor a product manager (PM), good progress design reduces abandonment and repeat submissions, which waste compute. Show real steps rather than a fake bar, let users leave and get notified, and let them stop or redirect the task. Track abandonment during waits as a metric."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Dual-mandate AI regulators: one agency for safety and adoption",
+   "body": "A dual-mandate regulator is asked to do two jobs at once: protect people from serious harms and help the technology spread. OpenAI's proposed federal artificial intelligence (AI) agency is described this way, with powers to set capability limits and require safety evaluations, alongside a duty to spread AI's benefits.\n\nFor a product manager (PM), the mandate shapes the regulator's behaviour. A safety-only body tends to say 'not yet'; a dual-mandate body may offer fast lanes, sandboxes and guidance in exchange for evidence. Plan for both: keep evaluation results, incident logs and a clear benefits case ready, because you may need to show value and safety in the same review."
+  },
+  "india": [
+   {
+    "text": "Enterprise AI startup humanizetech.ai (Noida and Bengaluru), founded by former Tech Mahindra executives, raised ₹25 crore (about $2.7 million) in its first institutional round, led by IAN Alpha Fund with IAN Angel Fund participating, for product development and expansion into the US, Europe, the Middle East and Australia.",
+    "url": "https://inc42.com/buzz/ex-tech-mahindra-execs-ai-venture-humanizetech-ai-bags-%E2%82%B925-cr/"
+   }
+  ],
+  "question": {
+   "q": "OpenAI has proposed a US federal agency that could set limits on the most capable AI systems and require safety evaluations before further development. You are the product manager for an Indian startup whose core product runs on a frontier model from a US lab. How would you adjust your product strategy?",
+   "framing": "Clarify how dependent the product is on the newest model (could it run on an older or open-weight model?), which markets and sectors it serves, and the realistic timeline: a proposal is not a law, and India and the US may regulate differently.",
+   "tradeoff": "Staying on the newest frontier model gives the best quality but exposes the roadmap to evaluation delays, staged access or capability limits; building a multi-model setup costs engineering time and may lower quality, but protects launch dates and bargaining power.",
+   "metric": "Recommend a model-agnostic layer plus a quality-parity evaluation for at least one fallback model, and a regulatory watch list per market. Track percentage of traffic that can move to a fallback within a week, quality gap versus the primary model on the golden dataset, and days of launch delay caused by upstream model changes."
+  },
+  "alsoNotable": [
+   {
+    "text": "Update: South Korea's free 'AI for All' public AI services from SK Telecom, KT and Kakao were scheduled to launch on 15 December; The Neuron says the plan gives free AI agents to about 52 million citizens.",
+    "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+   },
+   {
+    "text": "Spectral Labs emerged from stealth with $27 million in total funding, including a $20 million Series A reported as led by Khosla Ventures, and launched Quartz, an environment where AI agents build and revise computer-aided design (CAD) models. (single source for the funding)",
+    "url": "https://techstartups.com/2026/12/15/spectral-labs-emerges-from-stealth-with-27m-to-automate-engineering-design-with-ai-agents/"
+   },
+   {
+    "text": "Meta AI researchers presented Leanified Hoare Logic, a mathematical method for using AI to prove that software behaves according to specified rules. (single source)",
+    "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+   },
+   {
+    "text": "South Australia's royal commission on artificial intelligence (AI) issued two public consultation papers, one asking how AI startups can access government contracts. (single source)",
+    "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Condens",
+    "category": "Discovery and research",
+    "what": "A research repository for storing, analysing and sharing user research.",
+    "does": "It keeps interview recordings, transcripts and notes in one place, transcribes them and lets you ask AI questions across raw research data so past findings are reusable.",
+    "examples": [
+     "Ask 'what did enterprise admins say about onboarding?' across a quarter of interviews before planning a discovery sprint.",
+     "Tag and cluster ten new interview transcripts into themes for a synthesis workshop.",
+     "Share a highlight reel of customer quotes with engineering to support a prioritisation call."
+    ],
+    "url": "https://condens.io",
+    "pricing": "Lite from €15/month, Business €500/month, Enterprise custom (may change)"
+   },
+   {
+    "name": "Slite",
+    "category": "Specs and docs",
+    "what": "A team knowledge base with built-in AI search and writing help.",
+    "does": "PMs can write specs and decision records in it, then ask questions across the whole knowledge base and get answers with sources.",
+    "examples": [
+     "Ask 'what did we decide about pricing tiers last quarter?' and get a sourced answer before a review.",
+     "Draft a product requirements document (PRD) skeleton from meeting notes, then edit it with the team.",
+     "Flag outdated docs about a deprecated feature so support stops linking to them."
+    ],
+    "url": "https://slite.com",
+    "pricing": "No permanent free plan; 14-day trial; Standard listed at $8/user/month billed yearly (may change)"
+   },
+   {
+    "name": "Anima",
+    "category": "Prototyping",
+    "what": "An AI tool that turns Figma designs, prompts or existing websites into working front-end code.",
+    "does": "It lets a PM turn a static design into a clickable, coded prototype to test flows with users or hand to engineers as a starting point.",
+    "examples": [
+     "Convert a Figma checkout redesign into a live prototype for five usability sessions.",
+     "Clone a competitor's public landing page structure to prototype an alternative layout.",
+     "Generate a coded version of a settings screen so engineers can estimate effort more precisely."
+    ],
+    "url": "https://www.animaapp.com",
+    "pricing": "Free plan with limited generations; paid plans reported from about $19/user/month (may change)"
+   },
+   {
+    "name": "Datadog Experiments (formerly Eppo)",
+    "category": "Analytics and experimentation",
+    "what": "An experimentation and feature-flag platform, acquired by Datadog in 2025 and now part of its product suite.",
+    "does": "It runs A/B tests and feature flags tied to business metrics, and supports comparing AI models live to see whether one outperforms another for users and cost.",
+    "examples": [
+     "Test two models behind a summarisation feature and compare task success and cost per user.",
+     "Roll out a new AI assistant to 10% of users behind a flag with guardrail metrics.",
+     "Read experiment results that combine warehouse revenue data with product analytics events."
+    ],
+    "url": "https://www.datadoghq.com",
+    "pricing": ""
+   },
+   {
+    "name": "Chattermill",
+    "category": "Feedback and roadmapping",
+    "what": "An AI-driven customer feedback analytics platform.",
+    "does": "It unifies surveys, reviews, support tickets and calls, classifies feedback with AI in 100+ languages and ranks issues by impact, linking each insight to customer quotes.",
+    "examples": [
+     "Find the top three complaints about a new AI feature across app reviews and tickets in its first month.",
+     "Compare sentiment on delivery issues across Hindi, Tamil and English feedback.",
+     "Build an evidence-backed case for a roadmap item using ranked themes and real quotes."
+    ],
+    "url": "https://chattermill.com",
+    "pricing": ""
+   },
+   {
+    "name": "MeetGeek",
+    "category": "Meetings and notes",
+    "what": "An AI meeting assistant that records, transcribes and summarises calls.",
+    "does": "It joins meetings, creates summaries and action items, and lets you search and chat across past meetings.",
+    "examples": [
+     "Get automatic notes and action items from a weekly stakeholder sync.",
+     "Search all customer calls for mentions of a competitor before a strategy review.",
+     "Share a short summary of a design review with people who missed it."
+    ],
+    "url": "https://meetgeek.ai",
+    "pricing": "Free Basic plan with 3 transcription hours/month; Pro listed at $15.99/user/month (may change)"
+   },
+   {
+    "name": "Userbrain",
+    "category": "Usability testing",
+    "what": "A remote usability-testing service with a tester pool and AI insights.",
+    "does": "It recruits testers to try your product while recording their screen and voice, and its AI Insights feature summarises patterns, key moments and quotes across sessions.",
+    "examples": [
+     "Run five unmoderated tests of a new onboarding flow before launch.",
+     "Compare how users react to two versions of an AI answer card.",
+     "Pull time-stamped quotes on a confusing step to persuade design to fix it."
+    ],
+    "url": "https://www.userbrain.com",
+    "pricing": "Starter reported from $49/month; AI features may need a higher tier; free trial (may change)"
+   },
+   {
+    "name": "Warp",
+    "category": "Building and coding",
+    "what": "A terminal and agentic development environment with built-in AI agents.",
+    "does": "It lets a PM run commands, explore a codebase or prototype small scripts by asking an agent in plain English, with the agent showing each step.",
+    "examples": [
+     "Ask the agent to set up a project locally and explain its folder structure before a technical review.",
+     "Write and run a quick script to pull sample data from an API for a spec.",
+     "Check what a pull request changed and summarise it in plain English."
+    ],
+    "url": "https://www.warp.dev",
+    "pricing": "Free tier; paid Build plan reported at $20/month (may change)"
+   },
+   {
+    "name": "Equals",
+    "category": "Data and SQL",
+    "what": "A spreadsheet connected to live databases, with SQL cells and an AI assistant.",
+    "does": "It lets PMs query warehouse data with structured query language (SQL), or have AI write the SQL from a plain-English request, and keep the results in a familiar spreadsheet.",
+    "examples": [
+     "Ask in plain English for weekly active users of an AI feature by plan and get the SQL plus a chart.",
+     "Build a live dashboard of trial-to-paid conversion for a pricing experiment.",
+     "Check the SQL the AI wrote against a known number before sharing results."
+    ],
+    "url": "https://equals.com",
+    "pricing": "Paid plans; entry tier reported at about $1,250–$2,000/month (may change)"
+   },
+   {
+    "name": "Manus",
+    "category": "Automation and agents",
+    "what": "A general-purpose AI agent that carries out multi-step tasks such as research, browsing and building documents.",
+    "does": "It can run longer tasks on its own, for example gathering information from many sites and assembling a report or spreadsheet, which helps PMs with desk research.",
+    "examples": [
+     "Compile a comparison table of ten competitors' AI pricing pages with sources.",
+     "Gather recent public reviews of a rival product and group them into themes.",
+     "Draft a market-sizing worksheet from public data for a new segment."
+    ],
+    "url": "https://manus.im",
+    "pricing": "Free tier with daily credits; paid plans from $20/month (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (all hosts blocked by network policy; items written from web-search results)"
+   ],
+   "singleSource": [
+    "Gemini 4 Argon to Carbon routing (aionx.co)",
+    "DFIRST launch description (automated Product Hunt digest)",
+    "Spectral Labs funding details (Tech Startups)",
+    "Meta Leanified Hoare Logic (The Neuron)",
+    "South Australia AI royal commission papers (The Neuron)"
+   ]
+  },
+  "createdAt": "2026-12-16T01:55:00Z"
+ },
+ {
   "date": "2026-12-15",
   "subject": "AI PM Digest – Tue, 15 Dec 2026 – Google makes Gemini agent free",
   "headline": "Google makes its Gemini agent free for consumers",
