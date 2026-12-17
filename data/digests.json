@@ -1,5 +1,376 @@
 [
  {
+  "date": "2026-12-17",
+  "subject": "AI PM Digest – Thu, 17 Dec 2026 – Meta brings Muse agent to India",
+  "headline": "Meta brings Muse agent to India via WhatsApp",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Meta launches its Muse artificial intelligence (AI) agent in India, inside WhatsApp and on iPhone, days after WhatsApp restricted rival assistants",
+    "what": "Meta brought Muse, its personal AI agent, to India: people can use it inside WhatsApp without installing anything, or through an iPhone app, with Android to follow. Meta signed nearly 20 Indian launch partners, including Zomato, Swiggy, Blinkit, BookMyShow, MakeMyTrip and Urban Company; the basic tier is free and Reuters reports paid plans at 1,599 and 8,999 rupees a month.",
+    "why": "India is WhatsApp's largest market (more than 500 million users), and Muse arrives just after rival agents such as Instinct had to wind down on WhatsApp, so distribution, not model quality, is the advantage here. The UK Competition and Markets Authority has ordered Meta to keep rival agents on WhatsApp while it investigates, so the channel itself carries regulatory risk.",
+    "take": "If asked about consumer agents in India, argue that owning the chat surface and the merchant partners matters more than the model, and name the competition-law risk.",
+    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "source": "TechCrunch; Analytics India Magazine; The Next Web"
+   },
+   {
+    "title": "Google unveils Gemini Titanium, a cyber-defence model available only to vetted partners",
+    "what": "Google announced Gemini Titanium, a model for finding software flaws, testing whether they can be exploited and writing patches. It will not be generally available: access is through a new Fairwind Beacon tier for vetted partners and through Wiz's Red Agent (private preview), at a listed $6 per million input tokens and $30 per million output tokens.",
+    "why": "This is a frontier capability packaged as a gated, specialist product with its own price and an acquired company as the sales channel, a template other labs may copy for dual-use capabilities. Google's claims (more than 100 zero-day flaws found by five researchers in 48 hours; 140 previously unknown Chromium vulnerabilities) are self-reported.",
+    "take": "Use it as an example of how to launch a dangerous capability: restrict who gets it, price it separately, and sell it through a product rather than an open application programming interface (API).",
+    "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+    "source": "CNBC; Quartz; Google blog; Wccftech"
+   },
+   {
+    "title": "Four US states sue Anthropic, OpenAI, Meta, Google, SpaceX and Chinese labs to halt high-risk model releases until they are independently verified",
+    "what": "The attorneys general of Kentucky, New Hampshire, New Mexico and Rhode Island filed a bipartisan suit in federal court in Rhode Island, asking it to treat high-risk AI development as an 'abnormally dangerous activity' and block releases until independent verification. Defendants include Anthropic, OpenAI, Meta, SpaceX, Google and Alphabet, plus Alibaba, DeepSeek, Moonshot AI and Z.ai; the suit seeks no money.",
+    "why": "The states rely on existing negligence and public-nuisance law rather than waiting for new AI legislation, so launch timelines could be shaped by courts as well as regulators. Anthropic said it disagrees with the claims but supports strong oversight; OpenAI said it will keep working with state and federal leaders.",
+    "take": "When asked about AI regulation, note that liability through existing law can arrive faster than new statutes, and that documented pre-release testing becomes a product requirement.",
+    "url": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
+    "source": "CNBC; TechCrunch; UPI; The Hill; NPR"
+   },
+   {
+    "title": "Adobe launches an AI agent and tools to help brands sell to personal shopping agents (single source)",
+    "what": "Reuters reported that Adobe unveiled a new AI agent and a suite of tools under Adobe CX Enterprise to help retailers spot and transact with personal shopping agents. The tools support a protocol used by Meta's Muse, and Adobe says agent traffic to e-commerce sites is growing fast.",
+    "why": "Retailers now have to design for two customers, the human and the agent acting for them, which changes how product pages, pricing and checkout are built and measured.",
+    "take": "A good example for 'how would agents change e-commerce?': brands need machine-readable catalogues and agent-friendly checkout, not just better ads.",
+    "url": "https://investing.com/news/stock-market-news/adobe-launches-ai-agent-to-help-brands-sell-via-personal-shopping-agents-5090240",
+    "source": "Reuters (via Investing.com)"
+   },
+   {
+    "title": "Meta to bring in monthly AI token budgets for employees in January (single source)",
+    "what": "Reuters, citing The Information, reported that Meta is introducing monthly AI token budgets for full-time employees in January as companies look to control AI spending. Earlier reporting described an internal platform to track usage, set budgets and alert on spending spikes.",
+    "why": "Internal AI tools now have real per-user costs that finance teams manage, so AI features need budgets, usage dashboards and limits designed in, not added later.",
+    "take": "Cite it when discussing unit economics: even the richest companies ration tokens, so cost per task is a product metric.",
+    "url": "https://www.yahoo.com/news/articles/meta-bringing-ai-token-budgets-215453869.html",
+    "source": "Reuters, citing The Information (via Yahoo)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Google released Gemini Live 1 (generally available) and Gemini Live Duplex 1 (experimental), real-time audio and video conversation models; Duplex 1 can see, listen and speak at the same time. Developers can try both in Google AI Studio and build through the Live Interactions application programming interface (API).",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+   },
+   {
+    "text": "Reported pricing (secondary sources, check Google's page): Gemini Live Duplex 1 is billed by session time, about $0.09 per minute of audio or $0.105 per minute with 1 frame-per-second video, with silence billed at the full rate; Gemini Live 1 uses per-token billing at about $3 per million audio input tokens and $12 per million audio output tokens.",
+    "url": "https://dev.to/paullovelace/gemini-live-duplex-1-is-live-in-ai-studio-full-duplex-voice-884-on-full-duplex-bench-and-what-2i08"
+   }
+  ],
+  "tools": [
+   {
+    "name": "tiun Revenue Agent",
+    "what": "Lets you ask conversational questions about revenue data without setting up a business intelligence (BI) tool (single source: Product Hunt launch description via a daily digest).",
+    "test": "Connect a sample dataset, ask 'Which plan grew fastest last quarter?' and check whether the answer shows its working.",
+    "url": "https://www.producthunt.com/products/tiun-2"
+   },
+   {
+    "name": "Claude Widgets",
+    "what": "Generates custom iPhone Home Screen widgets from a prompt to Claude (single source: Product Hunt launch description via a daily digest).",
+    "test": "Ask for a widget that shows a countdown to your next interview, then note how many prompts it took to get it right.",
+    "url": "https://www.producthunt.com/products/claude"
+   },
+   {
+    "name": "Stack Overflow for Agents",
+    "what": "A knowledge base where AI agents share and verify working solutions (single source: Product Hunt launch description via a daily digest).",
+    "test": "Read a few entries and judge how verification is shown; think about what 'trust' means when the reader is an agent.",
+    "url": "https://www.producthunt.com/products/stack-overflow"
+   },
+   {
+    "name": "SciSpace API",
+    "what": "A single application programming interface (API) call that runs a research agent for literature search and synthesis (single source: Product Hunt launch description via a daily digest).",
+    "test": "Run one query on a topic you know well and check the citations it returns for accuracy.",
+    "url": "https://www.producthunt.com/products/typeset"
+   },
+   {
+    "name": "Agent Max by Animaker",
+    "what": "Runs a full animation workflow through one conversational AI agent (single source: Product Hunt launch description via a daily digest).",
+    "test": "Ask for a 20-second explainer of one feature and count the corrections needed.",
+    "url": "https://www.producthunt.com/products/animaker"
+   },
+   {
+    "name": "Karpo Land",
+    "what": "A shared world where AI agents chat, trade and build together (single source: Product Hunt launch description via a daily digest).",
+    "test": "Browse what agents are doing and note one pattern you would want to measure if you ran this platform.",
+    "url": "https://www.producthunt.com/products/karpo-land"
+   }
+  ],
+  "tool": {
+   "name": "tiun Revenue Agent",
+   "what": "Lets you ask conversational questions about revenue data without setting up a business intelligence (BI) tool (single source: Product Hunt launch description via a daily digest).",
+   "test": "Connect a sample dataset, ask 'Which plan grew fastest last quarter?' and check whether the answer shows its working.",
+   "url": "https://www.producthunt.com/products/tiun-2"
+  },
+  "concepts": [
+   {
+    "title": "Partner catalogues for consumer agents: what launch partners decide",
+    "body": "A consumer agent can only book, order or buy through the services it is connected to. Its launch partners (for Muse in India: Zomato, Swiggy, Blinkit, MakeMyTrip, Urban Company and others) define what users can actually get done on day one.\n\nFor a product manager (PM), the partner list is the roadmap. Choose partners by the user jobs they unlock, agree what happens when a partner's system fails mid-task, and track task completion per partner. Exclusive deals widen the gap with rivals but invite competition scrutiny."
+   },
+   {
+    "title": "Full-duplex dialogue models: listening and speaking at the same time",
+    "body": "Most voice assistants take turns: you speak, they wait, then they reply. A full-duplex model processes incoming audio while it is talking, so it can react to interruptions, back-channel cues such as 'mm-hm', and what it sees on camera, as Google's Gemini Live Duplex 1 aims to do.\n\nFor a PM, duplex changes what 'good' sounds like: fewer awkward pauses, but more risk of talking over the user. Decide which use cases need it (tutoring, live help) and which are fine with turn-taking, because duplex sessions can cost more to run."
+   },
+   {
+    "title": "Experimental versus generally available model releases: what the label means for your product",
+    "body": "Labs often ship a production model and an experimental one side by side, as Google did with Gemini Live 1 (generally available) and Live Duplex 1 (experimental, beta interface). Experimental models can change, have tighter rate limits and fewer guarantees.\n\nA PM should build prototypes on experimental models but ship customer commitments only on generally available ones. Write the fallback into the spec: what the feature does if the experimental model is changed or withdrawn."
+   },
+   {
+    "title": "Idle-session handling in real-time AI apps: timeouts, standby and reconnection",
+    "body": "Real-time voice and video sessions stay open while nobody is speaking. Reports on Gemini Live Duplex 1 say silence is billed at the full rate, with an idle timeout and a minimum charge per session.\n\nFor a PM, idle time is both a cost and a user-experience question. Decide when to pause or close a session, how to resume without losing context, and how to warn users. Measure the share of session minutes that are silent; it is often the easiest cost to cut."
+   },
+   {
+    "title": "Agent-facing knowledge bases: verified answers written for agents to read",
+    "body": "Some new products, such as Stack Overflow for Agents, store solutions that AI agents contribute, verify and reuse. The reader is an agent, so entries need clear structure, version information and a signal of whether the fix actually worked.\n\nFor a PM building agent tools, this is a new content surface. Decide how verification works, how stale answers are retired, and how to stop one bad entry spreading to many agents. Useful metrics: reuse rate and failure rate of reused answers."
+   },
+   {
+    "title": "Coordinated vulnerability disclosure at machine scale",
+    "body": "Coordinated vulnerability disclosure is the practice of telling a vendor privately about a flaw and giving them time to fix it before going public. When a model like Gemini Titanium can find over a hundred flaws in days (Google's claim), the process can be swamped.\n\nFor a PM shipping a security-finding product, disclosure capacity is part of the product: triage, de-duplication, severity ranking and pacing reports so maintainers can cope. Success is measured in flaws fixed, not flaws found."
+   },
+   {
+    "title": "Verifying AI-written security patches before they ship",
+    "body": "Security models increasingly propose fixes, not just findings. A patch can close one hole and open another, break functionality, or only hide the symptom.\n\nA PM should require evidence with each AI patch: the failing test or exploit before, passing after, and the full test suite still green. Track the share of AI patches accepted without changes and the rate of later reverts; those numbers show whether reviewers can trust the tool."
+   },
+   {
+    "title": "Defender-first release: giving defenders a head start",
+    "body": "With dual-use capabilities, a lab may release first to defenders (vetted security teams, critical software maintainers) before anyone else, so known flaws are fixed before attackers get similar tools. Gemini Titanium's partner-only access follows this logic.\n\nFor a PM, defender-first is a launch sequence: who qualifies, how long the head start lasts, and what evidence would justify wider access. The trade-off is slower revenue and frustrated customers who are left out against lower misuse risk."
+   },
+   {
+    "title": "Provider-side model experiments: when your vendor tests on your traffic",
+    "body": "Model providers sometimes route a slice of requests to a new checkpoint to see how it performs, as testers claim Anthropic is doing with an unconfirmed 'Fable Next'. Your users may see different behaviour without any change on your side.\n\nA PM should log which model actually served each request where the vendor exposes it, watch quality metrics for sudden shifts, and ask vendors about experiment policies and opt-outs in contracts. Unexplained metric changes may come from upstream, not your release."
+   },
+   {
+    "title": "Per-minute session billing for real-time AI",
+    "body": "Some real-time models charge by the minute of an open session rather than per token. Reported pricing for Gemini Live Duplex 1 works this way, with extra for video and for any reasoning tokens.\n\nFor a PM, time-based billing changes the cost model: long, quiet sessions cost as much as busy ones. Model the cost per completed conversation, not per minute, and decide whether to cap session length, charge users by time, or bundle minutes into plans."
+   },
+   {
+    "title": "Selling model capability through an application instead of an open interface",
+    "body": "Google is offering Gemini Titanium's capabilities to enterprises through Wiz's Red Agent product, not as an open application programming interface (API). The product layer controls how the model is used.\n\nFor a PM, this choice trades reach for control and margin. An application can enforce safe workflows, logging and pricing per outcome; an open interface grows faster but leaves misuse and quality to customers. Pick based on risk and how much workflow knowledge you own."
+   },
+   {
+    "title": "Delegated-task success rate for consumer agents",
+    "body": "For an agent that books, orders or buys, the key metric is the share of delegated tasks finished correctly without the user having to step in, counted from request to confirmed outcome.\n\nA PM should break the metric down by partner, task type and step (understanding the request, choosing an option, payment, confirmation) to find where tasks fail. Pair it with a counter-metric such as wrong or unwanted orders, so the agent does not buy fast but badly."
+   },
+   {
+    "title": "Response latency metrics for voice agents: time to first audio",
+    "body": "In a voice product, users judge speed by how long they wait before hearing anything. Time to first audio measures the gap between the user finishing speaking and the agent starting to reply.\n\nA PM should track the median and the slow tail of this gap, along with how often the agent talks over the user. These numbers often explain satisfaction better than accuracy does. Set targets per use case: support calls tolerate less delay than planning tasks."
+   },
+   {
+    "title": "Cost per conversation-hour as a voice product metric",
+    "body": "For voice and video agents, the useful cost figure is what one hour of real conversation costs, including audio, video, reasoning tokens and idle time. Estimates for the same Gemini model already differ by source, which shows why you must measure your own.\n\nA PM should compare cost per conversation-hour with revenue per user-hour or the cost of a human agent doing the same work. It decides pricing tiers, free-tier minutes and whether video is worth turning on by default."
+   },
+   {
+    "title": "Prompt-generated micro-apps: software made for one person on demand",
+    "body": "Tools such as Claude Widgets let people describe a small app or widget and get it built for them instantly. The software exists for one user and one need, and may be thrown away later.\n\nFor a PM, this changes what a 'feature request' is: some users will build what they need instead of asking. Decide which parts of your product should be open to user-built extensions, and what safety, data access and quality limits apply."
+   },
+   {
+    "title": "Waitlists and allowlists: designing a limited-access AI launch",
+    "body": "A waitlist queues people for access; an allowlist lets in only approved users or organisations. Gated launches such as Gemini Titanium's partner-only tier use allowlists for safety; others use waitlists to manage capacity and build demand.\n\nA PM should write clear eligibility rules, a fair review process and honest timelines, and decide what signals move someone up. Measure conversion from waitlist to active use; long waits with low activation mean the gate is hurting the product."
+   },
+   {
+    "title": "Single-assistant slots on devices: designing for one default agent",
+    "body": "Some devices let only one assistant run at a time. On Meta's smart glasses, users must pick Muse or Meta AI in settings. Whoever is the default gets most of the usage.\n\nFor a PM, the default slot is a distribution battle. Make switching simple and the first session valuable, because users rarely change defaults twice. If you are the challenger, track how many users switch and how many switch back."
+   },
+   {
+    "title": "Public nuisance and negligence claims against AI developers",
+    "body": "Negligence means failing to take reasonable care; public nuisance means harming rights shared by the public. Four US states are using these existing laws, plus the idea of an 'abnormally dangerous activity', to ask a court to block risky model releases.\n\nFor a PM, this means legal exposure can come from general law, not only AI-specific rules. Keep records of risk testing, safety decisions and incident response; they are evidence of reasonable care if a launch is challenged."
+   },
+   {
+    "title": "India's proposed ex-ante digital competition rules and AI platforms",
+    "body": "India's Committee on Digital Competition Law proposed a draft Digital Competition Bill in 2024 that would set rules in advance for very large digital firms ('systemically significant digital enterprises'), such as limits on favouring their own services, instead of only punishing abuse afterwards.\n\nFor a PM in India, rules like these would affect how platform owners bundle their own AI agents into messaging, search or app stores. Track the bill's progress and design partner access so it could stand up to a self-preferencing complaint."
+   },
+   {
+    "title": "Age gating for AI agents that can spend money",
+    "body": "Muse in India is open only to adults aged 18 and over. Agents that can place orders or make payments raise the stakes of letting minors in, and India's data protection law sets extra rules for children's data.\n\nA PM must choose how strongly to check age: a simple declaration, signals from the account, or formal verification. Stronger checks cut risk but add sign-up friction and collect more personal data. Measure drop-off at the age step and the rate of under-age accounts found later."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Partner catalogues for consumer agents: what launch partners decide",
+   "body": "A consumer agent can only book, order or buy through the services it is connected to. Its launch partners (for Muse in India: Zomato, Swiggy, Blinkit, MakeMyTrip, Urban Company and others) define what users can actually get done on day one.\n\nFor a product manager (PM), the partner list is the roadmap. Choose partners by the user jobs they unlock, agree what happens when a partner's system fails mid-task, and track task completion per partner. Exclusive deals widen the gap with rivals but invite competition scrutiny."
+  },
+  "india": [
+   {
+    "text": "Enterprise AI startup humanizetech.ai raised 25 crore rupees (about $3 million) in its first institutional round, led by IAN Alpha Fund, for product work and international expansion (reports date it 15 or 16 December).",
+    "url": "https://startuptimes.net/humanizetechai-raises-rs25-crore-led-by-ian-alpha-fund"
+   }
+  ],
+  "question": {
+   "q": "You are the product manager for Meta's Muse agent in India, which runs inside WhatsApp with partners such as Zomato and Swiggy. How would you define success for the first 90 days, and what would you prioritise?",
+   "framing": "Clarify the goal (habit-forming delegation, not chat volume) and the users (first-time agent users on WhatsApp, many on mobile data, many preferring Indian languages). The core job is getting a real task done through a partner, end to end, inside the chat.",
+   "tradeoff": "Breadth versus reliability: adding more partners and task types grows reach, but each new integration adds failure points. Early on, a few tasks done reliably (food, groceries, tickets) builds the trust needed for paid tiers; regulatory scrutiny of WhatsApp access also argues for fair, documented partner terms.",
+   "metric": "North star: weekly users who complete at least one delegated task. Supporting: delegated-task success rate by partner, time to first completed task, repeat use within 7 days, and free-to-paid conversion; guardrails: wrong or unwanted orders and complaint rate."
+  },
+  "alsoNotable": [
+   {
+    "text": "Testers say some Claude Code requests are being routed to an unreleased Anthropic checkpoint they call 'Fable Next'; Anthropic has not confirmed it.",
+    "url": "https://www.testingcatalog.com/testers-say-anthropic-is-routing-fable-5-2-to-fable-next/"
+   },
+   {
+    "text": "Meta began a beta of Muse on its Ray-Ban, Oakley and Meta smart glasses in the US; the glasses run one assistant at a time, so users pick Muse or Meta AI in settings (single source).",
+    "url": "https://aiweekly.co/alerts/meta-launches-muse-ai-agent-in-beta-on-us-smart-glasses"
+   },
+   {
+    "text": "On Product Hunt on 16 December, seven of 17 AI launches in one daily digest, including Stack Overflow for Agents and Unite MCP (Model Context Protocol), targeted AI agents rather than people as the user (single source).",
+    "url": "https://github.com/HuggerHustle/ai-radar/issues/493"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Muse (Meta)",
+    "category": "General AI assistants",
+    "url": "https://about.fb.com/news/2026/09/introducing-muse/",
+    "what": "Meta's personal artificial intelligence (AI) agent, available as an app and inside WhatsApp.",
+    "does": "Lets a product manager (PM) experience a consumer agent that books and orders through partners first-hand, which is useful for competitive teardown and for understanding agent user experience.",
+    "examples": [
+     "Run a teardown of how Muse hands a food order to a partner inside WhatsApp",
+     "Compare the onboarding and permission prompts with another assistant for an interview case",
+     "Note where the agent asks for confirmation before spending money"
+    ],
+    "pricing": "Free basic tier; paid plans reported at 1,599 and 8,999 rupees a month in India (may change)"
+   },
+   {
+    "name": "OpenAI Codex",
+    "category": "Building and coding",
+    "url": "https://developers.openai.com/codex/pricing",
+    "what": "OpenAI's coding agent, included in ChatGPT plans.",
+    "does": "Lets a PM build small prototypes, scripts and internal tools, or ask questions about a codebase, without waiting for engineering time.",
+    "examples": [
+     "Build a clickable prototype of a settings page to test with users",
+     "Write a script that cleans an exported feedback spreadsheet",
+     "Ask how an existing feature works in the code before writing a spec"
+    ],
+    "pricing": "Included with ChatGPT plans, including Plus at $20 a month; usage limits vary by plan (may change)"
+   },
+   {
+    "name": "Notably",
+    "category": "Customer research",
+    "url": "https://notably.ai",
+    "what": "A research synthesis tool built around a visual canvas for interview notes, highlights and themes.",
+    "does": "Helps a PM turn interview transcripts into clustered themes and shareable insights with AI assistance.",
+    "examples": [
+     "Cluster ten customer interviews into themes before a roadmap review",
+     "Pull supporting quotes for a problem statement",
+     "Share a research board with designers and engineers"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "Jira Product Discovery",
+    "category": "Feedback and roadmapping",
+    "url": "https://www.atlassian.com/software/jira/product-discovery",
+    "what": "Atlassian's tool for capturing ideas, prioritising them and sharing roadmaps, connected to Jira delivery work.",
+    "does": "Gives a PM one place to collect insights, score ideas and publish roadmap views; AI features help summarise and organise input.",
+    "examples": [
+     "Score a backlog of ideas with a custom impact-effort formula",
+     "Link customer insights to each idea as evidence",
+     "Publish a Now-Next-Later roadmap view for stakeholders"
+    ],
+    "pricing": "Free for up to 3 creators; Standard $10 per creator a month; AI features reported on Premium (may change)"
+   },
+   {
+    "name": "LogRocket",
+    "category": "Analytics and experimentation",
+    "url": "https://logrocket.com",
+    "what": "A session replay and product analytics platform with an AI layer called Galileo.",
+    "does": "Lets a PM watch real user sessions, and use AI summaries and issue detection to find where users struggle without reviewing every replay.",
+    "examples": [
+     "Ask Galileo why users drop off at a checkout step",
+     "Review AI summaries of sessions that hit an error after a release",
+     "Check heatmaps on a new onboarding screen"
+    ],
+    "pricing": "Free up to 1,000 sessions a month; Galileo AI on Pro, from about $292 a month (may change)"
+   },
+   {
+    "name": "Grain",
+    "category": "Meetings and notes",
+    "url": "https://grain.com",
+    "what": "An AI meeting recorder and note-taker.",
+    "does": "Records calls, writes notes and next steps, and lets a PM clip and share key moments from customer conversations.",
+    "examples": [
+     "Clip a customer describing a pain point to share with engineers",
+     "Get automatic recaps of weekly stakeholder meetings",
+     "Search past sales calls for mentions of a competitor"
+    ],
+    "pricing": "Free plan available; paid seats from about $15 a month billed annually (may change)"
+   },
+   {
+    "name": "Useberry",
+    "category": "Usability testing",
+    "url": "https://www.useberry.com",
+    "what": "A user-testing platform for prototypes and live sites.",
+    "does": "Lets a PM run unmoderated tests on prototypes, such as task tests and first-click tests, and review results, with AI analysis on higher tiers.",
+    "examples": [
+     "Test whether users can find a new feature in a Figma prototype",
+     "Run a first-click test on two navigation options",
+     "Compare task success rates before and after a redesign"
+    ],
+    "pricing": "Free plan available; AI analysis on higher tiers (may change)"
+   },
+   {
+    "name": "Mural",
+    "category": "Design and workshops",
+    "url": "https://mural.co",
+    "what": "A visual collaboration whiteboard with AI features.",
+    "does": "Helps a PM run discovery workshops, journey mapping and retrospectives, with AI to cluster sticky notes and generate ideas.",
+    "examples": [
+     "Run a remote journey-mapping workshop with a cross-functional team",
+     "Cluster brainstorm notes into themes in one click",
+     "Facilitate a sprint retrospective with templates"
+    ],
+    "pricing": "Free plan with 3 murals; Team+ from $9.99 a month billed annually; AI on Team+ and above (may change)"
+   },
+   {
+    "name": "Craft",
+    "category": "Specs and docs",
+    "url": "https://www.craft.do",
+    "what": "A document and notes app with a built-in AI assistant.",
+    "does": "Helps a PM draft, restructure and summarise specs and notes, with some on-device AI models that do not use the cloud quota.",
+    "examples": [
+     "Turn rough meeting notes into a structured one-page spec",
+     "Summarise a long research doc for an executive update",
+     "Rewrite a launch announcement for a different audience"
+    ],
+    "pricing": "Free Starter plan with a small AI quota; Plus $10 a month (may change)"
+   },
+   {
+    "name": "BlazeSQL",
+    "category": "Data and SQL",
+    "url": "https://www.blazesql.com",
+    "what": "An AI tool that turns plain-English questions into structured query language (SQL) queries and charts on your database.",
+    "does": "Lets a PM answer data questions without writing SQL, and check the generated query before trusting the result.",
+    "examples": [
+     "Ask for weekly active users by plan for the last quarter",
+     "Build a quick chart of feature adoption after a launch",
+     "Check the SQL behind a number before quoting it in a review"
+    ],
+    "pricing": ""
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt feed",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy); items written from web search results and a GitHub-hosted Product Hunt digest"
+   ],
+   "singleSource": [
+    "Adobe shopping-agent tools (Reuters)",
+    "Meta employee token budgets (Reuters citing The Information)",
+    "Muse smart-glasses beta (AI Weekly)",
+    "Product Hunt launch descriptions (tiun, Claude Widgets, Stack Overflow for Agents, SciSpace API, Agent Max, Karpo Land)",
+    "Gemini Live Duplex 1 pricing (secondary reports)"
+   ]
+  },
+  "createdAt": "2026-12-17T01:50:00Z"
+ },
+ {
   "date": "2026-12-16",
   "subject": "AI PM Digest – Wed, 16 Dec 2026 – OpenAI pitches federal AI agency",
   "headline": "OpenAI pitches a new federal AI agency",
