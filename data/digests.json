@@ -1,5 +1,376 @@
 [
  {
+  "date": "2026-12-18",
+  "subject": "AI PM Digest – Fri, 18 Dec 2026 – Anthropic launches Claude Conjectures",
+  "headline": "Anthropic launches Claude Conjectures",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Anthropic launches Claude Conjectures, an open catalogue of hundreds of AI-generated biology hypotheses, with up to $100 million in grants to test them",
+    "what": "On 17 December Anthropic published several hundred candidate biology discoveries that thousands of Claude agents mined from public genomics data over about two months, narrowed from tens of thousands of leads; they are not peer reviewed or experimentally confirmed, and Anthropic says some will prove false. Academic and nonprofit researchers can apply for grants of $120,000 in cash plus $100,000 in Claude credits per project, up to $100 million in total.",
+    "why": "It is a new go-to-market shape for a frontier lab: ship unverified model output openly, label it as conjecture, and fund outsiders to do the expensive verification. For a product manager (PM), it shows how to package probabilistic output honestly and turn customers into the validation loop.",
+    "take": "If asked how to launch AI output you cannot fully verify, cite this: clear 'unverified' labelling, a funded validation path, and a measurable candidate-to-confirmed funnel.",
+    "url": "https://www.anthropic.com/conjectures",
+    "source": "Anthropic; Fortune; SiliconANGLE"
+   },
+   {
+    "title": "Newsweek files a proposed copyright class action against OpenAI on behalf of publishers",
+    "what": "Newsweek sued OpenAI on 17 December in federal court in Manhattan, seeking to represent newspaper, magazine and periodical publishers whose work was allegedly used for training. It seeks statutory damages, destruction of models trained on the works and a filter on ChatGPT retrieving publishers' articles; none of the claims has been decided.",
+    "why": "A class action could widen copyright exposure from a few publishers to potentially thousands, and remedies that target retrieval would hit product features, not just training. PMs building on third-party content should know their data provenance and licensing position.",
+    "take": "Frame training-data risk as a product risk: provenance, licences and the ability to switch off a content source quickly.",
+    "url": "https://www.washingtonpost.com/business/2026/12/17/chatgpt-maker-openai-faces-new-class-action-lawsuit-filed-by-newsweek/",
+    "source": "The Washington Post; Cohen Milstein (GlobeNewswire)"
+   },
+   {
+    "title": "Update: Former OpenAI and Anthropic safety staff allege in sworn statements that safety standards were loosened before launches",
+    "what": "Declarations filed in the four-state attorneys general lawsuit (covered yesterday) claim Anthropic narrowed its security threat list about eight days before the May 2025 Claude Opus 4 launch, and that OpenAI launch teams approved their own safety cases. These are untested allegations; Anthropic disputes the suit and OpenAI did not comment, per reports.",
+    "why": "Who signs off a launch is now evidence in court. PMs who own launch checklists should expect safety sign-offs, and changes to them close to launch, to be scrutinised.",
+    "take": "In a launch-process question, separate the team that ships from the team that approves safety, and document any late change to the criteria.",
+    "url": "https://thebostonreport.com/2026/12/17/former-anthropic-and-openai-researchers-allege-in-sworn-statements-that-safety-standards-were-loosened-companies-dispute-the-suit/",
+    "source": "The Boston Report; Crypto Briefing; Forklog"
+   },
+   {
+    "title": "Google will pay $1 billion in a record Federal Trade Commission (FTC) settlement and let schools and parents turn off AI in Search (announced 16 Dec, US time)",
+    "what": "Google agreed to pay $1 billion to settle FTC claims that it rolled out Gemini to children under 13 without parental consent, with no admission of wrongdoing. Parents and schools will be able to switch students to a web search mode without AI Overviews or AI Mode, and parents can turn off Gemini; outlets describe the exact toggles slightly differently.",
+    "why": "A regulator has forced an 'AI off' switch into a flagship product. PMs should design AI features so they can be disabled cleanly per audience without breaking the core product.",
+    "take": "Show that you would build the opt-out before you are made to, and measure how often admins use it.",
+    "url": "https://www.cnbc.com/2026/12/16/google-to-pay-1-billion-let-schools-opt-out-of-ai-mode-in-ftc-settlement.html",
+    "source": "CNBC; The Hill; Fortune"
+   },
+   {
+    "title": "Microsoft and Amazon join the White House's voluntary frontier AI safety accord",
+    "what": "After President Trump said on 16 December that he had agreed to let them sign, Microsoft said it had been added as a signatory and Amazon said it supports the accord. The accord, which Google, Anthropic, Meta, OpenAI, Nvidia and SpaceX's AI unit signed in September, asks for safety monitoring and internal teams, but reports note it lacks legal force.",
+    "why": "Voluntary pledges are becoming the de facto rulebook while binding law is fought in courts and Congress. PMs at companies selling to enterprises may be asked how their vendors' commitments flow down to them.",
+    "take": "Contrast voluntary commitments with binding rules: cheap to sign, but they still shape customer expectations and procurement questionnaires.",
+    "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+    "source": "CNBC; The Seattle Times"
+   },
+   {
+    "title": "Anthropic is in talks to borrow about $17 billion to buy Nvidia chips",
+    "what": "Bloomberg first reported early talks, with Apollo, Blackstone and Goldman Sachs arranging the debt; Semafor reported on 17 December that Nvidia would back about a quarter of the deal by guaranteeing the chips' future value. Nothing has been signed and terms could change.",
+    "why": "Compute is increasingly financed like infrastructure, with chips as collateral. For PMs this ties model availability and pricing to lab balance sheets and supplier relationships.",
+    "take": "When discussing AI unit economics, mention that inference capacity depends on capital-intensive, debt-funded compute.",
+    "url": "https://semafor.com/article/12/17/2026/anthropics-17b-chip-deal-takes-shape",
+    "source": "Semafor; Business Standard; Yahoo Finance"
+   },
+   {
+    "title": "Replit buys Cline, the open-source AI coding agent, and winds down Cline's hosted services (announced 16 Dec, US time)",
+    "what": "Replit acquired Cline in a stock deal reported by The Information to be near Cline's last $110 million valuation, its largest acquisition so far. Cline stays open source under the Apache 2.0 licence, but new account sign-ups are closed and existing credits and ClinePass subscriptions run until 15 January 2027.",
+    "why": "Agent harnesses (the scaffolding around a model) are being consolidated into platforms. Teams relying on a small AI tool's hosted service carry real platform risk, even when the code is open.",
+    "take": "Use it as an example of build-versus-buy for agent tooling, and of why an exit plan matters when you depend on a startup's hosted service.",
+    "url": "https://thedefiant.io/frontier/ai/replit-buys-cline-the-open-source-ai-coding-agent",
+    "source": "The Defiant; Startup Fortune; Runtime Wire"
+   },
+   {
+    "title": "OpenAI says blocking of its ChatGPT agents by the top 1,000 websites fell by more than half in November (reported 16 Dec)",
+    "what": "OpenAI's head of app platform told Bloomberg the share of top sites blocking its agents more than halved in about two weeks, without giving the underlying rates, so the claim cannot be checked. OpenAI is pushing cryptographic signing (Web Bot Auth) so sites can verify agents, and is discussing a user-approval step at checkout with Shopify; Amazon, eBay and United Airlines still ban third-party agents.",
+    "why": "Whether agents can reach a site is now a distribution question. PMs at consumer sites must decide whether to admit, verify or block agents, and how that affects conversion.",
+    "take": "Treat agent traffic as a new channel: verify it, measure it, and decide access deliberately rather than by default bot rules.",
+    "url": "https://thenextweb.com/news/openai-chatgpt-agents-website-bot-blocking-halved",
+    "source": "The Next Web; Crypto Briefing; FourWeekMBA"
+   },
+   {
+    "title": "Anthropic opens a 'Sign in with Claude' beta for plugins, apps and websites (announced 16 Dec, US time)",
+    "what": "Developers can add Claude as a login option through an OAuth (open authorization) app created in the Claude Console, from a plugin's Model Context Protocol (MCP) server or on their own login page. Signing in does not grant Claude usage or credits; launch partners listed include Airtable, Netlify, Sentry, Supabase, Vercel, Wix and Zapier.",
+    "why": "An AI assistant account becoming an identity provider is a platform play that lowers sign-up friction for tools inside the assistant. PMs should weigh conversion gains against dependence on another company's identity layer.",
+    "take": "Discuss social login economics: higher sign-up conversion versus ceding the customer relationship.",
+    "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+    "source": "Claude; AI Weekly; MLQ"
+   },
+   {
+    "title": "Cyera raises $1 billion at a $20 billion valuation to secure enterprise AI agents (announced 16 Dec)",
+    "what": "The data-security company's Series H was led by Cyberstarts, with Accel, Blackstone, Coatue, Sequoia, Temasek and others; it says it will spend on product, international expansion and acquisitions. It did not disclose revenue.",
+    "why": "Investors are paying heavily for the security layer around agents. PMs shipping agents into enterprises will increasingly meet buyers who require agent inventories and data controls.",
+    "take": "When asked about enterprise agent adoption, name security and data governance as the gating buyer concern.",
+    "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+    "source": "Cyera; SecurityWeek; Haaretz"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Thinking Machines Lab released Inkling Interaction on 17 December, a real-time voice and video model from its Inkling 2 family (about 410 billion total and 11.6 billion active parameters) that decides when to speak or stay quiet and can fork a short branch to call a tool while the conversation continues. A free playground is open in the US only (18+, verified card); the application programming interface (API) is waitlisted, with no published pricing. Benchmark claims are the company's own.",
+    "url": "https://theindependentai.com/news/2026-12-17/thinking-machines-inkling-interaction-realtime-voice"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Claude Quick Write (beta)",
+    "what": "A Claude desktop feature, launched 17 December, that lets you hold a keyboard shortcut to dictate into almost any app on Mac, Windows or Linux, with Claude cleaning up the text; a second shortcut drafts or rewrites text in place. It is on Free, Pro, Max and Ultra plans but not Team or Enterprise, does not type into terminals, password managers or secure fields, and reports say audio is not stored. Anthropic also expanded dictation to 60 languages and voice mode to 50.",
+    "test": "Enable Quick Write in the Claude desktop app, then dictate a two-paragraph product update into your email or Slack draft; use the rewrite shortcut to turn rough bullet points into a stakeholder note, and compare the time against typing.",
+    "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/"
+   }
+  ],
+  "tool": {
+   "name": "Claude Quick Write (beta)",
+   "what": "A Claude desktop feature, launched 17 December, that lets you hold a keyboard shortcut to dictate into almost any app on Mac, Windows or Linux, with Claude cleaning up the text; a second shortcut drafts or rewrites text in place. It is on Free, Pro, Max and Ultra plans but not Team or Enterprise, does not type into terminals, password managers or secure fields, and reports say audio is not stored. Anthropic also expanded dictation to 60 languages and voice mode to 50.",
+   "test": "Enable Quick Write in the Claude desktop app, then dictate a two-paragraph product update into your email or Slack draft; use the rewrite shortcut to turn rough bullet points into a stakeholder note, and compare the time against typing.",
+   "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/"
+  },
+  "concepts": [
+   {
+    "title": "Candidate-to-validated yield: measuring an artificial intelligence (AI) discovery funnel",
+    "body": "When an AI generates many candidates (hypotheses, leads, bug reports), the yield is the share that survive each costly check, from generated to shortlisted to tested to confirmed. It is a funnel metric, like sales conversion, applied to AI output whose truth is only known later.\n\nFor a product manager (PM), yield, not volume, shows whether the AI is useful, and it tells you where to invest: better generation, better filtering, or cheaper validation. Anthropic's Claude Conjectures narrowed tens of thousands of leads to several hundred; the metric that will matter is how many are eventually confirmed, and at what cost per confirmed result."
+   },
+   {
+    "title": "Forked (parallel) decoding: letting a real-time model call tools while it keeps talking",
+    "body": "In a normal chat model, a tool call pauses the conversation until the result returns. Forked decoding lets a model spin off a short-lived branch to call a tool or start a longer task, then merge the result back while the main conversation continues.\n\nFor PMs building voice or live-video products, this removes awkward silences without giving up tool use. The trade-off is complexity: you must decide how the assistant acknowledges pending work and handles results that arrive mid-sentence. Thinking Machines' Inkling Interaction, released this week, is built around this idea."
+   },
+   {
+    "title": "Matryoshka embeddings: trading vector size for cost and speed",
+    "body": "An embedding is a list of numbers that represents the meaning of text. Matryoshka-style embeddings are trained so the first part of the vector is useful on its own, so you can cut a long embedding to a shorter one and still search reasonably well, like nested dolls.\n\nFor a PM, this turns storage and latency into a dial: shorter vectors cost less to store and search, longer ones are more accurate. A common pattern is to search with short vectors and re-rank the top results with full ones. Decide the size from offline evaluation, not by default."
+   },
+   {
+    "title": "Model collapse: what happens when models train on AI-generated data",
+    "body": "Model collapse is the degradation seen when models are trained repeatedly on content produced by other models rather than by people. Rare patterns get lost and outputs become blander and less diverse over generations.\n\nFor PMs, it makes fresh, human-generated data a strategic asset and raises questions about using synthetic data to fill gaps. If your product's data flywheel feeds AI output back into training, track diversity and quality, and keep a source of verified human data. It is also one reason publishers' content is so contested, as in Newsweek's new suit against OpenAI."
+   },
+   {
+    "title": "Sign in with an AI platform: OAuth (open authorization) identity from your assistant",
+    "body": "Developers can now let users sign up for an app with their AI assistant account, the way 'Sign in with Google' works. The assistant provider acts as the identity provider through OAuth, often surfaced from inside the assistant, for example from a plugin's Model Context Protocol (MCP) server.\n\nFor a PM, it can lift sign-up conversion for users arriving from the assistant, but it shares the customer relationship with a platform that may also compete with you. Decide which login methods to keep, what profile data you receive, and what happens if the beta changes. Anthropic opened such a beta this week."
+   },
+   {
+    "title": "Signed agent traffic (Web Bot Auth): letting websites verify which AI agent is visiting",
+    "body": "Web Bot Auth uses cryptographic signatures on HTTP (hypertext transfer protocol) requests so a website or its content delivery network can verify that traffic really comes from a named agent operator, instead of guessing from user-agent strings or IP addresses that are easy to fake.\n\nFor PMs running consumer sites, verification makes it possible to admit useful agents, rate-limit them separately, and still block scrapers. For PMs building agents, signing is becoming table stakes for not being blocked. OpenAI cited this work when it said blocking of ChatGPT agents fell sharply."
+   },
+   {
+    "title": "Agent fan-out: running thousands of parallel agents on one problem",
+    "body": "Fan-out means splitting a big task into many independent sub-tasks and running a separate agent on each at the same time, then filtering and merging the results. It trades cost for speed and coverage.\n\nFor a PM, the design questions are the split (what each agent sees), the filter (how to rank and de-duplicate thousands of outputs) and the budget (cost per useful result). Without strong filtering, fan-out floods humans with noise. Anthropic used thousands of Claude agents to mine genomics data, then had scientists refine the best leads."
+   },
+   {
+    "title": "Safety cases: a structured argument that a model is safe enough to launch",
+    "body": "A safety case is a written argument, backed by evidence such as evaluations and mitigations, that a system is acceptably safe for a specific deployment. It comes from aviation and nuclear engineering and is being adopted by AI labs.\n\nFor PMs, the key decisions are who writes it, who signs it off, and what happens when criteria change near launch. Independent sign-off protects the decision from schedule pressure. Sworn statements filed this week allege that launch teams at one lab approved their own safety cases, showing how these documents can become evidence later."
+   },
+   {
+    "title": "Hallucinations in speech recognition: invented words in transcripts",
+    "body": "Speech-to-text models can insert words or phrases that were never spoken, especially during silence, noise or overlapping speech. Because the output reads fluently, these errors are harder to spot than garbled text.\n\nFor PMs shipping dictation, meeting notes or voice agents, this changes the metric from overall error rate to the rate of fabricated content, which is more harmful in medical, legal or financial use. Mitigations include showing low-confidence words, keeping audio for review where privacy allows, and testing on noisy, accented and code-mixed speech."
+   },
+   {
+    "title": "Sensitive-context exclusions for system-wide AI tools",
+    "body": "When an AI tool can act in any app, such as typing, reading the screen or rewriting text, it needs a list of places it must not act: password fields, password managers, terminals, banking apps and similar.\n\nFor a PM, these exclusions are part of the product spec, not an afterthought. They reduce the risk of leaking secrets or running unintended commands, at the cost of some convenience. Explain them to users so the tool does not seem broken. Claude's new Quick Write feature, for example, will not type into terminals, password managers or secure fields."
+   },
+   {
+    "title": "Acqui-hire versus product acquisition in AI",
+    "body": "In an acqui-hire, a buyer mainly wants the team and often shuts down the product; in a product acquisition, the buyer keeps and grows the product and its users. Many AI deals sit in between, keeping open-source code alive while closing hosted services.\n\nFor PMs, the type of deal predicts what happens to customers, roadmaps and integrations. If you depend on a startup's tool, read the transition terms and plan a migration. Replit's purchase of Cline kept the agent open source but closed new sign-ups and set an end date for hosted credits."
+   },
+   {
+    "title": "Chip-backed debt and vendor financing for AI compute",
+    "body": "AI labs increasingly fund graphics processing units (GPUs) with loans secured against the chips themselves, sometimes with the chip maker guaranteeing part of their future value. This is vendor financing: the supplier helps the customer pay for its products.\n\nFor a PM, it explains why compute supply, model pricing and lab partnerships are linked. Debt must be serviced, which pushes labs toward revenue and high utilisation, and ties them closely to one supplier. Anthropic is reported to be in talks for about $17 billion of such financing for Nvidia chips."
+   },
+   {
+    "title": "Grants and credits as ecosystem strategy",
+    "body": "AI companies give researchers and startups cash grants and free usage credits so outsiders build on, test and promote their platform. It is a customer-acquisition and research cost that also creates case studies.\n\nFor a PM, the question is what behaviour the programme buys and how to measure it: retained usage after credits run out, published results, or validated outcomes. Eligibility rules shape who benefits. Anthropic's Conjectures grants pair cash with Claude credits and require access through its Team or Enterprise plans."
+   },
+   {
+    "title": "Precision at k and ranking metrics for AI search and recommendations",
+    "body": "Precision at k is the share of the top k results that are relevant; normalised discounted cumulative gain (NDCG) also rewards putting the most relevant items first. Both measure ranked lists, which is what users actually see.\n\nFor PMs, these metrics match the product better than overall accuracy because users rarely look past the first few results. Choose k from your interface (three cards, ten links) and build a labelled test set. Use them to compare retrieval changes offline before an A/B test."
+   },
+   {
+    "title": "System-wide AI entry points: hotkeys and overlays that work in any app",
+    "body": "Instead of asking users to open a chat window, a system-wide entry point lets them call the AI from wherever they are with a keyboard shortcut or overlay, and have it act on the current text field or selection.\n\nFor a PM, this trades a destination product for an ambient one: usage can rise because friction falls, but discoverability and attribution get harder, and permissions matter more. Track activation (first use of the shortcut) and repeat use per day. Claude's Quick Write is a fresh example."
+   },
+   {
+    "title": "Dogfooding AI features before launch",
+    "body": "Dogfooding means your own team uses a product in real work before customers do. For AI features, it surfaces failure modes that test sets miss, because real tasks are messier than benchmarks.\n\nFor a PM, set it up deliberately: pick employees whose work resembles target users, give a simple way to flag bad outputs, and turn those flags into evaluation cases. Beware bias: employees are more forgiving and expert than typical users, so dogfooding complements, rather than replaces, external beta tests."
+   },
+   {
+    "title": "Training-data copyright litigation and its product remedies",
+    "body": "Rights holders are suing AI companies, alleging their work was copied to train models without permission. Remedies sought can include damages, destroying models trained on the works, and limiting features such as retrieving articles in answers.\n\nFor PMs, the risk is not only legal cost but forced product changes. Know where your training and retrieval content comes from, prefer licensed or permissioned sources for core features, and design retrieval so a source can be switched off quickly. Newsweek's new proposed class action against OpenAI seeks such remedies for many publishers."
+   },
+   {
+    "title": "Children's Online Privacy Protection Act (COPPA) and parental consent for AI features",
+    "body": "COPPA is a US law requiring verifiable parental consent before collecting personal information from children under 13 online. It applies to AI chatbots and features used by children, including in schools.\n\nFor PMs, rolling an AI feature into an existing product can change its COPPA obligations. Plan age signals, consent flows and admin controls before launch. Google's $1 billion settlement with the Federal Trade Commission (FTC) over Gemini and under-13 users shows the cost, and it required opt-outs for schools and parents."
+   },
+   {
+    "title": "Voluntary commitments versus binding law in AI governance",
+    "body": "Voluntary commitments are pledges companies sign, such as safety monitoring or internal review teams, without legal penalties. Binding law is enforceable by regulators or courts.\n\nFor a PM, voluntary pledges still matter: enterprise customers cite them in procurement, and they often become the template for later regulation. But they leave companies to define 'adequate safety' themselves. This week Microsoft and Amazon joined the White House's voluntary accord while four US states asked a court to make safety rules binding."
+   },
+   {
+    "title": "Parametric insurance powered by AI climate-risk models in India",
+    "body": "Parametric insurance pays out automatically when a measurable trigger occurs, such as rainfall or temperature passing a threshold, rather than after a loss assessment. AI models help price risk and set triggers using weather and satellite data.\n\nFor a PM in Indian insurance or agriculture technology, the product design is in the trigger: too loose and claims are expensive, too tight and farmers feel cheated when losses are not paid ('basis risk'). Clear communication in local languages matters. Startups such as Plutas.ai are raising money to build these climate-risk tools."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Candidate-to-validated yield: measuring an artificial intelligence (AI) discovery funnel",
+   "body": "When an AI generates many candidates (hypotheses, leads, bug reports), the yield is the share that survive each costly check, from generated to shortlisted to tested to confirmed. It is a funnel metric, like sales conversion, applied to AI output whose truth is only known later.\n\nFor a product manager (PM), yield, not volume, shows whether the AI is useful, and it tells you where to invest: better generation, better filtering, or cheaper validation. Anthropic's Claude Conjectures narrowed tens of thousands of leads to several hundred; the metric that will matter is how many are eventually confirmed, and at what cost per confirmed result."
+  },
+  "india": [
+   {
+    "text": "Hyderabad climate-risk and insurance technology startup Plutas.ai raised 12.5 crore rupees in a seed round led by Next Bharat Ventures to scale AI-powered climate-risk tools for insurance (date reported as 17 December by an aggregator; single source).",
+    "url": "https://ciol.com/funding-acquistion-merger/plutasai-raises-125-crore-to-scale-climate-insurance-technology-12918448"
+   }
+  ],
+  "question": {
+   "q": "Anthropic has released Claude Conjectures: hundreds of AI-generated, unverified biology hypotheses, plus grants for scientists to test them. You are the product manager. How would you define and measure success for this programme in its first year?",
+   "framing": "Clarify the goal: is it scientific credibility, platform adoption by researchers, or revenue from Team and Enterprise plans? Map the funnel from candidate conjecture to grant application, funded project, published result, and confirmed or refuted finding, and identify who the users are (grant applicants, readers of the catalogue).",
+   "tradeoff": "Volume versus credibility: publishing more conjectures increases the chance of a breakthrough but raises the false-positive rate and the risk of reputational damage if many are wrong or already known. Open access spreads impact but weakens the direct link to paid plans.",
+   "metric": "North star: confirmed conjectures per $1 million of grants (candidate-to-validated yield). Supporting: grant applications per conjecture, time to first experimental result, share of conjectures refuted or found to be already known (guardrail), and researchers still active on Claude after credits run out. Recommend publishing outcomes, including refutations, to protect trust."
+  },
+  "alsoNotable": [
+   {
+    "text": "OpenAI's official X account reposted a teaser image on 17 December that resembles one used before an earlier image-model launch; OpenAI has not confirmed a new image model (single source).",
+    "url": "https://cryptobriefing.com/openai-hints-new-chatgpt-image-model/"
+   },
+   {
+    "text": "InfiniteWatch launched an insurance AI agent in Spain for ARAG's rent-guarantee product that is designed to serve customers' personal AI agents, so a landlord's assistant can get a quote without forms (company press release).",
+    "url": "https://finance.yahoo.com/technology/ai/articles/infinitewatch-launches-insurance-ai-agent-195800875.html"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Reduct",
+    "category": "Customer research",
+    "url": "https://reduct.video",
+    "what": "A transcript-based video tool for user researchers and insights teams.",
+    "does": "It transcribes interviews and usability sessions so you can search, tag and highlight quotes in the text, then stitch highlights from many sessions into one shareable clip, with AI summaries.",
+    "examples": [
+     "Search 12 discovery interviews for every mention of 'onboarding' and pull the quotes into one place",
+     "Build a three-minute highlight reel of customer pain points for a leadership review",
+     "Share a clip of a user struggling with checkout alongside a bug ticket"
+    ],
+    "pricing": "Free trial; paid plans per editor, with third-party sources listing from about $12 to $24 per editor per month (may change)"
+   },
+   {
+    "name": "Scribe",
+    "category": "Specs and docs",
+    "url": "https://scribehow.com",
+    "what": "A tool that records your clicks in a browser and turns them into step-by-step written guides with screenshots.",
+    "does": "It lets a PM document a workflow, a bug's reproduction steps or a new feature's how-to in minutes instead of writing it by hand.",
+    "examples": [
+     "Record the exact steps to reproduce a bug for engineering",
+     "Create an internal how-to for the support team before a feature launch",
+     "Document the current workflow as a 'before' baseline in a product requirements document"
+    ],
+    "pricing": "Free Basic plan for browser guides; paid Pro plans per seat (may change)"
+   },
+   {
+    "name": "Banani",
+    "category": "Design",
+    "url": "https://www.banani.co",
+    "what": "An AI user interface design generator for web and mobile apps.",
+    "does": "It creates editable screen designs from a text prompt, such as dashboards, onboarding flows or settings pages, so a PM can visualise an idea before involving a designer.",
+    "examples": [
+     "Generate three alternative onboarding screens to test with users",
+     "Turn a one-paragraph feature idea into a clickable-looking mock for a stakeholder review",
+     "Explore layouts for a new analytics dashboard before writing the spec"
+    ],
+    "pricing": "Free tier with credits; paid plans from about $12 per month (may change)"
+   },
+   {
+    "name": "VWO",
+    "category": "Experimentation",
+    "url": "https://vwo.com",
+    "what": "An experimentation and conversion optimisation platform from Wingify, an India-founded company, with an AI assistant called VWO Copilot.",
+    "does": "It runs A/B tests and personalisation on websites and apps, and Copilot helps suggest test ideas, generate variations and summarise results.",
+    "examples": [
+     "A/B test a new pricing-page headline and read the result with built-in statistics",
+     "Ask Copilot for test ideas for a checkout page with high drop-off",
+     "Personalise a landing page for returning versus new visitors"
+    ],
+    "pricing": "Free trial; paid plans are usage-based and quoted by sales; Copilot free during early access (may change)"
+   },
+   {
+    "name": "Notta",
+    "category": "Meetings and notes",
+    "url": "https://www.notta.ai",
+    "what": "An AI meeting transcription and note-taking tool that supports many languages.",
+    "does": "It records and transcribes meetings or uploaded audio, then produces summaries and action items, with translation add-ons.",
+    "examples": [
+     "Transcribe a customer call held partly in Hindi and English and share a summary",
+     "Turn a recorded stakeholder meeting into a list of decisions and owners",
+     "Upload a conference talk and pull out the key product insights"
+    ],
+    "pricing": "Free plan with limited minutes and short recordings; Pro from about $14 per user per month (may change)"
+   },
+   {
+    "name": "Userlytics",
+    "category": "Usability testing",
+    "url": "https://www.userlytics.com",
+    "what": "A remote usability testing platform with a participant panel and AI analysis features.",
+    "does": "It lets a PM run moderated or unmoderated tests on prototypes, websites and apps, with AI transcriptions, annotations and user experience (UX) analysis to spot patterns.",
+    "examples": [
+     "Run an unmoderated test of a new sign-up flow with ten participants from a target country",
+     "Compare two prototype versions and review AI-tagged friction points",
+     "Recruit panel participants matching a persona for a quick concept test"
+    ],
+    "pricing": "Paid plans; third-party listings vary widely, so check the vendor (may change)"
+   },
+   {
+    "name": "Cline",
+    "category": "Building and coding",
+    "url": "https://cline.bot",
+    "what": "An open-source AI coding agent that runs in Visual Studio Code (VS Code), JetBrains and the command line, now owned by Replit.",
+    "does": "It plans and edits code and runs commands with your approval, using whichever model you connect with your own key, so a PM can build prototypes or small internal tools.",
+    "examples": [
+     "Build a small internal dashboard prototype from a written spec",
+     "Ask it to explain an unfamiliar part of the codebase before a design review",
+     "Compare how different models handle the same coding task to inform a vendor choice"
+    ],
+    "pricing": "Extension is free and open source; you pay your model provider directly; Cline's hosted credits end 15 January 2027 (may change)"
+   },
+   {
+    "name": "Descript",
+    "category": "Communication",
+    "url": "https://www.descript.com",
+    "what": "A video and podcast editor that lets you edit recordings by editing their transcript, with an AI agent called Underlord.",
+    "does": "It helps a PM record and polish demo videos, launch walkthroughs and async updates, removing filler words and tidying audio quickly.",
+    "examples": [
+     "Record a two-minute feature demo and cut mistakes by deleting words in the transcript",
+     "Turn a long product review recording into short clips for sales enablement",
+     "Add captions to a launch video for an internal all-hands"
+    ],
+    "pricing": "Free plan with 1 media hour per month; paid plans from about $16 per person per month (may change)"
+   },
+   {
+    "name": "Airtable",
+    "category": "Automation and agents",
+    "url": "https://www.airtable.com",
+    "what": "A database and app-building platform with an AI agent called Omni that builds apps and workflows from natural language.",
+    "does": "It lets a PM create trackers, lightweight internal tools and AI-powered fields (such as classifying feedback) without code, and it is a launch partner for 'Sign in with Claude'.",
+    "examples": [
+     "Build a feedback tracker that auto-tags incoming requests by theme",
+     "Create a launch checklist app with owners, dates and status views",
+     "Summarise and score a list of feature requests with AI fields"
+    ],
+    "pricing": "Free plan includes 500 AI credits per editor per month; building with Omni does not use credits (may change)"
+   },
+   {
+    "name": "Poe",
+    "category": "General AI assistants",
+    "url": "https://poe.com",
+    "what": "A Quora-owned app that gives access to many AI models from different providers in one place.",
+    "does": "It lets a PM compare answers from several models side by side and build simple custom bots, useful when choosing a model for a feature.",
+    "examples": [
+     "Run the same customer-support prompt through three models and compare quality",
+     "Test how different models handle a Hindi or code-mixed query",
+     "Build a simple bot preloaded with your product FAQ for internal testing"
+    ],
+    "pricing": "Free tier with a small daily points allowance; paid plans from about $5 per month (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt feed",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy blocks all hosts); items written from web-search results, not full articles"
+   ],
+   "singleSource": [
+    "Plutas.ai seed round date (CIOL)",
+    "OpenAI image-model teaser (Crypto Briefing)",
+    "InfiniteWatch launch (company press release)"
+   ]
+  },
+  "createdAt": "2026-12-18T01:20:41Z"
+ },
+ {
   "date": "2026-12-17",
   "subject": "AI PM Digest – Thu, 17 Dec 2026 – Meta brings Muse agent to India",
   "headline": "Meta brings Muse agent to India via WhatsApp",
