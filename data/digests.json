@@ -1,5 +1,310 @@
 [
  {
+  "date": "2026-12-19",
+  "subject": "AI PM Digest – Sat, 19 Dec 2026 – Google launches cheaper Gemini Helium",
+  "headline": "Google launches Gemini Helium",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Google launches Gemini Helium, a faster model for coding, office work and agents, at the same price as its predecessor",
+    "what": "Google released Gemini Helium globally on 18 December across the Gemini app, the Gemini application programming interface (API), Google AI Studio and Antigravity. Google says that at its default setting it matches Gemini Hydrogen's top intelligence score with over 40% fewer output tokens and finishes coding turns up to twice as fast, at Hydrogen's price of $1.50 per million input tokens and $7.50 per million output tokens with a 1-million-token context window.",
+    "why": "Same price per token but fewer tokens per answer means a lower cost per task: Google estimates 20 to 30% savings on some coding tasks (CNBC reports up to 30%). Helium is also the default model in the new Gemini agent, so it ships with built-in distribution.",
+    "take": "Model competition is moving from price per token to tokens per task, so compare models on cost per successful task, not on list price.",
+    "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+    "source": "CNBC; Google on X; The Decoder"
+   },
+   {
+    "title": "OpenAI's GPT-Live-1.2 adds live video and screen sharing to ChatGPT Voice",
+    "what": "OpenAI introduced GPT-Live-1.2 on 18 December. It extends the full-duplex design of GPT-Live-1 (listening and speaking at the same time) to live video, and live video and screen sharing are now in the ChatGPT iOS and Android apps for Plus, Pro, Business and Enterprise users; on Plus and Pro plans it also powers audio in ChatGPT's Work mode.",
+    "why": "A voice assistant that can watch a camera feed or a shared screen opens 'show me' use cases such as support, tutoring and troubleshooting, but adds cost per minute, privacy and error-handling questions that a product manager (PM) has to design for.",
+    "take": "Once a model can see the user's screen, the product question shifts from what it can answer to what it should be allowed to see, and when.",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "source": "OpenAI"
+   },
+   {
+    "title": "Anthropic adds Quick Write dictation, voice tasks and live translation to Claude (announced 17 Dec, US time)",
+    "what": "Claude's desktop app can now dictate into other apps and websites on Mac, Windows and Linux in beta: place the cursor, hold a hotkey and speak. Dictation grew from 23 to 60 languages and voice mode from 15 to 50 (non-English in beta), voice mode can now carry out tasks such as editing slides or spreadsheets, and live translation launched in beta on iPhone and Android.",
+    "why": "Assistants are racing to become the input layer in every app, not just a chat window; reports differ on which plans get Quick Write first. Anthropic says Claude does not store audio from these features, a trust point for enterprise buyers.",
+    "take": "Owning dictation is a distribution play: the assistant that captures input everywhere earns daily habit and context.",
+    "url": "https://siliconangle.com/2026/12/17/anthropics-claude-gets-dictation-support-with-quick-write/",
+    "source": "SiliconANGLE; MacRumors; PYMNTS"
+   }
+  ],
+  "modelsPricing": [],
+  "tools": [
+   {
+    "name": "Instinct app (personal AI agent, single source)",
+    "what": "Instinct, the personal artificial intelligence (AI) assistant that lost WhatsApp access in India on 14 December, launched its own Android app and began an early-access iOS rollout, according to Inc42.",
+    "test": "Install the Android app, hand it one real errand you would normally send over WhatsApp (a reminder or a quick research task), and note what you gain and lose when the chat app is no longer the surface.",
+    "url": "https://inc42.com/buzz/amid-skirmishes-with-meta-instinct-brings-personal-ai-agents-to-android-ios-apps/"
+   }
+  ],
+  "tool": {
+   "name": "Instinct app (personal AI agent, single source)",
+   "what": "Instinct, the personal artificial intelligence (AI) assistant that lost WhatsApp access in India on 14 December, launched its own Android app and began an early-access iOS rollout, according to Inc42.",
+   "test": "Install the Android app, hand it one real errand you would normally send over WhatsApp (a reminder or a quick research task), and note what you gain and lose when the chat app is no longer the surface.",
+   "url": "https://inc42.com/buzz/amid-skirmishes-with-meta-instinct-brings-personal-ai-agents-to-android-ios-apps/"
+  },
+  "concepts": [
+   {
+    "title": "Output-token efficiency: getting the same answer in fewer tokens",
+    "body": "Output-token efficiency is how many tokens a model writes to reach a given quality of answer. Two models with the same price per token can cost very different amounts per task if one rambles, over-explains or 'thinks' at length. Google says Gemini Helium matches its predecessor's top score with over 40% fewer output tokens.\n\nFor a product manager (PM), output tokens usually cost several times more than input tokens and also drive latency, because they are generated one by one. Track tokens per successful task alongside quality, and check that shorter answers have not dropped explanations users actually valued."
+   },
+   {
+    "title": "Model routing: sending each request to the cheapest model that can handle it",
+    "body": "Model routing means a small decision layer picks which model answers each request: a fast, cheap model for routine work and a larger one for hard, open-ended problems. Google positions Gemini Helium as a workhorse alongside heavier models such as Gemini Neon, which is exactly this pattern.\n\nFor a PM, routing can cut costs sharply, but mistakes are visible: a hard question sent to a small model gives a weak answer. Decide the routing signal (task type, user tier, confidence), measure quality per route, and give users or the system a way to escalate."
+   },
+   {
+    "title": "Output speed (tokens per second) and why it shapes agent turn time",
+    "body": "Output speed is how many tokens per second a model generates once it starts answering. It differs from time to first token: a model can start fast but write slowly. For agents that take many steps, each step's writing speed adds up into the total turn time.\n\nFor a PM, speed changes behaviour. Developers stay in flow when a coding turn finishes in seconds rather than minutes; Google claims Helium completes coding turns up to twice as fast. Measure end-to-end task time, not just model speed, because tool calls and retries often dominate."
+   },
+   {
+    "title": "Dictation clean-up: turning raw speech into polished text",
+    "body": "Raw speech recognition produces 'um's, false starts, missing punctuation and run-on sentences. Dictation clean-up is the step, often done by a language model, that removes fillers, adds punctuation and formatting, and sometimes rewrites for tone before text is inserted.\n\nFor a PM, the key choice is how much to change. Light clean-up keeps the user's exact words; heavy rewriting reads better but can alter meaning, which matters in legal, medical or sensitive messages. Offer a 'verbatim' option and measure how often users edit the inserted text."
+   },
+   {
+    "title": "Voice-to-action: turning spoken requests into tool calls",
+    "body": "Voice-to-action means a spoken request does not just get an answer but triggers work: editing a slide, updating a spreadsheet or sending a message. The speech becomes text, the model maps it to a tool call, and the result is shown back. Claude's voice mode now handles tasks like these.\n\nFor a PM, speech is ambiguous and harder to review than typed text. Decide which actions run immediately, which need a spoken or on-screen confirmation, and how users undo a wrong action. Track task success rate and undo rate per action type."
+   },
+   {
+    "title": "Custom vocabulary and biasing in speech recognition",
+    "body": "Speech recognition models often mishear names, product terms, acronyms and local place names because they are rare in training data. Custom vocabulary (also called biasing or hints) lets a product pass a list of expected words so the recogniser favours them.\n\nFor a PM, this is a cheap quality win in domain products: a sales tool can load customer and product names, a clinic tool can load drug names. Decide where the vocabulary comes from (user contacts, documents, admin lists) and the privacy rules for using it."
+   },
+   {
+    "title": "Accidental activation: false triggers in voice features",
+    "body": "Accidental activation is when a voice feature starts listening or acting without the user meaning it to: a hotkey pressed by mistake, a wake word misheard from a television, or background speech picked up during a live session.\n\nFor a PM, false triggers erode trust fast and can leak private conversations. Use clear listening indicators, hold-to-talk for sensitive surfaces, and short automatic timeouts. Measure the false-activation rate and how often users cancel within the first seconds, and treat any unintended recording as a privacy incident."
+   },
+   {
+    "title": "Silent quality variance from automatic model selection",
+    "body": "Many apps now pick the model automatically: Google says free Gemini users can receive Helium through automatic model selection. This means two users asking the same question may get answers from different models, and the same user may see quality change from day to day.\n\nFor a PM, this complicates support, evaluation and trust. Log which model served each response, monitor quality per model, and tell users when a lighter model answered if it affects results. Be careful that cost-saving selection does not quietly degrade the experience for free users."
+   },
+   {
+    "title": "Spoofed and injected audio: red-teaming voice features",
+    "body": "Voice features can be attacked through audio: recorded or synthetic voices that impersonate a user, hidden commands played through a speaker, or a shared video whose soundtrack contains instructions for the assistant. Red-teaming voice means deliberately testing these attacks before launch.\n\nFor a PM, the risk grows as voice can trigger actions. Do not treat a recognised voice as proof of identity for payments or account changes, require confirmation for high-impact actions, and add these attack cases to your evaluation suite."
+   },
+   {
+    "title": "Same-price upgrades: improving the model without changing the price",
+    "body": "A same-price upgrade ships a better or more efficient model at the old price, as Google did with Helium at Hydrogen's rates. Customers get more value without renegotiating, and the provider makes it hard for rivals to win on price alone.\n\nFor a PM, the decision is where the gain goes. If the new model uses fewer tokens, you can keep the margin, pass savings on through higher usage limits, or invest in quality. Communicate the change clearly and re-run your evaluations, because 'better' on a benchmark may differ on your tasks."
+   },
+   {
+    "title": "Input-layer strategy: why assistants want to own dictation",
+    "body": "The input layer is wherever users type or speak: the keyboard, the search box, the dictation hotkey. Claude's Quick Write and similar tools try to make the assistant the way text enters every app, not just a chat window.\n\nFor a PM, owning input gives daily frequency, context about what the user is doing, and a path to upsell richer features. The risks are platform dependence (operating systems ship their own dictation) and privacy concerns. Judge success by daily active use of the input feature, not one-off trials."
+   },
+   {
+    "title": "Fast-follow versus differentiate: responding to a rival's launch",
+    "body": "When a competitor ships a feature, a team can fast-follow (ship a similar feature quickly to remove a reason to switch) or differentiate (build something different that rivals lack). Coverage noted that Claude's voice update arrived soon after similar OpenAI announcements.\n\nFor a PM, fast-following makes sense for table-stakes features that users now expect; it rarely wins on its own. Ask whether the gap is causing churn or lost deals, and pair any catch-up feature with one clear point of difference."
+   },
+   {
+    "title": "Repeat-use rate for a new modality",
+    "body": "Repeat-use rate measures the share of users who try a new way of interacting, such as voice, live video or dictation, and use it again in later weeks. Many voice and camera features get a burst of curious trials and then fade.\n\nFor a PM, the first-week trial count is a vanity number. Track the share of triers who return in week two and week four, segment by use case and language, and interview those who stopped. A small group of heavy repeat users is a stronger signal than many one-time tries."
+   },
+   {
+    "title": "Per-language quality dashboards",
+    "body": "A per-language quality dashboard tracks the same metrics, such as accuracy, task success, latency and user ratings, separately for each language a product supports. Claude's dictation now covers 60 languages, many in beta, which shows how quickly language lists grow.\n\nFor a PM, averages hide failures: a product can look healthy overall while Tamil or Bengali users get poor results. Set a minimum quality bar per language before removing a 'beta' tag, and review the lowest-performing languages regularly."
+   },
+   {
+    "title": "Counterfactual cost tracking: proving savings after a model switch",
+    "body": "Counterfactual cost tracking estimates what you would have spent without a change, such as switching to a cheaper or more token-efficient model, so you can report real savings. Usage changes at the same time, so comparing this month's bill with last month's is misleading.\n\nFor a PM, compute cost per task before and after on similar traffic, or keep a small holdout on the old model. Report savings together with quality, because savings that come with more retries or complaints are not real savings."
+   },
+   {
+    "title": "Hold-to-talk versus toggle voice input",
+    "body": "Hold-to-talk records only while a key or button is held down; toggle input starts with one press and stops with another or when silence is detected. Claude's Quick Write uses a held hotkey.\n\nFor a PM, hold-to-talk gives users precise control and lowers accidental recording, which suits short dictation in any app. Toggle is better for long speech and for accessibility, since holding a key can be hard. Many products offer both; test which one your main use case needs and measure abandoned recordings."
+   },
+   {
+    "title": "Live captions and transcripts as feedback in voice interfaces",
+    "body": "Live captions show the words the system heard as the user speaks, and transcripts keep a record afterwards. They tell users whether the assistant understood them before it acts.\n\nFor a PM, visible transcription reduces errors and builds trust, especially for accents, noisy places and non-English speech. It also lets users correct a misheard word before an action runs. Decide whether transcripts are saved, for how long, and who can see them, and make that clear in the interface."
+   },
+   {
+    "title": "Repair strategies when a voice assistant mishears",
+    "body": "Repair is how a conversation recovers from a misunderstanding: the assistant asks a clarifying question, repeats back what it heard, offers choices, or lets the user say 'no, I meant...'. Good repair keeps a small error from becoming a failed task.\n\nFor a PM, repair design matters more in voice than in text because users cannot easily scan and edit. Define when the assistant should ask rather than guess (for example, before actions or when confidence is low), and measure how many sessions recover after a correction."
+   },
+   {
+    "title": "Bhashini: India's national language translation platform",
+    "body": "Bhashini is the Government of India's national language technology mission, which offers speech recognition, translation and text-to-speech services for Indian languages to developers and government services.\n\nFor a PM building for India, it is a build-versus-buy option alongside global providers: it may offer better coverage of some Indian languages and fits public-sector requirements, while global models may lead on other tasks. Compare them on your own test set per language, and check service terms, latency and support before committing."
+   },
+   {
+    "title": "Low-resource Indian languages: building with scarce speech data",
+    "body": "A low-resource language has little digital text or recorded speech available for training. Many Indian languages and dialects fall into this group, so models perform worse on them than on English or Hindi.\n\nFor a PM, this shapes launch plans. Options include collecting consented data with partners, starting with narrower domains, using human review for important cases, and labelling features as beta per language. Set honest expectations with users, and treat data collection under India's Digital Personal Data Protection (DPDP) Act with clear consent."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Output-token efficiency: getting the same answer in fewer tokens",
+   "body": "Output-token efficiency is how many tokens a model writes to reach a given quality of answer. Two models with the same price per token can cost very different amounts per task if one rambles, over-explains or 'thinks' at length. Google says Gemini Helium matches its predecessor's top score with over 40% fewer output tokens.\n\nFor a product manager (PM), output tokens usually cost several times more than input tokens and also drive latency, because they are generated one by one. Track tokens per successful task alongside quality, and check that shorter answers have not dropped explanations users actually valued."
+  },
+  "india": [
+   {
+    "text": "Update: Meta faces Indian government scrutiny over restricting rival artificial intelligence (AI) assistants on WhatsApp; officials have reportedly said the government plans to approach Meta. The European Commission already ordered Meta in June to restore rival assistants' access in the European Union (single source).",
+    "url": "https://inc42.com/buzz/meta-muse-meta-faces-govt-scrutiny-over-whatsapp-ai-restrictions/"
+   },
+   {
+    "text": "Truecaller plans to fully acquire TaskGenie, the Bengaluru artificial intelligence (AI) calling startup behind the hiRobin assistant, paying from existing cash and targeting closing in early 2027; the deal size was not disclosed (single source).",
+    "url": "https://inc42.com/buzz/truecaller-to-acquire-ai-calling-startup-taskgenie/"
+   }
+  ],
+  "question": {
+   "q": "You are the PM for an AI coding assistant. A new model matches your current model's quality at the same price per token, but uses 40% fewer output tokens and finishes turns twice as fast. Should you switch all users, and how would you measure success?",
+   "framing": "Clarify who pays and how (flat subscription versus usage-based), what 'same quality' was measured on, and which tasks matter most to users. The value shows up as lower cost per task and faster turns, not a lower price per token.",
+   "tradeoff": "Savings and speed versus regression risk: shorter outputs may drop explanations users rely on, and benchmark parity may not hold on your codebase. Also decide whether savings go to margin or back to users as higher usage limits.",
+   "metric": "Run your own offline evaluation, then a staged rollout with a holdout. Primary metrics: cost per successful task and task success rate; secondary: turn time; guardrails: suggestion acceptance and edit rate, retries and complaints. Recommend switching the default if success holds, and reinvesting part of the savings in limits."
+  },
+  "alsoNotable": [],
+  "pmToolkit": [
+   {
+    "name": "Dovetail",
+    "category": "Customer research",
+    "url": "https://dovetail.com",
+    "what": "Dovetail is a customer-insights platform that stores interviews, calls and feedback and uses artificial intelligence (AI) to tag, summarise and search them.",
+    "does": "It helps a product manager (PM) turn piles of research into themes and evidence quickly, and lets the team ask questions across all past research.",
+    "examples": [
+     "Upload ten discovery interview recordings and get tagged themes with supporting quotes",
+     "Ask 'what do churned users say about onboarding?' across a year of calls",
+     "Build a shareable insight board to back a roadmap decision"
+    ],
+    "pricing": "Free plan for individuals (1 project); paid plans via sales quote; AI credits 15 cents each (may change)"
+   },
+   {
+    "name": "ChatPRD",
+    "category": "Specs and docs",
+    "url": "https://www.chatprd.ai",
+    "what": "ChatPRD is an AI assistant built for writing and reviewing product requirements documents (PRDs) and other PM documents.",
+    "does": "It drafts PRDs from a rough idea, critiques existing specs like a senior PM would, and turns specs into user stories or engineering tickets.",
+    "examples": [
+     "Turn a one-paragraph feature idea into a structured first-draft PRD",
+     "Get a critique of your spec's success metrics and edge cases before review",
+     "Convert an approved PRD into user stories with acceptance criteria"
+    ],
+    "pricing": "Free tier available; paid tier prices vary by source, check the site (may change)"
+   },
+   {
+    "name": "Lovable",
+    "category": "Prototyping",
+    "url": "https://lovable.dev",
+    "what": "Lovable is an AI app builder that creates working web apps from plain-language prompts.",
+    "does": "It lets a PM build a clickable, functional prototype with real screens and simple data in an afternoon, without waiting for engineering.",
+    "examples": [
+     "Build a working prototype of a new onboarding flow to test with five users",
+     "Create an internal tool, such as a feedback tracker, for your team",
+     "Show stakeholders a live demo of a feature idea instead of slides"
+    ],
+    "pricing": "Free plan with 5 build credits a day (up to 30 a month); paid plans add more (may change)"
+   },
+   {
+    "name": "Figma Make",
+    "category": "Design",
+    "url": "https://www.figma.com/make/",
+    "what": "Figma Make is Figma's prompt-to-prototype feature that turns text descriptions or existing designs into interactive prototypes.",
+    "does": "It helps a PM explore interface ideas and turn designers' static mock-ups into clickable flows inside the tool the design team already uses.",
+    "examples": [
+     "Turn a static checkout mock-up into a clickable prototype for a usability test",
+     "Explore three layout options for a dashboard from one prompt",
+     "Add a realistic interaction to a design before a stakeholder review"
+    ],
+    "pricing": "Uses a monthly AI credit allowance on Figma plans (may change)"
+   },
+   {
+    "name": "Amplitude",
+    "category": "Analytics",
+    "url": "https://amplitude.com",
+    "what": "Amplitude is a product analytics platform with AI agents that answer questions about user behaviour in plain language.",
+    "does": "It shows a PM funnels, retention and feature adoption, and its AI tools can surface why a metric moved without writing queries.",
+    "examples": [
+     "Ask why week-one retention dropped after the last release",
+     "Build a funnel for a new AI feature from first use to repeat use",
+     "Compare adoption of a feature across user segments before a launch review"
+    ],
+    "pricing": "Free plan with 2 million events a month, no credit card (may change)"
+   },
+   {
+    "name": "Productboard",
+    "category": "Feedback and roadmapping",
+    "url": "https://www.productboard.com",
+    "what": "Productboard is a product management platform for collecting feedback, prioritising features and sharing roadmaps, with an AI agent called Spark.",
+    "does": "It links customer feedback to feature ideas, helps a PM prioritise with evidence, and uses Spark to draft documents and run analyses.",
+    "examples": [
+     "Group hundreds of feature requests into themes linked to customers",
+     "Use Spark to draft a product brief from linked feedback",
+     "Share a now-next-later roadmap with sales and support"
+    ],
+    "pricing": "Free plan with 50 Spark AI credits a month per workspace (may change)"
+   },
+   {
+    "name": "Granola",
+    "category": "Meetings and notes",
+    "url": "https://www.granola.ai",
+    "what": "Granola is an AI notepad that transcribes meetings on your computer, without a bot joining the call, and enhances your own notes.",
+    "does": "It lets a PM stay present in meetings while getting clean notes, action items and the ability to ask questions across past meetings.",
+    "examples": [
+     "Capture a customer call and get a summary with follow-ups",
+     "Ask 'what did the sales team say about pricing last month?' across meetings",
+     "Turn a stakeholder sync into a short update for your manager"
+    ],
+    "pricing": "Free Basic plan; Business 14 dollars per user a month (may change)"
+   },
+   {
+    "name": "Maze",
+    "category": "Usability testing",
+    "url": "https://maze.co",
+    "what": "Maze is a user research platform for unmoderated usability tests, surveys and AI-moderated interviews.",
+    "does": "It lets a PM test prototypes with real users quickly and get task success rates, heatmaps and summarised findings.",
+    "examples": [
+     "Test a Figma prototype's checkout flow with 20 users and see where they fail",
+     "Run a short survey to validate a problem before building",
+     "Use AI-moderated interviews to gather qualitative feedback at scale"
+    ],
+    "pricing": "Free plan for individuals; AI-moderated interviews on higher paid plans (may change)"
+   },
+   {
+    "name": "Gamma",
+    "category": "Presentations",
+    "url": "https://gamma.app",
+    "what": "Gamma is an AI tool that generates presentations, documents and simple web pages from a prompt or an outline.",
+    "does": "It helps a PM turn notes or a document into a clean, shareable deck in minutes, then refine it.",
+    "examples": [
+     "Turn a PRD into a ten-slide review deck for leadership",
+     "Create a launch update deck from bullet notes",
+     "Build a one-page web summary of quarterly results for stakeholders"
+    ],
+    "pricing": "Free plan (up to 10 slides per prompt); paid plans add more (may change)"
+   },
+   {
+    "name": "Hex",
+    "category": "Data and SQL",
+    "url": "https://hex.tech",
+    "what": "Hex is a collaborative data notebook with an AI agent that writes structured query language (SQL) and Python and builds charts.",
+    "does": "It lets a PM explore data and build simple analyses or dashboards by asking questions, while analysts can check the code.",
+    "examples": [
+     "Ask the agent for weekly active users of a new feature by plan type",
+     "Build a quick dashboard for a launch review",
+     "Explore a retention drop and share the notebook with an analyst for checking"
+    ],
+    "pricing": "Free Community plan with an agent trial; Professional 36 dollars per editor a month (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt feed",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article fetches (network policy blocks these hosts); items written from web-search results, not full articles"
+   ],
+   "singleSource": [
+    "Meta India government scrutiny (Inc42)",
+    "Truecaller to acquire TaskGenie (Inc42)",
+    "Instinct app launch (Inc42)"
+   ]
+  },
+  "createdAt": "2026-12-19T01:40:00Z"
+ },
+ {
   "date": "2026-12-18",
   "subject": "AI PM Digest – Fri, 18 Dec 2026 – Anthropic launches Claude Conjectures",
   "headline": "Anthropic launches Claude Conjectures",
