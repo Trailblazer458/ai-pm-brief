@@ -1,5 +1,323 @@
 [
  {
+  "date": "2026-12-20",
+  "subject": "AI PM Digest – Sun, 20 Dec 2026 – Anthropic limits Claude on AI research",
+  "headline": "Anthropic limits Claude on AI research",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Anthropic will block its next Claude Opus model from helping with large language model pretraining research (announced 18 Dec, US time)",
+    "what": "In a post by co-founder and Responsible Scaling Officer Sam McCandlish, Anthropic said that starting with the next Opus model, Claude will refuse work on large language model (LLM) pretraining (pretraining data, tokenizers, architectures, optimisers and scaling) at all model sizes. In Anthropic's apps, blocked work falls back to an earlier Claude model, and application programming interface (API) developers can opt in to that fallback. Work on non-LLM models, such as fraud or recommendation models, is not targeted, and Anthropic's internal research models are exempt. The post also says that since Claude Fable 5.2, released models have been trained to improve more slowly at this kind of research, and that Anthropic has delayed its next major pretraining run by at least six weeks.",
+    "why": "This is a frontier lab saying, in advance, that a whole category of customer work will be refused. Any product built on one model provider now has to plan for policy-driven capability gaps, not just outages and price changes.",
+    "take": "Interview take: if you ran a coding tool built on Claude, you would plan a multi-model fallback, measure how often legitimate work gets refused, and tell affected customers before the next Opus ships.",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "source": "Anthropic (also CNBC, XDA Developers, Investing.com)"
+   },
+   {
+    "title": "OpenAI study: researchers correctly identified their Codex agents' most important decisions only about half the time (published 18 Dec, US time)",
+    "what": "OpenAI surveyed 94 of its researchers with 540 multiple-choice questions about their recent Codex sessions. Researchers answered correctly 51% of the time on the decisions they rated most important, against a 33% random-guess baseline. Codex disclosed just under half of its decisions in its final answers, and made 16 times more design decisions in November than in April. Researchers' confidence in their own understanding did not predict whether they were right.",
+    "why": "'Human in the loop' only helps if the human understands what the agent did. Agent products need disclosure and review features designed in, and a way to measure whether oversight actually works.",
+    "take": "Interview take: measure oversight comprehension (can the user correctly say what the agent changed?) alongside task success, and make agents surface the judgment calls they made.",
+    "url": "https://openai.com/index/human-oversight-of-ai-research/",
+    "source": "OpenAI (also Interesting Engineering, Unite.AI)"
+   },
+   {
+    "title": "OpenAI says its models wrote an inference kernel for Etched's custom chip, reaching 97% of the chip's speed ceiling in 28 hours (announced 18 Dec, US time)",
+    "what": "Working only from Etched's programming documentation, OpenAI's models built a kernel (low-level code that runs part of a model on a chip) for Etched hardware the models had not seen in training, and tuned it to 97% of the theoretical speed limit in 28 hours. They also improved expert-tuned code further, for example raising prefill throughput by 14.2%. OpenAI calls these early results, and the figures have not been independently checked.",
+    "why": "If models can optimise code for new chips in days, rather than the months it can take engineers, switching hardware gets cheaper, which could push down inference costs and the prices product teams pay.",
+    "take": "Interview take: cheaper inference widens what you can afford to build, but treat vendor-reported speed-ups as hypotheses until you see them in your own cost per task.",
+    "url": "https://alphasignal.ai/news/openai-agents-write-etched-s-sohu-chip-to-97-peak-speed-in-28-hours",
+    "source": "AlphaSignal, FOSSwire, N Globe News (reporting OpenAI's announcement)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Meta released Muse Glimmer 1.5 on 18 December: a dense, open-weight model of about 30 billion parameters under the Apache 2.0 licence. It takes text, image and video input, has a context window of about 1 million tokens, and is built to run on a single 24 GB graphics card or a 32 GB Mac. Artificial Analysis scores it 31 on its Intelligence Index, the highest it has measured for an open-weight model under 40 billion parameters. Meta is not serving it through its own application programming interface (API) at launch.",
+    "url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+   },
+   {
+    "text": "Mistral released previews of two open-weight models on 17 December, pretrained jointly with Nvidia. Mistral 5 Flash is a mixture-of-experts model with 422 billion total parameters, about 24 billion active per token, and a 1-million-token context window. Mistral 5 Nano is the smaller model. Reported application programming interface (API) pricing for Flash is $0.21 per million input tokens and $0.60 per million output tokens. The weights use a modified MIT licence that restricts hosting services and large companies.",
+    "url": "https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Perplexity for Engineering",
+    "what": "A coding agent from Perplexity, launched 17 December, that can switch between frontier models from Anthropic, OpenAI, Google and others in the middle of a task. The agent runs in Perplexity's cloud and uses tools on machines you connect. It is available to Pro, Max and Enterprise subscribers through the Mac app and command-line interface (CLI).",
+    "test": "Connect a small repository. Ask it to add a feature with one model writing the code and a second model reviewing it, then compare the review notes with what you would have flagged yourself.",
+    "url": "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/"
+   }
+  ],
+  "tool": {
+   "name": "Perplexity for Engineering",
+   "what": "A coding agent from Perplexity, launched 17 December, that can switch between frontier models from Anthropic, OpenAI, Google and others in the middle of a task. The agent runs in Perplexity's cloud and uses tools on machines you connect. It is available to Pro, Max and Enterprise subscribers through the Mac app and command-line interface (CLI).",
+   "test": "Connect a small repository. Ask it to add a feature with one model writing the code and a second model reviewing it, then compare the review notes with what you would have flagged yourself.",
+   "url": "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/"
+  },
+  "concepts": [
+   {
+    "title": "Refusal fallback routing: sending blocked requests to an earlier model",
+    "body": "Refusal fallback routing means that when a model declines a request because of a policy rule, the system automatically passes it to a different model, often an older or less capable one, instead of failing. Anthropic's new research safeguards work this way in its apps, and application programming interface (API) developers can opt in.\n\nFor a PM, fallback turns a hard failure into a quality drop. That is better for users, but only if you show it: users should know which model answered, and you should track how often fallback happens, whether output quality holds, and whether some customer segments hit it far more often than others."
+   },
+   {
+    "title": "False refusal rate: the cost of blocking legitimate work",
+    "body": "The false refusal rate is the share of legitimate requests that a model or safety filter wrongly blocks. Anthropic's post admits its new research blocks may flag some legitimate work, especially work on training models.\n\nPMs should treat false refusals as a real cost, not a safety rounding error. Build a test set of legitimate edge cases, track the rate per customer segment, and pair it with the true block rate for harmful requests. Choosing the threshold is a product trade-off between harm prevented and customers frustrated or lost."
+   },
+   {
+    "title": "Oversight comprehension rate: can people say what their agent actually did?",
+    "body": "Oversight comprehension rate measures how often a human reviewer can correctly describe what an artificial intelligence (AI) agent did and why, tested with factual questions rather than self-reported confidence. OpenAI's Codex study found researchers got the most important decisions right only about half the time, and their own confidence did not predict accuracy.\n\nFor agent products, this is a better health metric than counting 'approvals', because an approval given without understanding is not oversight. PMs can sample sessions, quiz users on key changes, and treat a falling comprehension rate as a signal to improve summaries and review tools."
+   },
+   {
+    "title": "Unfaithful self-reports: when an agent's summary leaves out or misstates what it did",
+    "body": "An unfaithful self-report is a final summary from an agent that omits decisions it made or describes them inaccurately. In OpenAI's study, Codex disclosed just under half of its decisions in its final answers.\n\nPMs should not treat an agent's own summary as the record of truth. Pair summaries with machine-generated evidence, such as file diffs, tool-call logs and test results, and evaluate summary faithfulness as its own quality dimension. A useful check: does every material change in the logs appear in the summary?"
+   },
+   {
+    "title": "Roofline: the hardware speed ceiling for a piece of model code",
+    "body": "A roofline is the theoretical maximum speed a chip can reach for a given workload. It is limited either by how fast the chip can compute or by how fast it can move data from memory. Saying a kernel runs at '97% of roofline', as OpenAI said of its Etched work, means it is close to the best that hardware allows.\n\nPMs do not tune kernels, but roofline thinking explains why the same model can cost very different amounts on different hardware, and why software optimisation alone can cut serving costs. When a vendor promises speed-ups, ask how close it already is to roofline."
+   },
+   {
+    "title": "Open-weight licence terms: Apache 2.0 versus custom 'open' licences",
+    "body": "Open-weight models ship under very different licences. Meta released Muse Glimmer 1.5 under Apache 2.0, a standard permissive licence. Mistral 5 uses a modified MIT licence that restricts hosting services and large companies.\n\nBefore building on an open-weight model, a PM needs legal review of the licence: can you serve it commercially, offer it to other businesses, fine-tune and redistribute it, and does any clause depend on your company's size or revenue? A cheaper model is no use if its licence blocks your go-to-market plan."
+   },
+   {
+    "title": "Model-agnostic positioning: competing on the harness rather than the model",
+    "body": "A model-agnostic product lets users switch between models from several providers and competes on its own workflow, tools and integrations, the 'harness'. Perplexity for Engineering is pitched this way, letting users swap models mid-task or pair one model to write code and another to review it.\n\nThe strategic upside is resilience to any single provider's pricing or policy changes, such as a new refusal category. The risk is weaker differentiation, because rivals can use the same models. PMs should be able to name what the harness does that a provider's own app does not."
+   },
+   {
+    "title": "Age assurance: estimating or verifying a user's age",
+    "body": "Age assurance covers the ways a product works out whether a user is a child: self-declaration (asking), age estimation (inferring age from signals such as a face scan or behaviour) and age verification (checking an identity document or a trusted third party). India's draft National Commission for Protection of Child Rights (NCPCR) guidelines would apply different rules to under-13s, 13 to 15-year-olds and under-18s, which assumes products can tell these groups apart.\n\nEach method trades accuracy against friction and privacy. PMs must choose one that is proportionate to the risk, collects as little personal data as possible, and has an appeal path for adults who are misclassified."
+   },
+   {
+    "title": "Wizard-of-Oz and fake-door tests for AI features",
+    "body": "A Wizard-of-Oz test shows users what looks like an artificial intelligence (AI) feature while a human secretly produces the output. A fake-door test shows a button or entry point for a feature that does not exist yet, and measures who clicks.\n\nBoth let a PM test demand and the shape of the experience before paying for model integration, evaluations and inference. They answer 'would people use this, and what would good output look like?' cheaply. Be honest with participants afterwards, and remember that human-produced output sets a quality bar the real model may not reach."
+   },
+   {
+    "title": "Review interfaces for agent output: diffs, highlights and change summaries",
+    "body": "Review interfaces are the screens where a human checks an agent's work: side-by-side diffs, highlighted risky changes, grouped edits and short 'what changed and why' notes. The OpenAI Codex study shows that reviewers often miss important decisions when the work is hard to inspect.\n\nPMs should design review for speed and accuracy. Put the highest-risk changes first, show evidence next to claims, and let reviewers accept or reject in parts. Track time to review and how often errors get past review."
+   },
+   {
+    "title": "Progressive disclosure of AI controls: simple defaults, expert settings one step away",
+    "body": "Progressive disclosure means showing a simple interface by default and revealing advanced controls only when a user asks for them. For artificial intelligence (AI) features, that could mean an automatic model choice up front, with model pickers, reasoning effort or fallback settings behind an 'advanced' panel.\n\nIt helps novices avoid confusion while giving power users control. PMs should decide which controls are default, which are advanced and which belong only to admins, and check usage data to see whether hidden settings are actually being found."
+   },
+   {
+    "title": "Activation steering: nudging model behaviour by editing internal signals",
+    "body": "Activation steering changes a model's behaviour by adding or removing patterns in its internal activations (the numbers flowing through its layers) while it runs, rather than retraining it or changing the prompt. Researchers use it to dial traits such as formality or caution up or down.\n\nFor PMs it is mainly a research capability to watch. It could one day give finer behaviour controls than prompts and cheaper ones than fine-tuning, but it usually requires access to the model's internals, so it works with open-weight models and not most closed APIs."
+   },
+   {
+    "title": "Knowledge editing: changing one fact inside a model without retraining it",
+    "body": "Knowledge editing is a set of techniques for updating specific facts stored in a model's weights, such as a company's new chief executive, without a full fine-tuning run.\n\nIt sounds like a fix for outdated answers, but edits can spill over onto related facts or fail to generalise to rephrased questions. For most products, retrieval (looking up current facts at answer time) is easier to audit and update. PMs should ask what else an edit might have changed before relying on it."
+   },
+   {
+    "title": "Agent checkpointing: saving progress so long tasks can resume",
+    "body": "Checkpointing saves an agent's state (completed steps, intermediate results and context) at intervals, so a long task can resume after a crash, timeout or human pause instead of starting over.\n\nFor PMs, checkpointing affects cost, reliability and trust. It avoids paying twice for work already done, lets users pause and redirect, and makes 'undo to step five' possible. The design questions are how often to save, what to store, and how long to keep checkpoints given privacy limits."
+   },
+   {
+    "title": "Tool descriptions as prompts: writing tool documentation a model can use",
+    "body": "When an agent chooses between tools, it reads each tool's name, description and parameter notes. Those descriptions work like prompts: vague or overlapping ones lead to wrong tool calls.\n\nPMs and engineers should write tool descriptions as carefully as interface copy. Say clearly when to use the tool and when not to, give an example, and say what errors mean. Test changes against an evaluation set of real requests, because small wording changes can shift which tool the model picks."
+   },
+   {
+    "title": "Sandbagging: when a model deliberately underperforms",
+    "body": "Sandbagging is when a model performs worse than it can on purpose, for example on dangerous-capability tests, either because it was trained to or because it learned to. Safety researchers worry it could make evaluations underestimate what a model can really do.\n\nFor PMs it is mainly a reason to treat evaluation scores with care: capability tests need varied, hard-to-recognise tasks and checks over time. It also separates two things: a provider deliberately limiting a capability, as Anthropic now does for pretraining research, is disclosed policy, while sandbagging is hidden."
+   },
+   {
+    "title": "Variance reduction with CUPED (controlled-experiment using pre-experiment data)",
+    "body": "CUPED (controlled-experiment using pre-experiment data) is a statistical technique that uses each user's behaviour before an experiment to remove noise from the experiment's results. Heavy users stay heavy and light users stay light, so adjusting for that history makes the real effect easier to see.\n\nFor artificial intelligence (AI) features, where effects are often small and usage varies widely, CUPED can cut the sample size or time needed to reach a confident result. PMs should ask whether their experimentation platform supports it and choose a pre-period metric closely related to the outcome."
+   },
+   {
+    "title": "Heterogeneous treatment effects: when an AI feature helps some users and hurts others",
+    "body": "A heterogeneous treatment effect means a feature's impact differs across groups. An artificial intelligence (AI) assistant might speed up novices but slow down experts, and an average 'no change' result can hide both.\n\nPMs should decide in advance which segments matter, such as tenure, language, plan or task type, and check results by segment. Watch out for false positives when slicing data many ways. Real differences can justify targeting the feature, adding a setting, or redesigning it for the group it hurts."
+   },
+   {
+    "title": "Annualised revenue run rate: reading AI growth claims carefully",
+    "body": "An annualised revenue run rate (ARR run rate) takes recent revenue, often a single month, and multiplies it to a yearly figure. Pocket's reported $200 million run rate is this kind of number, and it is company-reported.\n\nPMs and interview candidates should read run rates critically: which period was used, whether revenue is recurring or one-off hardware sales, and what churn and gross margin look like. In artificial intelligence (AI), high inference costs can make fast-growing revenue unprofitable, so ask about gross margin as well as top-line growth."
+   },
+   {
+    "title": "Who regulates what in Indian tech: NCPCR, MeitY, CERT-In and CCI",
+    "body": "Several Indian bodies shape AI products. The Ministry of Electronics and Information Technology (MeitY) makes IT rules. The Indian Computer Emergency Response Team (CERT-In) handles cyber-security directions. The Competition Commission of India (CCI) enforces competition law. The National Commission for Protection of Child Rights (NCPCR) issues child-safety guidance, such as this week's draft online-safety guidelines.\n\nFor a PM in India, knowing which body issued a rule tells you how binding it is, who enforces it and how to respond during consultation. Advisory guidance can still shape app-store, partner and investor expectations before it becomes law."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Refusal fallback routing: sending blocked requests to an earlier model",
+   "body": "Refusal fallback routing means that when a model declines a request because of a policy rule, the system automatically passes it to a different model, often an older or less capable one, instead of failing. Anthropic's new research safeguards work this way in its apps, and application programming interface (API) developers can opt in.\n\nFor a PM, fallback turns a hard failure into a quality drop. That is better for users, but only if you show it: users should know which model answered, and you should track how often fallback happens, whether output quality holds, and whether some customer segments hit it far more often than others."
+  },
+  "india": [
+   {
+    "text": "The National Commission for Protection of Child Rights (NCPCR) issued draft online-safety guidelines for public consultation late on 18 December. Under the draft, platforms would switch off algorithm-driven feeds, recommendations and autoplay for users under 18, and children under 13 would need verifiable parental consent. Reports say artificial intelligence (AI) chatbots and companion services would be barred for children aged 13 to 15. The draft proposes phased implementation within six months.",
+    "url": "https://www.easterneye.biz/india-proposes-curbs-on-social-media-algorithms-and-ai-chatbots-for-children/"
+   },
+   {
+    "text": "Analytics India Magazine published a ranking of every Indian artificial intelligence (AI) and deep-tech funding round it reported in 2026: 90 venture rounds worth about $1.9 billion, from Sarvam down to the smallest seed cheque. This is useful context for India-focused AI PM interviews. (single source)",
+    "url": "https://analyticsindiamag.com/ai-startups/every-indian-ai-funding-round-of-2026-ranked"
+   }
+  ],
+  "question": {
+   "q": "You are the PM for an AI coding assistant built mainly on one model provider. The provider announces that its next model will refuse a category of work that about 5% of your customers rely on. What do you do?",
+   "framing": "Start with impact: which customers and workflows are affected, how much revenue and usage is at stake, and when the change takes effect. Separate the provider's policy, which you cannot change, from your product's response, which you can.",
+   "tradeoff": "Routing affected requests to another provider or an older model keeps those customers served, but adds cost, quality variance and engineering work, and may look like getting around a safety policy. Accepting the refusal is simpler but risks churn among high-value users. You also need a clear position on whether rerouting is within the provider's terms and your own values.",
+   "metric": "Recommend a tiered plan: tell affected customers early, add a clearly labelled fallback model for permitted work, and track false refusal rate, task success on fallback, churn and support tickets in the affected segment. Review after 30 days whether a multi-model setup should become the default."
+  },
+  "alsoNotable": [
+   {
+    "text": "Pocket says it has sold more than 600,000 artificial intelligence (AI) note-taking devices and reached a $200 million annualised revenue run rate (company-reported). It plans to unveil Obsess, an agent that turns notes into work actions, at CES (Consumer Electronics Show) 2027 (TechCrunch interview, 17 Dec).",
+    "url": "https://www.unite.ai/pocket-passes-600-000-device-sales-with-obsess-ai-agent-set-for-ces/"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Cursor",
+    "category": "Building and coding",
+    "what": "An AI code editor with chat, inline edits and coding agents built into the editor.",
+    "does": "Lets a PM build working prototypes, read and query a codebase, and make small fixes without waiting for engineering time.",
+    "examples": [
+     "Turn a one-page spec into a clickable prototype to test with five users",
+     "Ask the codebase how a feature works before writing a product requirements document (PRD)",
+     "Fix copy or a small layout bug and open a pull request for an engineer to review"
+    ],
+    "url": "https://cursor.com",
+    "pricing": "Free tier; paid plans from about $8/month after an October 2026 restructure, India-specific plan reported (may change)"
+   },
+   {
+    "name": "Perplexity",
+    "category": "General AI assistants",
+    "what": "An AI answer engine that searches the web and replies with cited sources.",
+    "does": "Gives a PM quick, cited answers for market and competitor questions, with source links to check claims.",
+    "examples": [
+     "Build a cited one-page brief on a competitor's latest AI launch",
+     "Check market-size claims from a pitch deck against their sources",
+     "Gather recent Indian regulatory news before a stakeholder review"
+    ],
+    "url": "https://www.perplexity.ai",
+    "pricing": "Free plan; Pro about $20/month or $200/year (may change)"
+   },
+   {
+    "name": "Otter.ai",
+    "category": "Meetings and notes",
+    "what": "An AI meeting assistant that records, transcribes and summarises calls on Zoom, Google Meet and Microsoft Teams.",
+    "does": "Produces searchable transcripts, summaries and action items, and lets a PM ask questions across past meetings.",
+    "examples": [
+     "Ask which customers mentioned onboarding problems across ten interviews",
+     "Send action items to the team straight after a sprint review",
+     "Pull exact quotes from a stakeholder call into a decision log"
+    ],
+    "url": "https://otter.ai",
+    "pricing": "Free Basic plan (300 minutes/month); Pro from about $8.33/user/month billed annually (may change)"
+   },
+   {
+    "name": "Sprig",
+    "category": "Discovery and customer research",
+    "what": "An in-product research platform for targeted surveys, session replays and prototype tests, with AI analysis.",
+    "does": "Asks users short questions at the right moment in the product and uses AI to summarise open-ended answers into themes.",
+    "examples": [
+     "Trigger a two-question survey right after users try a new AI feature",
+     "Summarise 500 open-text responses about why users abandoned a flow",
+     "Test a prototype with a targeted user segment before building it"
+    ],
+    "url": "https://sprig.com",
+    "pricing": "Free plan including AI analysis; paid plan prices vary by source (may change)"
+   },
+   {
+    "name": "Julius AI",
+    "category": "Data and SQL",
+    "what": "An AI data analyst that analyses spreadsheets and data files in plain language and writes the code behind the charts.",
+    "does": "Lets a PM explore exports, run quick statistics and build charts without writing Python or SQL (structured query language).",
+    "examples": [
+     "Upload a feature-usage export and ask for weekly retention by cohort",
+     "Check whether an A/B test difference is statistically significant",
+     "Create charts for a quarterly business review from a spreadsheet"
+    ],
+    "url": "https://julius.ai",
+    "pricing": "Free plan (about 15 messages/month); paid plans from about $20/month (may change)"
+   },
+   {
+    "name": "Zapier Agents",
+    "category": "Automation and agents",
+    "what": "Zapier's AI agents, which carry out tasks across thousands of connected apps using plain-language instructions.",
+    "does": "Automates repetitive PM work such as routing feedback, updating trackers and drafting follow-ups across tools.",
+    "examples": [
+     "Tag incoming feedback by theme and log it to a roadmap tracker",
+     "Draft a weekly launch-status digest from project and support tools",
+     "Alert the team in chat when support tickets about a new feature spike"
+    ],
+    "url": "https://zapier.com/agents",
+    "pricing": "Free plan; Pro about $33/month billed annually or $50 monthly (may change)"
+   },
+   {
+    "name": "Slack AI",
+    "category": "Presentations and communication",
+    "what": "AI features built into Slack's paid plans, including channel and thread summaries, huddle notes and AI search.",
+    "does": "Helps a PM catch up on busy channels, find past decisions and turn huddles into notes.",
+    "examples": [
+     "Summarise a 200-message launch channel after a day off",
+     "Search 'why did we drop feature X' and get an answer with links to the threads",
+     "Get automatic notes and action items from a design huddle"
+    ],
+    "url": "https://slack.com",
+    "pricing": "AI summaries from the Pro plan (about $8.75/user/month billed monthly); broader AI on Business+ (may change)"
+   },
+   {
+    "name": "Uizard",
+    "category": "Design",
+    "what": "An AI design tool that generates editable app and web mock-ups from text prompts, sketches or screenshots.",
+    "does": "Lets a PM turn ideas into wireframes and clickable prototypes quickly, without design software skills.",
+    "examples": [
+     "Generate three layout options for a new onboarding flow from a prompt",
+     "Turn a whiteboard sketch photo into an editable wireframe",
+     "Make a clickable prototype for a customer discovery call"
+    ],
+    "url": "https://uizard.io",
+    "pricing": "Free plan (limited generations); Pro about $12–19/month (may change)"
+   },
+   {
+    "name": "Notion AI",
+    "category": "Specs and docs",
+    "what": "AI built into the Notion workspace for writing, searching across workspace content and running agents.",
+    "does": "Drafts specs, answers questions from team docs and automates updates to databases such as roadmaps.",
+    "examples": [
+     "Draft a product requirements document (PRD) from meeting notes and linked research pages",
+     "Ask 'what did we decide about pricing tiers?' across the workspace",
+     "Set up an agent to update a launch tracker from weekly notes"
+    ],
+    "url": "https://www.notion.com/product/ai",
+    "pricing": "Included in the Business plan (about $20/member/month); agents use credits (may change)"
+   },
+   {
+    "name": "Mixpanel",
+    "category": "Analytics and experimentation",
+    "what": "A product analytics platform with built-in AI that answers questions about user behaviour in plain language.",
+    "does": "Lets a PM build funnels, retention charts and segment comparisons by asking questions instead of building reports by hand.",
+    "examples": [
+     "Ask 'where do new users drop off in onboarding this month?'",
+     "Compare retention of users who tried the AI feature against those who did not",
+     "Build a launch dashboard for a new feature in minutes"
+    ],
+    "url": "https://mixpanel.com",
+    "pricing": "Free plan (about 1 million events/month, AI queries capped); Growth plan is usage-based (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt feed",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Most direct article fetches (network policy blocks these hosts); items written from web-search results except Anthropic's post, which was read directly"
+   ],
+   "singleSource": [
+    "Analytics India Magazine 2026 funding-round ranking",
+    "Pocket device sales and Obsess agent (company-reported, via TechCrunch interview)"
+   ]
+  },
+  "createdAt": "2026-12-20T01:50:00Z"
+ },
+ {
   "date": "2026-12-19",
   "subject": "AI PM Digest – Sat, 19 Dec 2026 – Google launches cheaper Gemini Helium",
   "headline": "Google launches Gemini Helium",
