@@ -1,5 +1,323 @@
 [
  {
+  "date": "2026-12-21",
+  "subject": "AI PM Digest – Mon, 21 Dec 2026 – Nadella targets AI labs' cyber pricing",
+  "headline": "Nadella says AI labs' pricing makes cyber defence a 'permanent tax'",
+  "quiet": true,
+  "topStories": [
+   {
+    "title": "Microsoft CEO Satya Nadella says frontier AI labs' pricing makes cyber defence a 'permanent tax' (social media essay, Sunday 20 Dec)",
+    "what": "In an essay posted on Sunday, Nadella argued that each new frontier model forces businesses to spend more just to keep the same level of security, and called for defenders to get trusted early access to the most capable models and to be able to mix models at the lowest cost, ideally priced near the cost of the computing used. He did not name any artificial intelligence (AI) lab; the Associated Press (AP) notes it came about a week after government agencies were hit by attacks exploiting a Microsoft vulnerability.",
+    "why": "For a product manager (PM), this frames security as a recurring cost that rises with every model generation, which changes how security products are priced and how buyers budget. It also signals that big platforms want multi-model, cost-based access rather than premium pricing for defensive capabilities.",
+    "take": "Separate the cost of capability from the cost of risk: propose pricing that rewards defenders (for example, cost-based tiers for vetted security teams) and measure customers' total security spend per protected asset, not just model price.",
+    "url": "https://www.local10.com/business/2026/12/20/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/",
+    "source": "Associated Press (via Local10, Yahoo, US News)"
+   },
+   {
+    "title": "Update: OpenAI posts an 896-page preprint claiming its internal model proved the rank part of the Birch and Swinnerton-Dyer conjecture, a Millennium Prize problem (19 Dec)",
+    "what": "OpenAI published the preprint, a natural-language proof and a Lean formalisation on GitHub; it has not been peer reviewed and the Clay Mathematics Institute still lists the problem as open. Reports say it is OpenAI's third Millennium-problem claim since September, and it withdrew Hodge conjecture manuscripts in October after an error.",
+    "why": "AI-for-science claims are now product marketing; a PM must judge how much credibility to spend on a result before outside experts verify it, and how to label unverified output.",
+    "take": "Treat 'machine-checked' and 'accepted by experts' as different milestones, and set launch claims to the weaker of the two.",
+    "url": "https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/",
+    "source": "The Decoder; Digital Today"
+   },
+   {
+    "title": "Meta's Muse assistant gets an 'Interests' connector that will feed a summary of users' chats into Facebook and Instagram ads and feeds (announced 18 Dec)",
+    "what": "Muse will produce a summary of a user's interests and shopping preferences from chats, which Meta's apps use to shape posts and ads; Meta says it will not personalise ads with Muse data before 31 March 2027 and will filter sensitive topics such as political beliefs. Reports say the setting is on by default for new Muse users who have other Meta profiles, while existing users opt in.",
+    "why": "This is the clearest example yet of an assistant being monetised through advertising elsewhere, and the default-on choice will be watched by regulators and users alike.",
+    "take": "When reusing assistant data, design the default, the summary users can see and edit, and an opt-out that does not degrade the core product, then track opt-out and trust metrics.",
+    "url": "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/",
+    "source": "MacRumors; The Next Web; The Decoder"
+   },
+   {
+    "title": "Neel Nanda, who led Google DeepMind's interpretability team for three years, resigns and says the field is not on track to make AI safe in time (18 Dec)",
+    "what": "Nanda said on X that AI is moving too fast and that he is shifting his focus to 'buying us time'; several outlets report he is joining METR (Model Evaluation and Threat Research) to work on alignment assessments. Google has not commented publicly.",
+    "why": "Senior safety departures are a reputational and regulatory signal that customers and policymakers read; they also suggest that tools for looking inside models will not replace behavioural evaluations soon.",
+    "take": "Do not rely on interpretability as your safety story; plan for external evaluations and clear incident processes.",
+    "url": "https://www.unite.ai/neel-nanda-resigns-from-google-deepmind-and-urges-ai-slowdown/",
+    "source": "Unite.AI; OfficeChai; IBTimes"
+   }
+  ],
+  "modelsPricing": [],
+  "tools": [],
+  "tool": {},
+  "concepts": [
+   {
+    "title": "Security cost externalities: when each new model raises everyone's defence bill",
+    "body": "An externality is a cost that one party's action imposes on others who did not choose it. Satya Nadella's essay argues that every more capable frontier model also helps attackers, so every business must spend more on security just to stand still.\n\nFor a product manager (PM) at a model provider or a security company, this changes the pricing conversation: buyers will compare your price with the extra defence spend you caused. Possible responses include defender discounts, early access for vetted security teams, or bundling defensive capability into the base plan. Track customers' total security cost, not only your own revenue."
+   },
+   {
+    "title": "Model ensembles for security detection: mixing models to widen coverage",
+    "body": "An ensemble runs several models on the same input and combines their answers, for example by voting or by flagging anything any model finds. Different models miss different things, so a mix can catch more than one model alone, sometimes at lower cost if cheaper models handle the first pass.\n\nNadella's essay calls for defenders to mix and match models. A PM must weigh the gain in coverage against extra latency, cost and more false alarms, and needs evaluations that measure what each extra model adds, not just overall accuracy."
+   },
+   {
+    "title": "Cost-plus versus value-based pricing for artificial intelligence (AI) capabilities",
+    "body": "Cost-plus pricing sets the price at the cost of serving plus a margin. Value-based pricing sets it by what the outcome is worth to the customer, which can be far above cost for something like stopping a breach.\n\nNadella argued that defensive cyber models should be priced near the cost of computing. A PM choosing between the two must consider margin, fairness and regulatory attention for safety-critical uses, and whether a cheaper tier for public-good uses (such as defence) protects the brand without cannibalising premium plans."
+   },
+   {
+    "title": "Merger review for licence-and-hire ('reverse acquihire') deals",
+    "body": "In a reverse acquihire, a large company licenses a startup's technology and hires its key people instead of buying the company. On 17 December the United States Federal Trade Commission (FTC) and Department of Justice (DOJ) said such deals can require Hart-Scott-Rodino (HSR) premerger filings and a waiting period.\n\nFor a PM, this affects build-versus-buy timelines: a talent deal that once closed in weeks may now need antitrust review. It also affects startups' exit options and, for platform PMs, how quickly an acquired team can ship inside your product."
+   },
+   {
+    "title": "Customer credit support: when an AI buyer underwrites its supplier's debt",
+    "body": "Sometimes a large customer agrees to help with a supplier's financing costs, for example by paying part of the interest on a loan that funds capacity built for that customer. Reports say Anthropic agreed to such an arrangement for a data centre it leases.\n\nFor a PM, compute supply now shapes product plans: such deals secure capacity but add fixed obligations that must be covered by usage. That raises the stakes on demand forecasts, pricing and the risk of committing to infrastructure before product-market fit is proven."
+   },
+   {
+    "title": "Non-determinism: why the same prompt can return different answers",
+    "body": "Large language models (LLMs) choose words by sampling from probabilities, so the same prompt can produce different outputs. Even with randomness turned down, small differences in how servers batch and compute requests can change results.\n\nFor a PM, non-determinism affects testing, support and trust: a bug may not reproduce, and two users may get different answers. Decide where consistency matters (for example legal text or prices) and use caching, structured outputs or fixed templates there; elsewhere, run evaluations several times and report ranges."
+   },
+   {
+    "title": "Contrastive learning: how embedding models learn what counts as similar",
+    "body": "Contrastive learning trains a model by showing it pairs of items that should be close (a question and its correct answer) and items that should be far apart. The model learns to place related things near each other as vectors, which is how embedding models for search and recommendation are built.\n\nFor a PM, this explains why search quality depends on what the training pairs considered 'similar'. A general embedding model may not match your domain's idea of relevance; fine-tuning embeddings on your own pairs (such as queries and clicked results) is often the lever when retrieval feels off."
+   },
+   {
+    "title": "Rate-limit-aware agent design: retries, backoff and queues",
+    "body": "Model providers cap how many requests or tokens you can use per minute. Agents that make many calls can hit these limits; good designs retry with increasing waits (exponential backoff), queue work, and spread load across models or regions.\n\nFor a PM, rate limits are a product constraint, not just an engineering detail: they shape how many users can run agents at once, how long tasks take at peak times, and what to show users while waiting. Plan capacity with providers before launches and set user expectations for long jobs."
+   },
+   {
+    "title": "Synthetic test cases for evaluations: generating the hard inputs you have not seen yet",
+    "body": "Synthetic test cases are evaluation inputs created by a model or a script rather than collected from real users, for example rare edge cases, adversarial phrasings or many language variants. They fill gaps when real data is scarce or sensitive.\n\nFor a PM, synthetic cases speed up evaluation before launch, but they can share the generator's blind spots and look easier than real traffic. Mix them with real, reviewed examples, label which is which, and check that scores on synthetic cases predict scores on real ones."
+   },
+   {
+    "title": "Elicitation gaps: when a model can do more than its evaluations show",
+    "body": "An elicitation gap is the difference between what a model shows in a basic test and what it can do with better prompts, tools or more attempts. Safety researchers worry that weak testing underestimates dangerous capabilities.\n\nFor a PM, the same gap applies to value: a model may look weak in a quick demo but succeed with good scaffolding. For safety reviews, assume determined users will elicit more than your tests did, and test with strong prompting and tool access before deciding a capability is absent."
+   },
+   {
+    "title": "Abstention: designing a model to say 'I don't know'",
+    "body": "Abstention means a system declines to answer, or hands off to a human, when it is not confident enough. It trades coverage (how many questions get answered) for accuracy on the ones it does answer.\n\nFor a PM, the key decision is where to set the threshold: abstain too often and users find the product useless; too rarely and errors erode trust. Measure accuracy at each coverage level, choose different thresholds for high-stakes and low-stakes tasks, and make the 'I don't know' path useful, for example by offering a next step."
+   },
+   {
+    "title": "Interleaving experiments for ranking and retrieval",
+    "body": "Interleaving shows a user one merged list that mixes results from two ranking systems, then measures which system's results get more clicks or use. Because each user compares both at once, it detects differences with far less traffic than a standard A/B (split) test.\n\nFor a PM working on search, recommendations or retrieval-augmented generation (RAG), interleaving is a quick way to choose between ranking models before a full test. It tells you which is preferred, not by how much a business metric moves, so follow up with an A/B test for launch decisions."
+   },
+   {
+    "title": "Switchback experiments for shared-capacity AI systems",
+    "body": "A switchback experiment alternates the whole system between two versions over time slots (for example every hour) instead of splitting users. It is used when users affect each other, such as when they share a pool of graphics processing units (GPUs) or a queue.\n\nFor a PM, if a new model uses more compute, an ordinary user split can slow down the control group too and hide the real effect. Switchbacks give a cleaner read on latency, cost and throughput, but need enough time slots and care with time-of-day effects."
+   },
+   {
+    "title": "Opt-in and opt-out rates as trust metrics",
+    "body": "When a product asks to use data for a new purpose, the share of users who agree (opt-in rate) or later turn it off (opt-out rate) shows how much they trust the offer. These rates depend heavily on the default and the wording.\n\nMeta's Muse 'Interests' connector is on by default for some users. A PM should track opt-out rates, how quickly people opt out, and whether opt-outs churn or engage less. A high opt-in rate under a default-on setting may hide low trust, so compare cohorts with different defaults where allowed."
+   },
+   {
+    "title": "Cross-surface personalisation: carrying assistant context into feeds and ads",
+    "body": "Cross-surface personalisation uses what a user did in one product, such as conversations with an assistant, to tailor another, such as a social feed or ads. Meta's Muse will share a summary of interests rather than full chats.\n\nFor a PM, it can make recommendations more relevant and fund a free assistant, but it risks making users more guarded in chats, which lowers the assistant's value. Decide what crosses over (summaries, not transcripts), let users see and edit it, and measure whether chat depth falls after launch."
+   },
+   {
+    "title": "'Why am I seeing this?' explanations for AI-driven personalisation",
+    "body": "A 'Why am I seeing this?' explanation tells a user which signals led to a post, ad or recommendation, for example 'because you asked about hiking'. It is a common pattern for making personalisation understandable and controllable.\n\nFor a PM, as AI chats start feeding feeds and ads, these explanations become essential for trust and for regulators. Design them to be specific and actionable (with a link to remove the signal), and test whether they reduce complaints and opt-outs without exposing sensitive details on shared screens."
+   },
+   {
+    "title": "Just-in-time consent prompts: asking at the moment it matters",
+    "body": "A just-in-time prompt asks for permission when a feature first needs it, with context, instead of in a long sign-up screen. For example, it asks before an assistant's chats are first used for recommendations.\n\nFor a PM, this usually yields more informed choices and fewer surprises than buried settings, though it may lower opt-in rates. Decide which data uses deserve a prompt, keep the wording plain, and record the choice so it can be changed later."
+   },
+   {
+    "title": "Default-on versus opt-in for new data uses under India's Digital Personal Data Protection (DPDP) Act",
+    "body": "A default-on setting enables a data use unless the user turns it off; opt-in requires the user to switch it on. Defaults strongly shape outcomes because most people never change them.\n\nIndia's Digital Personal Data Protection (DPDP) Act expects consent to be free, specific, informed and given by a clear affirmative action, which sits uneasily with pre-ticked choices. A PM launching data reuse in India, such as assistant data for ads, should get legal review and favour clear opt-in where consent is the basis for processing."
+   },
+   {
+    "title": "United States (US) AI chip export rules and India's access to compute",
+    "body": "The United States controls exports of advanced AI chips, adding entities to blacklists and setting conditions on where chips can go. Whether a country or company is trusted affects how easily its data centres can buy the latest graphics processing units (GPUs).\n\nFor a PM in India, this shapes the cost and availability of local inference, data-residency options and sovereign AI plans. Today's report that India was left off the latest blacklist (single source) is a reminder to track policy as a supply risk, with fallback options across regions and providers."
+   },
+   {
+    "title": "Data-centre siting in India: power, water and special economic zones (SEZs)",
+    "body": "Where AI data centres are built depends on reliable power, cooling water, land, network links and incentives such as special economic zone (SEZ) status, which brings tax and customs benefits. Reliance's Jamnagar AI data centre received SEZ notification, according to one report.\n\nFor a PM, local capacity affects latency for Indian users, data-residency compliance and the price of inference. Know which regions your providers serve from, and treat new Indian capacity as a chance to renegotiate latency and cost targets."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Security cost externalities: when each new model raises everyone's defence bill",
+   "body": "An externality is a cost that one party's action imposes on others who did not choose it. Satya Nadella's essay argues that every more capable frontier model also helps attackers, so every business must spend more on security just to stand still.\n\nFor a product manager (PM) at a model provider or a security company, this changes the pricing conversation: buyers will compare your price with the extra defence spend you caused. Possible responses include defender discounts, early access for vetted security teams, or bundling defensive capability into the base plan. Track customers' total security cost, not only your own revenue."
+  },
+  "india": [
+   {
+    "text": "India was not on the latest United States (US) export-control blacklist of 47 entities across 12 countries over lax end-use controls on advanced AI chips; officials and industry figures say this supports India's standing as a trusted chip buyer (20 Dec; single source).",
+    "url": "https://business-standard.com/economy/news/india-stays-plugged-into-us-ai-chip-trust-network-126122000705_1.html"
+   },
+   {
+    "text": "India notified a special economic zone (SEZ) for Reliance's planned 17,500 crore rupee AI data centre at Jamnagar, Gujarat, according to a United News of India (UNI) report on 19 Dec citing Commerce Ministry records (single source).",
+    "url": "https://fourweekmba.com/ai-reliance-gets-sez-for-17500-crore-jamnagar-ai-data-centre"
+   }
+  ],
+  "question": {
+   "q": "You are the product manager for an AI-powered security product. Every new frontier model makes attacks cheaper, and your customers complain that their defence costs keep rising. How would you change your product and pricing?",
+   "framing": "Clarify the customer (security teams of different sizes), the job (detect and fix threats), and the cost driver: each model generation raises both attacker capability and the price of defensive models.",
+   "tradeoff": "Using the newest, most expensive model everywhere maximises protection but passes rising costs to customers; a mix of cheaper models with escalation to frontier models lowers cost but may miss some attacks.",
+   "metric": "Recommend a tiered multi-model design with escalation, plus a defender pricing tier tied to compute cost; track detection rate, false positive rate, mean time to respond, and total security cost per protected asset."
+  },
+  "alsoNotable": [
+   {
+    "text": "Microsoft moved its target for hybrid post-quantum cryptography in critical products and services forward to the end of 2027 from 2029, with a detailed roadmap due in late January 2027 (18 Dec).",
+    "url": "https://quantumcomputingreport.com/microsoft-accelerates-post-quantum-cryptography-transition-to-end-of-2027-citing-ai-driven-cryptographic-threats/"
+   },
+   {
+    "text": "The US Federal Trade Commission (FTC) and Department of Justice (DOJ) said AI 'reverse acquihires' (licensing a startup's technology and hiring its staff) can require Hart-Scott-Rodino (HSR) merger filings (17 Dec).",
+    "url": "https://startupfortune.com/ftc-and-doj-say-license-and-hire-ai-startup-deals-need-merger-review/"
+   },
+   {
+    "text": "Anthropic reportedly agreed to cover part of the interest on TeraWulf's 5.25 billion dollar bond for a Kentucky data centre it leases, which Bloomberg called the first known case of an AI customer helping its landlord's borrowing costs; neither company has confirmed it.",
+    "url": "https://gizmodo.com/anthropic-to-reportedly-pay-the-interest-on-its-data-center-landlords-junk-bond-financing-2000852690"
+   },
+   {
+    "text": "Update: Anthropic's plan to block large language model (LLM) pretraining research in its next Opus model drew criticism from startup founders and Hugging Face's chief executive, centred on the exemption for Anthropic's own internal models.",
+    "url": "https://thenextweb.com/news/anthropic-claude-pretraining-research-block-next-opus"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Outset",
+    "category": "Customer research",
+    "url": "https://outset.ai",
+    "what": "Outset is an AI-moderated research platform that runs interviews with participants on your behalf.",
+    "does": "It lets a product manager (PM) run many video or text interviews in parallel with an AI interviewer that asks follow-up questions, then summarises themes across responses.",
+    "examples": [
+     "Run 30 discovery interviews about a new feature idea over a weekend",
+     "Probe why trial users did not convert, with automatic follow-up questions",
+     "Test reactions to three pricing pages across different customer segments"
+    ],
+    "pricing": "No public pricing; custom quote (may change)"
+   },
+   {
+    "name": "Coda AI",
+    "category": "Specs and docs",
+    "url": "https://coda.io",
+    "what": "Coda is a doc-and-table workspace with a built-in AI assistant.",
+    "does": "It helps a PM write and summarise specs, turn notes into tables, and automate updates inside living documents that the whole team edits.",
+    "examples": [
+     "Draft a product requirements document from meeting notes",
+     "Summarise a table of customer feedback into top themes",
+     "Auto-generate weekly status summaries from a roadmap table"
+    ],
+    "pricing": "Free plan with limited AI trial credits; paid plans per doc maker (may change)"
+   },
+   {
+    "name": "Bolt.new",
+    "category": "Prototyping",
+    "url": "https://bolt.new",
+    "what": "Bolt.new is a browser-based AI tool that builds working web apps from text prompts.",
+    "does": "It lets a PM turn an idea into a clickable, deployable prototype without setting up a development environment, and iterate by chatting.",
+    "examples": [
+     "Build a clickable prototype of an onboarding flow before a design review",
+     "Mock up an internal dashboard to validate what data stakeholders need",
+     "Create a landing page with a waitlist form to test demand"
+    ],
+    "pricing": "Free tier with monthly token limits; Pro from about $25 a month (may change)"
+   },
+   {
+    "name": "Visily",
+    "category": "Design",
+    "url": "https://www.visily.ai",
+    "what": "Visily is an AI-assisted wireframing and user interface design tool for non-designers.",
+    "does": "It turns text prompts, screenshots or sketches into editable wireframes and mock-ups, so a PM can communicate ideas visually before involving designers.",
+    "examples": [
+     "Convert a whiteboard sketch photo into a clean wireframe",
+     "Turn a competitor screenshot into an editable layout for discussion",
+     "Generate three layout options for a settings page from a short prompt"
+    ],
+    "pricing": "Free plan with limited AI credits; paid plans available (may change)"
+   },
+   {
+    "name": "PostHog",
+    "category": "Analytics and experimentation",
+    "url": "https://posthog.com",
+    "what": "PostHog is a product analytics platform with experiments, session replay, feature flags and an AI assistant.",
+    "does": "It lets a PM ask questions about product data in plain English, build funnels, run A/B tests and analyse large language model (LLM) feature usage in one place.",
+    "examples": [
+     "Ask the AI assistant which onboarding step loses the most users",
+     "Run an A/B test on a new AI feature behind a feature flag",
+     "Watch session replays of users who abandoned an AI-generated result"
+    ],
+    "pricing": "Free tier including 1 million analytics events and monthly AI credits; usage-based above that (may change)"
+   },
+   {
+    "name": "Canny",
+    "category": "Feedback and roadmapping",
+    "url": "https://canny.io",
+    "what": "Canny is a customer feedback and public roadmap tool with an AI feature called Autopilot.",
+    "does": "It collects feature requests, uses AI to find and deduplicate feedback from sources such as support conversations, and helps a PM prioritise and announce what ships.",
+    "examples": [
+     "Pull feature requests out of support tickets automatically",
+     "Merge duplicate requests to see true demand for a feature",
+     "Publish a changelog and notify everyone who voted for a feature"
+    ],
+    "pricing": "Free plan for up to 25 tracked users with Autopilot included; paid plans scale with tracked users (may change)"
+   },
+   {
+    "name": "tl;dv",
+    "category": "Meetings and notes",
+    "url": "https://tldv.io",
+    "what": "tl;dv is an AI meeting recorder and note-taker for Zoom, Google Meet and Microsoft Teams.",
+    "does": "It records and transcribes calls, writes AI notes, and lets a PM search across many customer calls to find recurring themes.",
+    "examples": [
+     "Record customer interviews and get timestamped highlights",
+     "Search past sales calls for mentions of a competitor",
+     "Share a short clip of a user's pain point with engineering"
+    ],
+    "pricing": "Free plan with unlimited recordings and limited AI notes; paid plans per user (may change)"
+   },
+   {
+    "name": "UserTesting",
+    "category": "Usability testing",
+    "url": "https://www.usertesting.com",
+    "what": "UserTesting is a platform for recorded usability tests with real participants.",
+    "does": "Its AI insight summary analyses what participants did and said, including sentiment, and links each finding to the matching video moment, saving a PM hours of review.",
+    "examples": [
+     "Run an unmoderated test of a new checkout flow and read the AI summary",
+     "Compare how users understand two versions of an AI feature's explanation",
+     "Find the exact moments where participants got confused"
+    ],
+    "pricing": "No public pricing; subscription by quote, AI summaries on higher tiers (may change)"
+   },
+   {
+    "name": "Replit",
+    "category": "Building and coding",
+    "url": "https://replit.com",
+    "what": "Replit is an online development platform with an AI agent that builds and deploys apps.",
+    "does": "It lets a PM describe an app and have the agent write, run and host it, which is useful for internal tools and realistic prototypes.",
+    "examples": [
+     "Build an internal tool that tags customer feedback by theme",
+     "Create a working prototype with a real database for user testing",
+     "Automate a weekly metrics report from a spreadsheet"
+    ],
+    "pricing": "Free Starter plan; Core about $20 a month and Pro about $100 a month (may change)"
+   },
+   {
+    "name": "Beautiful.ai",
+    "category": "Presentations",
+    "url": "https://www.beautiful.ai",
+    "what": "Beautiful.ai is an AI presentation tool with smart slide templates that format themselves.",
+    "does": "It generates and formats slides from prompts so a PM can produce clean strategy, roadmap and review decks quickly.",
+    "examples": [
+     "Turn a product strategy outline into a leadership deck",
+     "Create a quarterly roadmap review with consistent visuals",
+     "Build a launch-readiness deck from a checklist"
+    ],
+    "pricing": "14-day free trial; Pro from about $12 to $14.50 a month billed annually (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct article pages (blocked by network policy; stories written from web-search results)"
+   ],
+   "singleSource": [
+    "India left off the US export-control blacklist (Business Standard)",
+    "Reliance Jamnagar AI data centre SEZ (UNI via FourWeekMBA)",
+    "Anthropic and TeraWulf bond interest (reported, unconfirmed)"
+   ]
+  },
+  "createdAt": "2026-12-21T01:45:00Z"
+ },
+ {
   "date": "2026-12-20",
   "subject": "AI PM Digest – Sun, 20 Dec 2026 – Anthropic limits Claude on AI research",
   "headline": "Anthropic limits Claude on AI research",
