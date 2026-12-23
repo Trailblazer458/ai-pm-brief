@@ -1,5 +1,335 @@
 [
  {
+  "date": "2026-12-23",
+  "subject": "AI PM Digest – Wed, 23 Dec 2026 – DeepMind adds security guard for agents",
+  "headline": "Google DeepMind adds real-time security oversight for AI agents",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Google DeepMind details a real-time security oversight agent that reviews AI agents' actions before they run (reported 22 Dec)",
+    "what": "Google DeepMind published an early assessment of a built-in oversight agent that checks an autonomous agent's tool actions before execution and returns Allow, Ask or Deny, using deterministic rules first and artificial intelligence (AI) reasoning only for ambiguous cases. Coverage says it cut successful indirect prompt injections by nearly three times in Gray Swan AI red-team testing, let nearly 99% of actions in Google's internal workflows pass uninterrupted, and is rolling out to Google Antigravity's automatic mode and the Gemini app's code-execution feature.",
+    "why": "This is a concrete reference design for agent guardrails: a cheap rules layer plus a model judge, with a three-way verdict instead of a binary block. For a product manager (PM), the key numbers are the two sides of the trade-off: attacks stopped versus legitimate actions interrupted.",
+    "take": "If asked how to secure an agent, describe a pre-execution monitor with Allow/Ask/Deny and say you would measure both attack success rate and pass-through rate.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+    "source": "Google blog (via Seeking Alpha, DQIndia, AlphaSignal coverage)"
+   },
+   {
+    "title": "OpenAI rebuilds the financial search index in ChatGPT for Financial Services and trains GPT-6.3 Astra to use it (22 Dec)",
+    "what": "OpenAI built a new financial search index on the same infrastructure as ChatGPT web search, processing and summarising filings, earnings-call transcripts and investor presentations before users search, and added company screeners plus data from sources including SEC EDGAR, PitchBook, Crunchbase and LSEG. It is available to banks, asset managers and investment firms; existing ChatGPT Enterprise customers request access through their account team.",
+    "why": "It shows the vertical-AI playbook: a general assistant wins a regulated industry through a domain-specific index, licensed data and a model tuned to search it, not a new chat interface. The reported benchmark gains are OpenAI's own.",
+    "take": "Vertical AI is won on data access and retrieval quality; name the data partnerships and the domain evaluation you would need before the model.",
+    "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+    "source": "OpenAI (via FF News, Data Phoenix, MLQ coverage)"
+   },
+   {
+    "title": "OpenAI now requires an approved safety case before any research job that uses inference can run, and publishes a redacted example (22 Dec)",
+    "what": "OpenAI said every research job involving inference now needs an approved safety case, enforced automatically by its Control Room system, and published a redacted safety case for an unreleased model, Internal Model 2 (IM2), setting out safeguards and stopping conditions. The policy extends its September 2026 framework on safety cases for frontier AI training.",
+    "why": "Safety cases are becoming an internal launch gate, not just a policy document. PMs at labs and at companies building on frontier models should expect written arguments, stopping conditions and evidence links to become part of release checklists.",
+    "take": "A safety case is a structured argument plus evidence that risks are acceptable; treat its stopping conditions like stop-ship criteria in a spec.",
+    "url": "https://www.unite.ai/openai-requires-safety-cases-for-all-research-jobs-using-inference/",
+    "source": "Unite.AI, Crypto Briefing, Digg"
+   },
+   {
+    "title": "Meta launches Muse Network so personal AI agents can coordinate plans with the agents of trusted contacts (announced 21 Dec, US time)",
+    "what": "Meta's Muse Network links a user's Muse agent with friends' agents to compare calendars, answer questions and organise activities, with each Muse running in its own virtual machine and agents talking over an end-to-end encrypted channel. Users can share custom mini-apps called spaces, and Meta added a separate detection model against prompt injection from other agents' messages.",
+    "why": "Agent-to-agent interaction is moving into a mass consumer product, which raises new design questions: what an agent may disclose on your behalf, how to show users what was said, and how to stop one agent manipulating another. Reports differ on whether it is live in WhatsApp yet.",
+    "take": "For agent-to-agent features, the PM's core decisions are disclosure rules, user visibility of the conversation and injection defences.",
+    "url": "https://www.unite.ai/meta-launches-muse-network-to-coordinate-plans-between-ai-agents/",
+    "source": "Unite.AI, TokenPost, Digital Today"
+   },
+   {
+    "title": "White House AI task force tells federal agencies to enforce existing laws against AI risks and weigh updating rules (22 Dec)",
+    "what": "An 18-page memo from the White House artificial intelligence (AI) task force urges agencies to use existing criminal, civil and regulatory powers against AI risks such as financial crimes, cyber attacks and national-security threats, and to consider new or updated rules. It comes as the administration has repeatedly rejected calls for new AI legislation.",
+    "why": "For product teams selling into the United States, the near-term compliance burden comes from sector regulators applying old laws to AI features, not from a single AI statute. That means mapping each AI feature to the rules of its sector.",
+    "take": "Expect regulation-by-enforcement: know which existing sector rules your AI feature touches.",
+    "url": "https://www.usnews.com/news/top-news/articles/2026-12-22/white-house-ai-task-force-says-us-already-has-laws-to-protect-americans",
+    "source": "Reuters via US News, PBS NewsHour, Bloomberg Government"
+   },
+   {
+    "title": "Mistral launches Mistral Discovery, an open-science research team working with scientists (22 Dec)",
+    "what": "Mistral AI announced Mistral Discovery, a team of domain scientists, AI researchers and engineers focused on physics, chemistry and mathematics, with named partners reported to include CNRS, INRIA and CERN. Mistral says it will release the methods, datasets and thinking traces behind its results, and claims its Mistral 5 Nano model solved four Erdős problems on a student laptop for under $3, a company claim awaiting independent replication.",
+    "why": "Open-weight labs are using hard scientific problems to steer model development and to differentiate on openness. No new model was released; it is a strategy signal.",
+    "take": "Openness (weights, data, traces) is a positioning choice with go-to-market consequences, not just a research value.",
+    "url": "https://mistral.ai/news/mistral-discovery/",
+    "source": "Mistral AI, Let's Data Science, FOSSwire"
+   },
+   {
+    "title": "AI companies propose ways to regulate AI ahead of Democrats taking control of Congress (22 Dec)",
+    "what": "Reuters reports that Microsoft, Anthropic, OpenAI, Meta and Google are proposing approaches including mandatory safety testing, new government bodies and restrictions on releasing potentially dangerous systems; incoming Senate Intelligence Chair Mark Warner wants the National Security Agency (NSA) to test frontier models before release. Semafor separately reports House Democrats will prioritise regulating the AI economy as well as model guardrails.",
+    "why": "Pre-release government testing and mandatory incident reporting would add time and documentation to launch plans. PMs on frontier-model products should track which proposals gain support in 2027.",
+    "take": "Build launch timelines that could absorb a mandated external evaluation window.",
+    "url": "https://www.usnews.com/news/politics/articles/2026-12-22/factbox-ai-giants-seek-to-shape-us-rules-ahead-of-democratic-takeover-of-congress",
+    "source": "Reuters via US News; Semafor"
+   },
+   {
+    "title": "Anthropic shares fall after joining the Nasdaq-100 index (21–22 Dec)",
+    "what": "Anthropic entered the Nasdaq-100 on 21 December under fast-entry rules about a month after its stock market listing, and the stock fell on its first sessions as a member; reports differ on the size of the drop. Coverage cites valuation concerns, expiring share lock-ups and AI chip export legislation.",
+    "why": "As frontier labs become listed companies, product and pricing decisions face quarterly investor scrutiny, which can shape launch timing and monetisation pressure.",
+    "take": "Public-market pressure can push labs toward faster monetisation; factor that into vendor-risk and pricing forecasts.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-shares-fall-nasdaq-100-133700599.html",
+    "source": "Yahoo Finance, Quartz, Benzinga"
+   }
+  ],
+  "modelsPricing": [],
+  "tools": [],
+  "tool": {},
+  "concepts": [
+   {
+    "title": "Pre-execution action monitors: reviewing an agent's tool call before it runs",
+    "body": "A pre-execution monitor sits between an artificial intelligence (AI) agent and its tools. Before an action runs (sending an email, running code, making a payment) the monitor checks it and returns a verdict such as Allow, Ask the user, or Deny. Cheap deterministic rules handle clear cases; a model judges only the ambiguous ones.\n\nFor a product manager (PM), this moves safety from the prompt to the action layer, where damage actually happens. The design decisions are which actions need review, what goes to 'Ask', and the latency budget. Google DeepMind's oversight agent, reported today, uses exactly this Allow/Ask/Deny pattern."
+   },
+   {
+    "title": "Stopping conditions: pre-agreed tripwires that halt an AI run",
+    "body": "A stopping condition is a rule written in advance that says 'if we observe X, we stop'. Examples: a model attempts to leave its sandbox, an agent's error rate crosses a threshold, or a monitoring signal goes dark. Writing them before the run removes the temptation to rationalise in the moment.\n\nPMs can borrow this for launches and agent deployments: define the metric, threshold and owner who pulls the plug. OpenAI's redacted safety case published today lists stopping conditions for an internal model run, showing how the idea is becoming part of release governance."
+   },
+   {
+    "title": "Indirect prompt injection through tool outputs and web content",
+    "body": "Indirect prompt injection happens when malicious instructions arrive not from the user but from content the agent reads: a web page, a document, a calendar invite or another agent's message. The model may treat that text as a command and act on it.\n\nAny agent that browses, reads email or talks to other agents has this attack surface. A PM should list every untrusted input channel, decide what actions each channel can trigger, and require stronger checks for high-impact actions. Today's DeepMind and Meta Muse Network stories both target this risk."
+   },
+   {
+    "title": "Verifiable domains: why maths and code improve fastest with reinforcement learning",
+    "body": "In a verifiable domain, a computer can check whether an answer is right: a proof checker, a unit test, a numeric result. That makes it cheap to give a model a reliable reward signal during reinforcement learning, so labs can train on huge numbers of attempts.\n\nThis explains why progress in maths, coding and some sciences often outpaces progress in fuzzy tasks like writing or strategy. For a PM, it suggests where to expect fast capability gains and where human evaluation will stay necessary. Mistral's new science team leans on this kind of checkable problem."
+   },
+   {
+    "title": "Reasoning traces: what a model's visible thinking is and why labs publish it",
+    "body": "A reasoning trace is the intermediate text a reasoning model produces while working toward an answer: the steps, attempts and corrections. Some products show it, summarise it, or hide it; some labs publish traces so others can study or reproduce results.\n\nFor a PM, traces raise product choices: showing them can build trust and help debugging, but they can be long, confusing or not faithful to the model's actual process, and exposing them may leak know-how. Mistral says its Discovery team will release thinking traces behind its results."
+   },
+   {
+    "title": "Pre-processed retrieval indexes: doing the reading before the user asks",
+    "body": "Instead of searching raw documents at question time, a pre-processed index has a model read, summarise and structure documents in advance, extracting facts such as footnotes, tables or key figures. At query time, the system retrieves these enriched pieces.\n\nThis trades upfront processing cost for faster, more accurate answers on dense documents. A PM must budget the indexing cost, decide how often to refresh, and measure retrieval quality on real questions. OpenAI's rebuilt financial search index works this way for filings and earnings-call transcripts."
+   },
+   {
+    "title": "Agent-to-agent delegation: agents that represent different people",
+    "body": "Here two or more AI agents act for different humans and coordinate with each other, for example finding a meeting time or planning a trip. Each agent holds its owner's context and must decide what to share with the other side.\n\nThe PM's hard problems are disclosure rules (what can my agent reveal about me to your agent), approval points, and visibility for both humans. Meta's Muse Network, launched this week, is a large consumer test of this pattern and adds defences against agents misleading each other."
+   },
+   {
+    "title": "Least-privilege tool permissions for AI agents",
+    "body": "Least privilege means an agent gets only the permissions it needs for the task at hand: read-only instead of write, one folder instead of the whole drive, a spending cap instead of an open card. Permissions can expire after the task.\n\nThis limits the damage when the agent errs or is manipulated. For a PM, it means designing permission scopes into onboarding, explaining them simply to users, and accepting some friction when broader access is needed. It complements runtime monitors like DeepMind's oversight agent."
+   },
+   {
+    "title": "Vertical editions of horizontal AI products",
+    "body": "A vertical edition packages a general AI product for one industry: domain data sources, specialised workflows, compliance controls and sometimes a tuned model, sold to that industry's buyers. ChatGPT for Financial Services is an example.\n\nFor a PM, the decision is whether a vertical needs real product differences or just marketing. Signals that justify an edition include unique data access, regulated workflows and buyers who pay for compliance. The cost is a separate roadmap, sales motion and support burden."
+   },
+   {
+    "title": "Licensed data partnerships as a moat for vertical AI",
+    "body": "Many high-value domains depend on data that is not on the open web: market data, research databases, medical records, legal archives. AI companies license it from providers and integrate it into search or tools.\n\nThese partnerships can be hard for rivals to copy, especially if exclusive or deeply integrated, but they add cost and dependency on the provider's terms. A PM evaluating vertical AI should ask who owns the key data, on what terms, and whether access can be revoked. OpenAI lists over ten data providers in its finance update."
+   },
+   {
+    "title": "Public-market pressure: how a stock listing changes an AI company's product decisions",
+    "body": "Once a company is listed, it reports results every quarter and its share price reacts to growth, margins and guidance. Events such as index inclusion or employee share lock-up expiries can move the stock regardless of product quality.\n\nFor PMs inside listed AI companies, this can mean stronger pressure to show revenue, predictable launch timing and cost discipline. For PMs buying from them, it is a reason to watch pricing changes and product focus. Anthropic's volatile Nasdaq-100 debut is today's example."
+   },
+   {
+    "title": "Pass-through rate: how often guardrails let legitimate work proceed",
+    "body": "Pass-through rate is the share of legitimate user or agent actions that a safety system allows without interruption. It is the mirror image of over-blocking: every unnecessary 'Ask' or 'Deny' is friction.\n\nA guardrail that stops every attack but interrupts half of normal work will be switched off by users. PMs should track pass-through rate alongside attack success rate and set targets for both. Google reports its oversight agent let nearly 99% of internal workflow actions through uninterrupted."
+   },
+   {
+    "title": "Attack success rate: measuring an AI agent's security",
+    "body": "Attack success rate is the percentage of attempted attacks (such as prompt injections) that achieve the attacker's goal in a test set or red-team exercise. It is usually measured with and without a defence to show the improvement.\n\nFor a PM, it turns security from a vague claim into a metric that can be tracked across releases. Caveats: results depend on the attack set, attackers adapt, and a low rate is not zero risk. DeepMind reports its monitor cut successful injections nearly threefold in third-party testing."
+   },
+   {
+    "title": "Domain benchmarks versus general benchmarks for vertical AI",
+    "body": "General benchmarks test broad skills like reasoning or coding. Domain benchmarks test tasks specific to an industry, such as analysing filings or answering legal questions, often built with experts.\n\nA PM choosing or tuning a model for a vertical should weight domain benchmarks and their own task-based evaluations far more than leaderboard scores. Also check who built the benchmark and whether vendors report it under comparable conditions. OpenAI cites finance-specific benchmarks for its new index."
+   },
+   {
+    "title": "Watch-along transparency: letting users read what their agent says on their behalf",
+    "body": "When an agent communicates with other people or agents for a user, watch-along transparency lets the user see the conversation as it happens or afterwards, and intervene or disconnect.\n\nThis builds trust and catches mistakes, but most users will not read every message, so PMs must decide what to summarise, what to flag, and which moments require explicit approval. Reports on Meta's Muse Network say users can read the agents' full conversation and disconnect at any time."
+   },
+   {
+    "title": "User-created mini-apps as an AI growth loop",
+    "body": "Some AI products let users build small apps or tools by describing them in plain language, then share them with others. Each shared creation can bring new users into the product.\n\nFor a PM, the growth logic is strong but needs design: discovery and sharing flows, quality and safety review of user-built apps, and clear ownership of data inside them. Meta's Muse Network lets users share such mini-apps, called spaces, publicly or privately."
+   },
+   {
+    "title": "Stop-ship criteria in an AI product specification",
+    "body": "Stop-ship criteria are conditions written into a specification that block a launch if not met, for example a maximum hallucination rate on a test set, a minimum pass-through rate, or a red-team result.\n\nWith probabilistic AI features, launches drift without them because 'it mostly works' is always arguable. A PM should agree the criteria, the evaluation set and the decision owner before building. It is the product-team version of the safety-case stopping conditions OpenAI described today."
+   },
+   {
+    "title": "How a complaint progresses at the Competition Commission of India (CCI)",
+    "body": "Under India's Competition Act, anyone can file information alleging anti-competitive conduct. The CCI first decides whether there is a prima facie case; if so, it orders its Director General to investigate, and if not, it closes the matter. Investigations can take a long time before any final order.\n\nFor a PM at a platform or a company that depends on one, a CCI examination signals regulatory risk but not an outcome. Today the CCI is examining Meta's blocking of rival AI agents on WhatsApp, so distribution through that channel remains uncertain."
+   },
+   {
+    "title": "Model risk management for AI in regulated financial services",
+    "body": "Banks and other regulated financial firms are expected to manage the risk of the models they use: documenting what a model does, validating it independently, monitoring it, and keeping humans accountable for decisions. Regulators increasingly apply these expectations to AI.\n\nFor a PM selling AI to financial institutions, this shapes the product: audit logs, explanations, data lineage, change notices before model upgrades, and controls admins can configure. Vertical offerings like ChatGPT for Financial Services compete partly on how well they fit these processes."
+   },
+   {
+    "title": "Content provenance metadata for AI-generated media",
+    "body": "Provenance metadata records where a piece of media came from and how it was edited, attached to the file. Standards such as C2PA (Coalition for Content Provenance and Authenticity) Content Credentials let tools sign this information so others can check it.\n\nFor a PM shipping image, video or audio generation, provenance is becoming a compliance and trust feature. The limits matter: metadata can be stripped, and absence does not prove a file is real. Pair it with visible labels where rules require them, including India's labelling rules."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Pre-execution action monitors: reviewing an agent's tool call before it runs",
+   "body": "A pre-execution monitor sits between an artificial intelligence (AI) agent and its tools. Before an action runs (sending an email, running code, making a payment) the monitor checks it and returns a verdict such as Allow, Ask the user, or Deny. Cheap deterministic rules handle clear cases; a model judges only the ambiguous ones.\n\nFor a product manager (PM), this moves safety from the prompt to the action layer, where damage actually happens. The design decisions are which actions need review, what goes to 'Ask', and the latency budget. Google DeepMind's oversight agent, reported today, uses exactly this Allow/Ask/Deny pattern."
+  },
+  "india": [
+   {
+    "text": "Update: The Competition Commission of India (CCI) will examine allegations that Meta abused its dominant position by blocking rival artificial intelligence (AI) agents on WhatsApp, after a complaint from the non-profit Together We Fight Society; the complaint notes rivals were blocked on 14 December and Meta's Muse entered India two days later (Reuters via ANI, 22 Dec).",
+    "url": "https://www.aninews.in/news/business/whatsapp-faces-cci-scrutiny-over-blocking-of-rival-ai-agents-in-india20261222180515/"
+   },
+   {
+    "text": "An IANS year-end review says government-backed initiatives pushed AI into everyday use in India in 2026: over 38,000 graphics processing units (GPUs) onboarded through the IndiaAI Mission's subsidised compute facility, and AIKosh hosting more than 9,500 datasets and 273 sectoral models (22 Dec).",
+    "url": "https://www.thehawk.in/news/india/ians-year-ender-ai-became-part-of-everyday-life-in-2026-as-govt-backed-initiatives-accelerated-adoption"
+   }
+  ],
+  "question": {
+   "q": "You are the product manager for an AI agent that can send emails, edit documents and make small purchases for users. Design the system that decides which of its actions run automatically, which need user approval, and which are blocked. How would you measure success?",
+   "framing": "Start from impact and reversibility: classify actions by how much harm they can do and whether they can be undone, and by whether untrusted content (web pages, inbound email, other agents) influenced them. Use deterministic rules for clear cases and a model judge for ambiguous ones, returning Allow, Ask or Deny before execution.",
+   "tradeoff": "Security versus friction: tighter rules cut attack success but interrupt legitimate work and cause approval fatigue, which leads users to rubber-stamp or abandon the agent. Latency and cost of the model judge also matter on every action.",
+   "metric": "Track attack success rate on a red-team set (target: falling release over release), pass-through rate for legitimate actions (target: high, e.g. most routine actions uninterrupted), approval acceptance and time-to-approve, and task completion. Recommend launching with conservative 'Ask' defaults for irreversible actions and loosening by category as data comes in."
+  },
+  "alsoNotable": [],
+  "pmToolkit": [
+   {
+    "name": "Raycast Agents",
+    "category": "Building and coding",
+    "url": "https://www.raycast.com/agents",
+    "what": "A free Mac app from Raycast, launched on 17 December, for running Claude Code and Codex coding agents in one place.",
+    "does": "It lets a PM switch between two leading coding agents in the same conversation and keep threads stored locally, using their existing Claude or ChatGPT subscription.",
+    "examples": [
+     "Build a quick internal prototype and compare how Claude Code and Codex approach the same task",
+     "Ask an agent to explain an unfamiliar part of the codebase before a technical review",
+     "Generate a small script to clean a feedback export before analysis"
+    ],
+    "pricing": "Free; requires your own Claude or ChatGPT subscription (may change)"
+   },
+   {
+    "name": "Magic Patterns",
+    "category": "Prototyping",
+    "url": "https://www.magicpatterns.com",
+    "what": "An AI prototyping tool that generates interactive user interface prototypes from text prompts, with design-system support.",
+    "does": "It turns a feature idea into a clickable prototype a PM can test with users or share with design and engineering, and can sync with GitHub.",
+    "examples": [
+     "Mock up three onboarding variants before a design sprint",
+     "Create a clickable flow to test a new settings page with five users",
+     "Show engineers a working version of a dashboard idea in a spec review"
+    ],
+    "pricing": "Free tier with monthly credits; paid plans from about $20 a month (may change)"
+   },
+   {
+    "name": "Google Stitch",
+    "category": "Design",
+    "url": "https://stitch.withgoogle.com",
+    "what": "A Google Labs tool, built on the acquired Galileo AI, that generates web and mobile user interface designs and front-end code from natural language or voice.",
+    "does": "It gives a PM high-fidelity screen designs to explore ideas quickly, with export to Figma or code for further refinement.",
+    "examples": [
+     "Generate first-draft screens for a new mobile feature before briefing a designer",
+     "Explore several visual directions for an empty state",
+     "Produce a design to accompany a product requirements document"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "Read AI",
+    "category": "Meetings and notes",
+    "url": "https://www.read.ai",
+    "what": "An AI meeting assistant that records, transcribes and summarises meetings and offers search across them.",
+    "does": "It captures decisions and action items from customer calls and team meetings and makes past conversations searchable.",
+    "examples": [
+     "Get automatic summaries and action items after sprint planning",
+     "Search past customer calls for every mention of a pricing objection",
+     "Share a recap with stakeholders who missed a roadmap review"
+    ],
+    "pricing": "Free plan with 5 meetings a month; Pro from about $15 per user a month billed annually (may change)"
+   },
+   {
+    "name": "Lyssna",
+    "category": "Usability testing",
+    "url": "https://www.lyssna.com",
+    "what": "A user research platform, formerly UsabilityHub, for unmoderated tests such as first-click tests, preference tests, surveys and interviews.",
+    "does": "It lets a PM validate designs and messaging quickly with real participants, with AI summaries and follow-up questions on paid plans.",
+    "examples": [
+     "Run a first-click test on a new navigation layout",
+     "Compare two landing-page headlines with a preference test",
+     "Recruit participants for short interviews about a new AI feature"
+    ],
+    "pricing": "Free plan with limits; Growth plan about $199 a month or $165 billed annually (may change)"
+   },
+   {
+    "name": "Pitch",
+    "category": "Presentations",
+    "url": "https://pitch.com",
+    "what": "A collaborative presentation tool with AI generation for drafting decks.",
+    "does": "It helps a PM turn an outline into a polished deck quickly and collaborate on it with the team in real time.",
+    "examples": [
+     "Draft a quarterly roadmap review from bullet points",
+     "Build a launch-readiness deck with marketing and sales",
+     "Create a consistent template for monthly product updates"
+    ],
+    "pricing": "Free plan available; paid plans per seat, from about $13 a month (may change)"
+   },
+   {
+    "name": "Heap",
+    "category": "Analytics",
+    "url": "https://www.heap.io",
+    "what": "A product analytics platform, now part of Contentsquare, that automatically captures user interactions and includes an AI assistant on paid plans.",
+    "does": "It lets a PM analyse funnels and behaviour retroactively without pre-planning every tracking event, and ask questions in plain language on supported plans.",
+    "examples": [
+     "Analyse where users drop off in a new AI feature's onboarding",
+     "Retroactively measure a button nobody tagged before launch",
+     "Compare retention of users who tried an AI feature versus those who did not"
+    ],
+    "pricing": "14-day free trial; paid tiers are custom-priced (may change)"
+   },
+   {
+    "name": "Unwrap",
+    "category": "Feedback analysis",
+    "url": "https://www.unwrap.ai",
+    "what": "An AI customer-feedback analytics platform that gathers surveys, reviews, support tickets and social comments and groups them into themes.",
+    "does": "It shows a PM which issues are growing, alerts on unexpected trends and helps prioritise what to fix or build.",
+    "examples": [
+     "Find the top complaint themes after a major release",
+     "Get alerted when mentions of a bug spike in app reviews",
+     "Quantify how often customers request a feature before roadmap planning"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "ProdPad",
+    "category": "Roadmapping",
+    "url": "https://www.prodpad.com",
+    "what": "A product management platform for ideas, feedback and roadmaps, with an AI assistant called CoPilot included in every plan.",
+    "does": "It helps a PM capture feedback, link it to ideas and keep a Now/Next/Later roadmap, with AI help to draft specs and spot gaps.",
+    "examples": [
+     "Draft a first version of an idea's spec with CoPilot",
+     "Link customer feedback to roadmap items to justify priorities",
+     "Generate a stakeholder-ready roadmap view for a quarterly review"
+    ],
+    "pricing": "Free trial; CoPilot included with all plans; paid plans per editor (may change)"
+   },
+   {
+    "name": "Dust",
+    "category": "Automation and agents",
+    "url": "https://dust.tt",
+    "what": "A platform for building AI agents for teams that connect to company knowledge and tools.",
+    "does": "It lets a PM create custom assistants grounded in internal docs and tools, for example to answer product questions or draft updates.",
+    "examples": [
+     "Build an agent that answers sales questions from product documentation",
+     "Create an assistant that drafts weekly release notes from tickets",
+     "Set up an agent that summarises new customer feedback each morning"
+    ],
+    "pricing": "Pro about $29 per user a month; Enterprise custom (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing"
+   ],
+   "singleSource": [
+    "Reuters factbox on AI companies' regulation proposals (seen via US News)"
+   ]
+  },
+  "createdAt": "2026-12-23T01:50:00Z"
+ },
+ {
   "date": "2026-12-22",
   "subject": "AI PM Digest – Tue, 22 Dec 2026 – Anthropic ships Claude Opus 5.6",
   "headline": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6",
