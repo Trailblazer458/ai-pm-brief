@@ -1,5 +1,273 @@
 [
   {
+    "date": "2026-12-26",
+    "subject": "AI PM Digest – Sat, 26 Dec 2026 – Dutch court halts Meta glasses sales",
+    "headline": "Dutch court halts Meta smart glasses sales",
+    "quiet": true,
+    "topStories": [
+      {
+        "title": "Dutch court orders Meta to halt sales of its camera-equipped smart glasses in the Netherlands and to stop training AI (artificial intelligence) on Dutch residents' recordings (ruling 24 Dec; reported through 25 Dec)",
+        "what": "In an interim ruling brought by consumer and privacy groups, the Amsterdam District Court barred Meta from selling its camera-equipped Ray-Ban and Oakley glasses in the Netherlands and from using recordings of Dutch residents to train AI models, with penalties of €100,000 a day from 18 January 2027 if it does not comply. The court said the glasses' resemblance to ordinary eyewear and weak recording indicators made covert filming easier; Meta says it will appeal.",
+        "why": "It is the clearest signal yet that privacy-by-design gaps in AI hardware can halt sales outright, and that a court can cut off a data source for model training. PMs building camera, microphone or always-on AI features must design for bystanders who never consented, not only for users.",
+        "take": "In an interview, frame it as a launch-criteria failure: recording indicators and training-data consent should have been ship-blocking requirements, not legal footnotes.",
+        "url": "https://www.jurist.org/news/2026/12/dutch-court-orders-ban-on-sales-of-meta-smart-glasses-over-privacy-concerns/",
+        "source": "JURIST (also Al Jazeera, Yahoo News, International Business Times)"
+      }
+    ],
+    "modelsPricing": [],
+    "tools": [],
+    "tool": {},
+    "concepts": [
+      {
+        "title": "Covert-capture safeguards: designing AI devices that are hard to misuse for secret recording",
+        "body": "Covert-capture safeguards are design choices that make it difficult to use a camera- or microphone-equipped AI device to record people without their knowledge: visible capture lights that cannot be easily covered, recording that stops if the indicator is blocked, limits on silent capture, and clear defaults.\n\nToday's top story shows why this is a product decision, not just a legal one: a Dutch court found that glasses resembling ordinary eyewear, with weak recording indicators, made covert filming easier, and held the maker responsible even though wearers are liable too. A PM must trade sleek design and ease of capture against misuse risk, and should treat 'how could this be used on someone who never agreed?' as a launch criterion."
+      },
+      {
+        "title": "Bystander-facing recording signals: lights, sounds and tamper detection on AI cameras",
+        "body": "These are signals aimed at the people around a device, not its owner: a bright capture light, an audible shutter, and tamper detection that disables recording if the light is covered. Unlike consent prompts inside an app, they must work for strangers who never installed anything.\n\nFor a PM, the design questions are concrete: how visible is the signal in daylight, can it be defeated with tape, and does it fire for every capture mode (photo, video, live AI vision)? Weak signals were central to the Dutch ruling on Meta's glasses. Measure detection with real bystanders in usability tests, not only engineering specs."
+      },
+      {
+        "title": "Legal basis for training AI on user recordings under the EU's General Data Protection Regulation (GDPR): consent versus legitimate interest",
+        "body": "Under the General Data Protection Regulation (GDPR), a company needs a lawful basis to process personal data, including using it to train AI models. Consent must be freely given and withdrawable; 'legitimate interest' requires a balancing test showing the company's interest is not overridden by people's rights.\n\nThis matters because recordings from cameras and microphones often include people who are not users and never consented. The Dutch court's order also barred Meta from using recordings of Dutch residents to train AI. A PM planning a data flywheel should ask legal which basis applies to each data source, and design a training pipeline that can exclude data by region or person."
+      },
+      {
+        "title": "Collective redress: consumer groups suing on behalf of many users",
+        "body": "Collective redress lets an organisation, such as a consumer association, bring one case on behalf of many people instead of each person suing alone. The European Union's Representative Actions Directive requires member states to allow qualified entities to bring such actions.\n\nFor AI products this changes the risk model: you no longer need a regulator to act for a court to stop sales. The Dutch case was brought by consumer and privacy groups, not a data protection authority. PMs launching in Europe should expect organised civil-society scrutiny of privacy-sensitive features and keep a clear record of the safeguards and trade-offs they chose."
+      },
+      {
+        "title": "The household exemption: when personal use of a camera falls under data protection law",
+        "body": "European data protection law does not apply to processing done 'in the course of a purely personal or household activity'. Courts have read this narrowly: filming a public space, for example, can fall outside the exemption.\n\nFor wearable AI, the exemption is weaker than it looks. Even if an individual wearer is exempt, the company that processes the footage in its cloud, or uses it to improve models, is not. A PM should not assume 'users are responsible for what they record' protects the company; the Dutch court explicitly placed responsibility on the device maker for supplying glasses without adequate safeguards."
+      },
+      {
+        "title": "India's Digital Personal Data Protection (DPDP) Act exemption for publicly available personal data",
+        "body": "India's Digital Personal Data Protection (DPDP) Act, 2023 does not apply to personal data that the person made publicly available, or that is made public under a legal obligation. This is broader than the European approach.\n\nFor PMs building AI in India it is not a blanket licence to scrape. The exemption depends on how the data became public, platform terms and other laws still apply, and a person filmed on a street did not 'make data public' themselves. A product team should document why each training source qualifies, and expect the rules made under the Act to refine this."
+      },
+      {
+        "title": "Egocentric (first-person) video understanding",
+        "body": "Egocentric video is footage from a camera worn by a person, such as smart glasses, so it shows the world from their point of view: hands, objects being used, and the people they face. Models for it must handle constant head motion, partial views and long, continuous streams.\n\nIt is the core capability behind 'what am I looking at?' assistants on glasses. For a PM it raises two trade-offs: richer context means more useful answers but also captures more bystanders, and continuous understanding costs far more compute and battery than on-demand snapshots. Choosing on-demand versus always-on vision is a product, privacy and cost decision."
+      },
+      {
+        "title": "Power and thermal budgets for AI on wearables",
+        "body": "Glasses, watches and earbuds have tiny batteries and little room to dissipate heat. Every model call, camera frame and radio transmission draws power and warms a device that sits on someone's face or wrist, so engineers set strict budgets for how much AI work can run on the device.\n\nFor a PM these budgets shape the feature set: how many queries per charge, whether vision runs continuously or only on request, and what must be sent to the cloud. Battery life and comfort are often the real limit on adoption of wearable AI, so define them as explicit requirements alongside accuracy."
+      },
+      {
+        "title": "Logit bias: nudging or banning specific tokens",
+        "body": "Logit bias is an inference setting that raises or lowers the probability of specific tokens before the model chooses its next word. A strong negative bias effectively bans a token; a positive bias makes it more likely. Some model application programming interfaces (APIs) expose it directly.\n\nPMs meet it when a product must avoid certain words (a competitor's name, profanity) or favour a fixed set of labels in a classifier. It is cheap and deterministic, but blunt: tokens are word pieces, so banning one can block innocent words. Use it as a narrow tool alongside prompts and output checks, not as a safety system."
+      },
+      {
+        "title": "On-device redaction: blurring faces and screens before data leaves the device",
+        "body": "On-device redaction means detecting sensitive content, such as faces, licence plates, documents or screens, and blurring or removing it on the device before an image, video or audio clip is uploaded or stored.\n\nIt is one of the strongest privacy patterns available to AI hardware and camera apps, because data that never leaves the device cannot be leaked, subpoenaed or used for training. The PM trade-off is accuracy and cost: redaction models take power and can miss things or over-blur. Define what must be redacted, acceptable miss rates, and whether users can see what was removed."
+      },
+      {
+        "title": "Consent-state propagation: carrying a user's privacy choices through every data pipeline",
+        "body": "Consent-state propagation means attaching a person's privacy choices (for example, 'do not use for training' or 'delete after 30 days') to their data as it flows through logging, analytics, labelling and model training, so every downstream system respects them.\n\nWithout it, a setting in the app can be honoured in one system and silently ignored in another, which is a common source of privacy failures. For a PM this is a requirements issue: specify which choices exist, which pipelines must read them, and how you will audit compliance. It is also what makes a court order like 'stop training on this region's data' feasible."
+      },
+      {
+        "title": "Membership inference attacks: detecting whether someone's data was in training",
+        "body": "A membership inference attack tries to tell whether a specific record, such as a person's photo or message, was part of a model's training data, usually by comparing how confidently the model responds to it versus similar unseen data.\n\nIt matters because proving that someone's data was used can itself reveal private information, and it gives litigants and regulators a way to test claims like 'we never trained on your data'. PMs working with sensitive data should ask the team about memorisation testing, deduplication and privacy-preserving training before shipping a model trained on user content."
+      },
+      {
+        "title": "Re-identification risk in 'anonymised' training data",
+        "body": "Re-identification happens when supposedly anonymous data is linked back to real people by combining it with other information: a face, a location trail, a voice or a rare combination of attributes. Images and video are especially hard to anonymise because the content itself identifies people.\n\nFor PMs, the word 'anonymised' in a spec deserves scrutiny. Ask what was removed, what could be linked, and who could link it. If the honest answer is 'it could be re-identified', treat the data as personal data, with consent, retention and access controls to match."
+      },
+      {
+        "title": "Device margin versus services revenue in AI hardware",
+        "body": "AI hardware companies choose between making money on the device itself (selling it above cost) or selling it cheaply and earning from subscriptions, AI usage or the ecosystem around it, sometimes called the razor-and-blades model.\n\nThe choice drives product decisions: a services-led device needs high ongoing engagement and usually more data collection, which raises privacy exposure; a margin-led device needs premium hardware and pricing. When a court or regulator halts sales in a market, as with Meta's glasses in the Netherlands, the services model also loses the recurring revenue it was built on. PMs should model both scenarios."
+      },
+      {
+        "title": "The Brussels effect: designing once for the strictest market",
+        "body": "The 'Brussels effect' describes how European Union rules often become global defaults because companies find it cheaper to build one product to the strictest standard than to maintain separate versions for each market.\n\nFor AI PMs the strategic choice is real: a single global privacy design simplifies engineering and builds trust, but may remove features users in less strict markets value. Separate regional builds keep those features but add cost, testing burden and the risk of inconsistency. Court rulings in one country, like the Dutch glasses order, are a test of which path a company chose."
+      },
+      {
+        "title": "Licensor versus manufacturer liability in co-branded AI hardware",
+        "body": "Many AI devices are made through partnerships: one company provides the AI and software, another manufactures or brands the hardware, and retailers sell it. When something goes wrong, who is responsible depends on who designed what, who processes the data and what the contracts say.\n\nIn the Dutch case, reports differ on how claims against eyewear partner EssilorLuxottica were treated, which shows how unclear this can be. PMs on partnership products should map, before launch, which party owns privacy safeguards, data processing and user support, so a legal challenge does not expose gaps nobody owned."
+      },
+      {
+        "title": "Difference-in-differences: measuring the effect of a change in one market",
+        "body": "Difference-in-differences compares how a metric changed in a group affected by an event (for example, one country where a feature was withdrawn) with how it changed over the same period in a similar unaffected group. The extra change in the affected group is the estimated effect.\n\nPMs use it when a randomised experiment is impossible, such as a legal order, a regional launch or a pricing change in one market. Its key assumption is that both groups would have moved in parallel without the event, so check pre-period trends before trusting the result."
+      },
+      {
+        "title": "Synthetic control: building a comparison market from other markets",
+        "body": "The synthetic control method builds an artificial comparison for one treated market by weighting several untreated markets so that, combined, they closely match the treated market's history. After the event, the gap between the real market and its synthetic twin estimates the effect.\n\nIt is useful when no single market is a good match, for example measuring how a sales halt in the Netherlands affected European revenue. For a PM it gives a more defensible number than 'sales fell X percent', but it needs a long, clean pre-period and enough comparison markets."
+      },
+      {
+        "title": "Privacy design reviews: putting a privacy checkpoint into the product lifecycle",
+        "body": "A privacy design review is a scheduled checkpoint, usually at spec and pre-launch stages, where the team walks through what personal data a feature collects, who it affects, how long it is kept, and what could go wrong, with privacy and legal reviewers present.\n\nFor PMs it turns privacy from a late veto into a design input. Bring the data flow diagram, the intended users and non-users affected, and the default settings. Writing down the trade-offs you accepted also creates the record you will need if a regulator, court or journalist asks why the product works the way it does."
+      },
+      {
+        "title": "Deliberate friction: adding steps on purpose to prevent harmful use",
+        "body": "Deliberate friction means intentionally making some actions slower or harder, such as a confirmation step, a cooling-off period, a visible warning or a limit on repeated use, because the action carries risk to the user or to others.\n\nMost product teams optimise friction away, so this is a counter-intuitive tool. For AI devices it can mean limiting continuous recording length or requiring a deliberate gesture to start capture. The PM trade-off is conversion versus harm: measure how much legitimate use you lose, and target friction narrowly at the risky path."
+      }
+    ],
+    "concept": {
+      "number": 1,
+      "title": "Covert-capture safeguards: designing AI devices that are hard to misuse for secret recording",
+      "body": "Covert-capture safeguards are design choices that make it difficult to use a camera- or microphone-equipped AI device to record people without their knowledge: visible capture lights that cannot be easily covered, recording that stops if the indicator is blocked, limits on silent capture, and clear defaults.\n\nToday's top story shows why this is a product decision, not just a legal one: a Dutch court found that glasses resembling ordinary eyewear, with weak recording indicators, made covert filming easier, and held the maker responsible even though wearers are liable too. A PM must trade sleek design and ease of capture against misuse risk, and should treat 'how could this be used on someone who never agreed?' as a launch criterion."
+    },
+    "india": [],
+    "question": {
+      "q": "You are the product manager for camera-equipped AI glasses. A court in one European market has just halted sales over covert-recording and AI-training concerns. What would you change in the product, and how would you know it worked?",
+      "framing": "Separate the two harms the court named: bystanders being recorded without knowing, and their recordings being used to train models. Identify the affected people (wearers, bystanders, regulators, retail partners) and the decision horizon: comply and appeal in one market now, versus redesign globally.",
+      "tradeoff": "A stronger, tamper-proof capture light, shorter default recording limits, on-device face blurring and region-level training exclusion reduce misuse and legal risk, but make the glasses less discreet, cost battery, and weaken the data flywheel. The core choice is one global privacy standard (simpler, more trusted) versus market-specific builds (keeps features elsewhere, adds cost and inconsistency).",
+      "metric": "Recommend a single global safeguard baseline plus a consent-aware training pipeline. Track bystander detection rate of the capture signal in field tests, share of captures with a visible indicator active, percentage of training data with a valid legal basis, sales recovery in the affected market (measured with difference-in-differences against similar markets), and guardrails on battery life and weekly active use."
+    },
+    "alsoNotable": [],
+    "pmToolkit": [
+      {
+        "name": "Looppanel",
+        "category": "Customer research",
+        "url": "https://www.looppanel.com",
+        "what": "Looppanel is an artificial intelligence (AI) research assistant that records, transcribes and analyses user interviews.",
+        "does": "It turns interview recordings into notes, tags and cross-interview themes, so a product manager can synthesise discovery calls in hours rather than days.",
+        "examples": [
+          "Upload ten churn interviews and pull the top recurring reasons with quotes",
+          "Tag usability sessions by feature and compare pain points across studies",
+          "Share a highlight reel of user quotes with engineering before a planning meeting"
+        ],
+        "pricing": ""
+      },
+      {
+        "name": "Writer",
+        "category": "Specs and docs",
+        "url": "https://writer.com",
+        "what": "Writer is an enterprise generative AI platform for writing and building custom AI agents.",
+        "does": "It helps teams draft on-brand documents and build no-code agents grounded in company knowledge, useful for consistent specs, release notes and customer-facing copy.",
+        "examples": [
+          "Draft release notes in the company's style guide voice",
+          "Build an agent that turns a product requirements document into a one-page summary for sales",
+          "Check help-centre articles against terminology rules before publishing"
+        ],
+        "pricing": "Starter about $29 per user per month billed annually ($39 monthly); Enterprise custom (may change)"
+      },
+      {
+        "name": "Framer",
+        "category": "Prototyping",
+        "url": "https://www.framer.com",
+        "what": "Framer is a website builder with AI features that generate and edit pages from text prompts.",
+        "does": "It lets a product manager publish a realistic landing page or interactive prototype without engineering help, ideal for testing positioning and demand.",
+        "examples": [
+          "Generate a landing page for a new AI feature and run a waitlist test",
+          "Build two versions of a pricing page to test messaging with users",
+          "Create a clickable marketing prototype for a stakeholder review"
+        ],
+        "pricing": "Free plan with 500 AI credits per month; paid plans from $10 per month (may change)"
+      },
+      {
+        "name": "Midjourney",
+        "category": "Design",
+        "url": "https://www.midjourney.com",
+        "what": "Midjourney is an AI image generator that creates high-quality images from text prompts.",
+        "does": "It helps product managers produce concept art, mood boards and storyboard visuals to communicate a product vision before design resources are available.",
+        "examples": [
+          "Create storyboard frames showing a user journey for a vision deck",
+          "Generate mood boards to align a team on the look of a new product",
+          "Mock up hero images for a fake-door landing page test"
+        ],
+        "pricing": "No free plan; Basic $10 per month or about $8 per month billed annually (may change)"
+      },
+      {
+        "name": "Kameleoon",
+        "category": "Experimentation",
+        "url": "https://www.kameleoon.com",
+        "what": "Kameleoon is an experimentation platform with prompt-based experimentation, which builds web test variants from natural-language instructions.",
+        "does": "It lets a product manager describe a change in plain words, such as a new layout or targeting rule, and get a test variant to review before launch, reducing dependence on developers for simple tests.",
+        "examples": [
+          "Prompt a variant that moves the call-to-action above the fold for returning visitors",
+          "Test two onboarding headlines without writing code",
+          "Run a feature experiment comparing two system prompts in an AI feature"
+        ],
+        "pricing": "Prompt-based experimentation free for the first 30 days; paid plans by quote (may change)"
+      },
+      {
+        "name": "Linear",
+        "category": "Roadmapping",
+        "url": "https://linear.app",
+        "what": "Linear is a product development and issue-tracking tool with built-in AI features and agents.",
+        "does": "Its Triage Intelligence uses large language models (LLMs) to suggest labels, owners, duplicates and related issues for incoming requests, so a product manager spends less time sorting the backlog.",
+        "examples": [
+          "Auto-route incoming bug reports to the right team with suggested labels",
+          "Spot duplicate feature requests before they clutter the roadmap",
+          "Group related issues into a project for next quarter's plan"
+        ],
+        "pricing": "Free plan (limited issues); Triage Intelligence on Business ($16 per user per month) and Enterprise (may change)"
+      },
+      {
+        "name": "Tactiq",
+        "category": "Meetings and notes",
+        "url": "https://tactiq.io",
+        "what": "Tactiq is a browser extension that transcribes online meetings without a bot joining the call.",
+        "does": "It captures live transcripts in Google Meet, Zoom and Microsoft Teams and uses AI to produce summaries and action items, which suits customer calls where a visible bot would be awkward.",
+        "examples": [
+          "Transcribe a customer discovery call and extract feature requests",
+          "Generate action items from a sprint review automatically",
+          "Ask questions of a past stakeholder meeting transcript before a follow-up"
+        ],
+        "pricing": "Free plan with 10 transcripts and 5 AI credits per month; Pro about $8 per user per month billed annually (may change)"
+      },
+      {
+        "name": "Kiro",
+        "category": "Building and coding",
+        "url": "https://kiro.dev",
+        "what": "Kiro is an agentic integrated development environment (IDE) from Amazon Web Services built around spec-driven development.",
+        "does": "It turns a natural-language requirement into a written specification, design and task list before generating code, which helps a product manager see and edit what will be built.",
+        "examples": [
+          "Turn a one-paragraph feature idea into requirements and a task breakdown",
+          "Prototype an internal tool from a written spec",
+          "Review an agent-generated design document to check scope before engineering starts"
+        ],
+        "pricing": "Free tier available; paid tiers Pro, Pro+, Pro Max and Power (may change)"
+      },
+      {
+        "name": "Google Gemini",
+        "category": "General AI assistants",
+        "url": "https://gemini.google.com",
+        "what": "Gemini is Google's general-purpose AI assistant app with chat, research, image and file features.",
+        "does": "It helps a product manager research markets, summarise documents, draft content and brainstorm, with tight links to Google Workspace files.",
+        "examples": [
+          "Summarise a long competitor report into key takeaways",
+          "Draft interview questions for a discovery study",
+          "Brainstorm metrics for a new feature and pressure-test them"
+        ],
+        "pricing": "Free tier; paid Google AI plans from about $5 per month in the US (may change)"
+      },
+      {
+        "name": "Microsoft Copilot Studio",
+        "category": "Automation and agents",
+        "url": "https://www.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-studio",
+        "what": "Copilot Studio is Microsoft's low-code platform for building and publishing AI agents.",
+        "does": "It lets a product manager build agents that answer questions from company documents or automate workflows, and publish them to Microsoft Teams, websites or Microsoft 365 Copilot.",
+        "examples": [
+          "Build an internal agent that answers sales questions from the product FAQ",
+          "Automate a weekly feedback digest from a shared inbox",
+          "Prototype a customer support agent to test before engineering builds one"
+        ],
+        "pricing": "Prepaid packs of 25,000 Copilot Credits at $200 per month, or pay-as-you-go (may change)"
+      }
+    ],
+    "sourceNotes": {
+      "checked": 16,
+      "failed": [
+        "TLDR AI",
+        "TLDR Product Management",
+        "Hacker News (hnrss)",
+        "Techmeme",
+        "Product Hunt",
+        "Simon Willison",
+        "Lenny's Newsletter",
+        "Product Compass",
+        "Product Growth",
+        "One Useful Thing",
+        "Direct page reads (WebFetch) were blocked by network policy; items were written from web-search summaries"
+      ],
+      "singleSource": [],
+      "notes": [
+        "Christmas Day: web searches found no qualifying AI news published in the 24-hour window; the top story (ruling 24 Dec, coverage continuing 25 Dec) sits just outside the window but was not covered in an earlier digest.",
+        "Reports differ on whether claims against EssilorLuxottica were dismissed and on whether total penalties are capped."
+      ]
+    },
+    "createdAt": "2026-12-26T01:45:00Z"
+  },
+  {
     "date": "2026-12-25",
     "subject": "AI PM Digest – Fri, 25 Dec 2026 – India consults on AI agent rules",
     "headline": "India consults on rules for AI agents",
