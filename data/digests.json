@@ -1,5 +1,322 @@
 [
  {
+  "date": "2026-12-28",
+  "subject": "AI PM Digest – Mon, 28 Dec 2026 – DeepMind curbs Gemini cryptography help",
+  "headline": "Google DeepMind curbs Gemini help with breaking cryptography",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Google DeepMind rolls out safeguards that stop its newest Gemini models from helping break cryptography",
+    "what": "On 27 December Google DeepMind began rolling out safeguards on Gemini Carbon and Neon that restrict help with breaking widely used cryptographic schemes, weakening the mathematical assumptions behind them, or related complexity-theory work. Defensive uses such as porting code to post-quantum cryptography, applying cryptographic libraries and running security reviews stay allowed, as does educational study of cryptanalysis.",
+    "why": "This is a frontier lab drawing a capability line in a narrow domain and publishing what stays permitted; DeepMind itself says the safeguards may refuse valid requests and has published no false-refusal figures. Product managers (PMs) building security, research or maths products on Gemini should test their own prompts for new refusals now.",
+    "take": "Interview take: a narrow safeguard is a precision-versus-recall trade-off, so say how you would measure over-blocking as well as misuse caught.",
+    "url": "https://www.investing.com/news/stock-market-news/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks-5104213",
+    "source": "Reuters via Investing.com; Unite.AI; TechBuzz"
+   },
+   {
+    "title": "Mistral AI discloses that an outsider accessed some Vibe coding sandboxes in early November",
+    "what": "Mistral AI said publicly on 27 December that an unidentified third party accessed a limited number of Vibe Code and Vibe Work sandboxes created on 3–4 November; affected users were emailed on 24 December. Source code pulled from GitHub, uploaded files, session histories and any credentials stored in those sandboxes may have been exposed, and Mistral told users to rotate secrets.",
+    "why": "Agent sandboxes hold customer code and credentials, so they are now a prime target; the roughly seven-week gap before notification is the part enterprise buyers will ask about. PMs of agent products should treat secret handling, sandbox lifetime and disclosure speed as product requirements, not just security tasks.",
+    "take": "Interview take: if asked how you would handle an AI product breach, lead with customer notification speed and the concrete steps users must take.",
+    "url": "https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/",
+    "source": "ActuIA; Let's Data Science; MLQ.ai"
+   },
+   {
+    "title": "US health IT rule HTI-5 takes effect, removing the AI 'model card' requirement for certified health software",
+    "what": "The Office of the National Coordinator for Health Information Technology (ONC) final rule HTI-5 (Health Data, Technology, and Interoperability: Deregulatory Actions) is effective 28 December 2026, with a few parts from 1 January 2027. It removes the source-attribute transparency (model card) and risk-management requirements for predictive decision support tools in certified health IT, which earlier rule HTI-1 had imposed.",
+    "why": "When a disclosure mandate disappears, transparency becomes a product and sales choice: hospital buyers, clinicians and the California Attorney General had argued for keeping model cards. PMs selling clinical AI must decide whether to keep publishing model documentation voluntarily as a trust feature.",
+    "take": "Interview take: deregulation does not remove the customer's need to trust the model; argue for keeping lightweight documentation where buyers carry the clinical risk.",
+    "url": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/onc-issues-hti-5-final-rule-removing-model-card-and-risk-management-requirements-for-predictive-decision-support-interventions",
+    "source": "Akin Gump; Reed Smith; Startup Fortune"
+   }
+  ],
+  "modelsPricing": [],
+  "tools": [
+   {
+    "name": "Figma for ChatGPT",
+    "what": "A Figma plugin inside ChatGPT that opens a Figma Design file, generates design variations on the canvas and turns feedback into a spec (goal, interface details, open questions) that can be handed to a ChatGPT coding project. Listed on Product Hunt around 26–27 December (launch date single source; another post dates it 15 December).",
+    "test": "Open one existing Figma screen through the plugin, ask for two variations of a key flow, then ask it to write a spec from your feedback and check whether the open questions match what your engineers would ask.",
+    "url": "https://openai.com/business/plugins/figma/"
+   }
+  ],
+  "tool": {
+   "name": "Figma for ChatGPT",
+   "what": "A Figma plugin inside ChatGPT that opens a Figma Design file, generates design variations on the canvas and turns feedback into a spec (goal, interface details, open questions) that can be handed to a ChatGPT coding project. Listed on Product Hunt around 26–27 December (launch date single source; another post dates it 15 December).",
+   "test": "Open one existing Figma screen through the plugin, ask for two variations of a key flow, then ask it to write a spec from your feedback and check whether the open questions match what your engineers would ask.",
+   "url": "https://openai.com/business/plugins/figma/"
+  },
+  "concepts": [
+   {
+    "title": "Permitted-use carve-outs: publishing what a safeguard still allows",
+    "body": "A permitted-use carve-out is the part of a safety policy that spells out what users can still do after a restriction. Google DeepMind's new cryptography safeguards on Gemini, for example, block help breaking encryption but explicitly allow post-quantum migration work, security reviews and education.\n\nFor a product manager (PM), the carve-out list is as important as the ban. It tells legitimate customers whether their workflow survives, gives support teams a script, and becomes the test set for over-blocking. Write the allowed uses first, turn each into evaluation prompts, and track how often they are refused after launch."
+   },
+   {
+    "title": "Redirect-on-refusal: offering the nearest permitted task",
+    "body": "Redirect-on-refusal means that when a model declines a request, it does not stop at 'I can't help with that' but offers the closest thing it can do. A blocked request to break a cipher might be redirected to explaining why the cipher is considered secure or how to migrate away from it.\n\nFor a PM, this turns a dead end into a continued session. It reduces frustration and abandonment after a refusal and shows users where the policy line sits. Measure the share of refusals followed by an accepted alternative, and review redirects so they never leak the blocked help in disguise."
+   },
+   {
+    "title": "Refusal-driven churn: when restrictions push power users to other models",
+    "body": "Refusal-driven churn is the loss of users who move to a less restricted model or an open-weight alternative after hitting safeguards. Expert users in security, research or medicine are most exposed because their legitimate work sits close to sensitive topics.\n\nFor a PM, every new safeguard has a commercial cost that rarely shows up in safety dashboards. Track retention and usage of affected segments before and after a policy change, interview users who leave, and consider verified-professional programmes before the most valuable experts quietly switch vendors."
+   },
+   {
+    "title": "Canary releases for safety classifiers: rolling a new filter to a small slice first",
+    "body": "A canary release exposes a new safety classifier or policy to a small share of traffic before everyone gets it. The team watches refusal rates, complaints and misuse signals in that slice and only then widens the rollout.\n\nFor a PM, safety changes are product changes and can break real workflows overnight, as a broad rollout of new cryptography safeguards could. Canary releases make the trade-off measurable: compare refusal rate, task completion and appeal volume between the canary and control groups, and define in advance the threshold that pauses the rollout."
+   },
+   {
+    "title": "Secrets hygiene in agent sandboxes: keeping credentials out of AI workspaces",
+    "body": "Secrets hygiene means application programming interface (API) keys, tokens and passwords are never pasted into, stored in or left behind in the workspace where an AI agent runs. Instead, agents get short-lived, narrowly scoped credentials injected at run time through a secrets manager.\n\nFor a PM, Mistral's Vibe sandbox incident shows why this matters: anything stored in a sandbox may be exposed if that sandbox is breached. Design onboarding so users never need to paste a secret, warn when one is detected, and make credential rotation a one-click action."
+   },
+   {
+    "title": "Ephemeral sandboxes: destroying an agent's workspace after each task",
+    "body": "An ephemeral sandbox is an isolated environment created for a single agent task and deleted when the task ends, along with any code, files and credentials inside it. The opposite is a long-lived workspace that keeps state between sessions.\n\nFor a PM, this is a convenience-versus-exposure trade-off. Persistent workspaces make resuming work faster, but every extra day a sandbox lives is another day its contents can be stolen. Decide which state truly needs to persist, store it deliberately elsewhere, and set default lifetimes that the security team and enterprise buyers can audit."
+   },
+   {
+    "title": "Mean time to notify: measuring how fast customers learn about an incident",
+    "body": "Mean time to notify is the average time between an incident happening, or being detected, and affected customers being told. It sits alongside mean time to detect and mean time to resolve in incident metrics.\n\nFor a PM, it is a trust metric. In Mistral's case, users were emailed roughly seven weeks after the intrusion window, and that gap became the story. Track detection-to-notification time, pre-write notification templates, and agree in advance who approves customer communication so legal review does not quietly stretch days into weeks."
+   },
+   {
+    "title": "Personal data breach notification under India's Digital Personal Data Protection (DPDP) Act",
+    "body": "India's Digital Personal Data Protection (DPDP) Act requires a data fiduciary to inform the Data Protection Board of India and each affected person when a personal data breach occurs. The 2025 DPDP Rules add detail, including a fuller report to the Board within 72 hours of becoming aware of the breach.\n\nFor a PM building AI products for Indian users, this shapes design: you need logs that show whose data was in an affected system, contact channels for every user, and plain-language notices. Agent workspaces holding user files fall inside this scope."
+   },
+   {
+    "title": "Attack-cost collapse: designing defaults when AI makes attacks cheap",
+    "body": "Attack-cost collapse describes how AI agents lower the cost of attacks such as scanning, phishing and exploitation, so attacks that once needed skilled people become cheap and automated. Microsoft's recent report estimated one agent-run campaign against 25 financial-institution hostnames cost about 30 dollars in model fees.\n\nFor a PM, cheap attacks mean defaults matter more than optional settings. Assume every exposed endpoint will be probed: ship rate limits, strong authentication and safe configurations on by default, and treat 'users can turn it on' as insufficient protection."
+   },
+   {
+    "title": "Voluntary model cards after a mandate ends",
+    "body": "A model card documents what an AI model was trained on, how it performs, where it fails and how it should be used. The United States (US) health rule HTI-5 has just removed the requirement for certified health software to provide this kind of information for predictive tools.\n\nFor a PM, the question shifts from compliance to strategy. Hospitals still carry clinical risk and still ask for evidence. Keeping a short, honest model card can shorten sales cycles and differentiate you from vendors who stop publishing. Budget for maintaining it with each model update."
+   },
+   {
+    "title": "Assistant app platforms as a channel: shipping your product inside a chatbot",
+    "body": "Assistant app platforms let companies run their product inside a general assistant such as ChatGPT, as Figma now does with design, specs and handoff. Users reach your product without leaving the chat.\n\nFor a PM, this is a distribution-versus-control trade-off. You gain reach and lower friction, but the assistant owns the user relationship, the interface constraints and possibly the data. Decide which slice of your product belongs in the assistant, keep the full experience on your own surface, and measure how many assistant users convert into direct users."
+   },
+   {
+    "title": "Design-to-spec automation: turning design feedback into a spec with AI",
+    "body": "Design-to-spec automation uses AI to convert a design file plus review comments into a written specification covering goals, interface details and open questions. Figma for ChatGPT, featured today, is one example of this pattern.\n\nFor a PM, it removes blank-page work but does not remove judgement. Generated specs often state the obvious and miss edge cases, success metrics and non-goals. Use the draft as a starting point, then add acceptance criteria, evaluation plans and risks yourself, and check that 'open questions' reflect real decisions rather than generic prompts."
+   },
+   {
+    "title": "Multi-model media pipelines: chaining video, voice and music generation",
+    "body": "A multi-model media pipeline links several generative models, for example one for video shots, one for voiceover and one for music, under an agent that plans and edits the result. Google's Flow agent is built this way for short multi-shot videos.\n\nFor a PM, each model in the chain adds cost, delay and a failure point, and a weak link spoils the whole output. Design targeted edits so users can fix one shot or line without regenerating everything, and track where in the chain users most often ask for changes."
+   },
+   {
+    "title": "Credit consumption per output: metering generative media features",
+    "body": "Credit consumption per output measures how many usage credits a typical finished result, such as one complete video or image set, actually uses, including retries and edits. Many creative tools sell credits rather than outputs.\n\nFor a PM, users think in finished outputs, not credits, so this metric links pricing to perceived value. If a usable video consumes far more credits than the user expected, they feel overcharged. Publish typical costs, track the distribution of credits per completed output, and reduce wasted generations through previews and targeted edits."
+   },
+   {
+    "title": "Vendor shutdown risk: due diligence and data export plans for AI tools",
+    "body": "Vendor shutdown risk is the chance that an AI tool your team or your customers rely on closes, taking projects and data with it. India's Rocket.new, an artificial intelligence (AI) app builder, is scheduled to shut on 31 December after a funding round fell through.\n\nFor a PM choosing tools or building on start-ups, check funding runway, export formats and contract terms before adopting. For your own product, offer clean exports and clear shutdown commitments; they reduce perceived risk for cautious buyers."
+   },
+   {
+    "title": "Lost in the middle: why models miss information in the middle of long prompts",
+    "body": "'Lost in the middle' is a well-documented pattern where language models use information at the start and end of a long prompt more reliably than information buried in the middle. A large context window does not guarantee every part of it is used equally well.\n\nFor a PM, this affects retrieval and document features. Put the most important instructions and evidence near the beginning or end, keep retrieved context short and relevant, and build evaluations that place the key fact at different positions to check your system's real behaviour."
+   },
+   {
+    "title": "Rejection sampling fine-tuning: training on a model's own best answers",
+    "body": "Rejection sampling fine-tuning generates many candidate answers from a model, keeps only those that pass a check such as a correct final answer or a high reward-model score, and fine-tunes the model on the survivors. It is a common post-training technique.\n\nFor a PM, it explains how labs and teams improve models in domains with checkable answers without large human-written datasets. Its quality depends entirely on the filter: a weak checker teaches the model to produce answers that only look right. Invest in the grader before the training run."
+   },
+   {
+    "title": "Small language models: when a few billion parameters is enough",
+    "body": "Small language models are models with a few billion parameters or fewer that can run cheaply, quickly and sometimes on a phone or laptop. They are weaker at open-ended reasoning but can match large models on narrow, well-defined tasks after fine-tuning.\n\nFor a PM, they change cost, latency and privacy options: classification, extraction and routing often do not need a frontier model. Benchmark a small model on your own task data, compare cost per request and accuracy, and keep a larger model as a fallback for hard cases."
+   },
+   {
+    "title": "Sovereign model adoption: measuring usage, not launches",
+    "body": "Sovereign AI programmes, such as India's IndiaAI Mission, fund national foundation models. Year-end reviews show many models announced or released, but launches alone say little about whether people and businesses actually use them.\n\nFor a PM working with Indian models or public programmes, the meaningful measures are active users, API traffic, retention and tasks completed in Indian languages. When choosing a sovereign model for a product, ask for usage evidence and production references, and compare quality on your own Indic-language test set rather than relying on announcements."
+   },
+   {
+    "title": "Shared-responsibility model for AI platforms: what the vendor secures versus what you secure",
+    "body": "A shared-responsibility model divides security duties between a platform vendor and its customer. The vendor secures infrastructure, sandboxes and model access; the customer secures their credentials, data choices, permissions and integrations.\n\nFor a PM, writing this split down prevents gaps that surface only after an incident such as a sandbox breach. Publish what your AI platform guarantees and what customers must do, reflect it in defaults and admin settings, and make the customer's part easy to complete during onboarding."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Permitted-use carve-outs: publishing what a safeguard still allows",
+   "body": "A permitted-use carve-out is the part of a safety policy that spells out what users can still do after a restriction. Google DeepMind's new cryptography safeguards on Gemini, for example, block help breaking encryption but explicitly allow post-quantum migration work, security reviews and education.\n\nFor a product manager (PM), the carve-out list is as important as the ban. It tells legitimate customers whether their workflow survives, gives support teams a script, and becomes the test set for over-blocking. Write the allowed uses first, turn each into evaluation prompts, and track how often they are refused after launch."
+  },
+  "india": [
+   {
+    "text": "Business Today's year-end review (27 Dec) looks back on India's artificial intelligence (AI) year, from over $200 billion in investment pledges at the India AI Impact Summit to homegrown models; read alongside Analytics India Magazine's scorecard arguing only one IndiaAI Mission model (Sarvam AI) reached real scale.",
+    "url": "https://www.businesstoday.in/technology/story/indias-ai-report-card-2026-from-200-billion-in-pledges-to-homegrown-models-and-its-first-chip-575770-2026-12-27"
+   }
+  ],
+  "question": {
+   "q": "You are the product manager for a frontier AI assistant. Leadership has decided to block help with breaking cryptography, as Google DeepMind just did for Gemini. How would you design, launch and measure the safeguard?",
+   "framing": "Define the harm narrowly (breaking deployed schemes, weakening hardness assumptions) and list legitimate users who sit close to it: security engineers, researchers, students, teams migrating to post-quantum cryptography. Publish permitted uses alongside the ban.",
+   "tradeoff": "Precision versus recall: a broad filter catches more misuse but blocks defenders and researchers and drives refusal-driven churn; a narrow filter preserves value but leaves gaps. Mitigate with canary rollout, redirect-on-refusal and a verified-professional path.",
+   "metric": "Track attack-attempt catch rate on a red-team set (guardrail), false-refusal rate on a permitted-use evaluation set and in sampled production traffic, appeal volume, and retention of security-segment users. Recommend a staged rollout that pauses if false refusals on permitted uses exceed a pre-agreed threshold."
+  },
+  "alsoNotable": [
+   {
+    "text": "Catch-up (report published 23 Dec, fresh coverage 27 Dec): Microsoft read attackers' own conversations with their AI agents on exposed servers and estimated one campaign against 25 financial-institution hostnames cost about $30 in model fees across roughly 1.6 billion tokens; agents also misread instructions and reported invented results.",
+    "url": "https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats"
+   },
+   {
+    "text": "Update (single source, conflicts with earlier reports that he would sign): a 28 Dec roundup says President Trump will let the export controls bill that includes the MATCH Act become law without his signature; reports agree it becomes law on 2 January either way.",
+    "url": "https://www.thecodew.com/2026/12/the-newsroom-december-28-2026.html"
+   },
+   {
+    "text": "Reminder: Indian AI app builder Rocket.new shuts down on 31 December; users must export projects and move hosted sites before then (announced in November).",
+    "url": "https://yourstory.com/2026/11/ai-app-builder-rocketnew-to-shut-down-december-31"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "BuildBetter",
+    "category": "Customer research",
+    "url": "https://buildbetter.ai",
+    "what": "An AI platform that records and analyses customer calls, support tickets and feedback in one place.",
+    "does": "Turns large volumes of customer conversations into themes, evidence and draft documents, so a PM can back decisions with quotes instead of anecdotes.",
+    "examples": [
+     "Pull every call where customers mention a competitor in the last quarter and summarise the reasons",
+     "Find recurring pain points across support tickets before planning a sprint",
+     "Draft a problem statement with linked customer quotes for a new feature"
+    ],
+    "pricing": "Plans priced without per-seat fees; check the plans page for current rates (may change)"
+   },
+   {
+    "name": "Elicit",
+    "category": "Desk research",
+    "url": "https://elicit.com",
+    "what": "An AI research assistant that searches and summarises academic papers.",
+    "does": "Helps a PM quickly find and extract evidence from published research on user behaviour, markets or technical methods.",
+    "examples": [
+     "Gather studies on how people trust AI recommendations before designing an explanation feature",
+     "Summarise research on voice interfaces for low-literacy users in India",
+     "Build a quick evidence table on a technique such as retrieval-augmented generation"
+    ],
+    "pricing": "Free Basic plan; paid Pro and higher tiers (may change)"
+   },
+   {
+    "name": "Featurebase",
+    "category": "Feedback and roadmapping",
+    "url": "https://www.featurebase.app",
+    "what": "A customer feedback platform with feedback boards, public roadmaps, changelogs and an AI agent.",
+    "does": "Collects and organises feature requests, links them to roadmap items and keeps users updated as status changes, including via Linear or Jira sync.",
+    "examples": [
+     "Launch a public feedback board for an AI feature beta",
+     "Merge duplicate requests and rank them by votes and customer value",
+     "Publish a changelog entry and notify everyone who requested the feature"
+    ],
+    "pricing": "Free plan with one seat and no AI; paid seats plus $0.49 per AI resolution (may change)"
+   },
+   {
+    "name": "ClickUp Brain",
+    "category": "Specs and docs",
+    "url": "https://clickup.com/ai",
+    "what": "The AI assistant built into the ClickUp work-management platform.",
+    "does": "Drafts docs, summarises tasks and threads, and answers questions about project status across a ClickUp workspace.",
+    "examples": [
+     "Draft a first product requirements document from a feature brief",
+     "Summarise a long comment thread on a blocked task before a stand-up",
+     "Ask which launch tasks are overdue across several lists"
+    ],
+    "pricing": "Brain AI add-on about $9 per user per month billed annually (may change)"
+   },
+   {
+    "name": "Recraft",
+    "category": "Design",
+    "url": "https://www.recraft.ai",
+    "what": "An AI image and vector design tool for illustrations, icons and brand-consistent graphics.",
+    "does": "Lets a PM produce on-brand visuals and editable vector assets for mock-ups, decks and concept tests without waiting for design time.",
+    "examples": [
+     "Create a consistent icon set for a prototype",
+     "Generate illustration options for a landing-page fake-door test",
+     "Produce vector graphics for a product strategy deck"
+    ],
+    "pricing": "Free plan with daily credits (outputs public, non-commercial); paid plans for commercial use (may change)"
+   },
+   {
+    "name": "Krisp",
+    "category": "Meetings and notes",
+    "url": "https://krisp.ai",
+    "what": "An AI meeting assistant known for noise cancellation that also transcribes and writes meeting notes.",
+    "does": "Removes background noise on calls and produces transcripts, summaries and action items across meeting apps.",
+    "examples": [
+     "Run a clean customer interview from a noisy location",
+     "Get action items automatically after a cross-team planning call",
+     "Search past meeting transcripts for what a stakeholder agreed to"
+    ],
+    "pricing": "7-day free trial; Core from $8 per user per month billed annually (may change)"
+   },
+   {
+    "name": "Gumloop",
+    "category": "Automation and agents",
+    "url": "https://www.gumloop.com",
+    "what": "A no-code platform for building AI-powered automations and agents with a visual editor.",
+    "does": "Lets a PM chain data sources, AI steps and apps into workflows without engineering help.",
+    "examples": [
+     "Scrape competitor changelogs weekly and summarise changes into Slack",
+     "Classify incoming feedback and route it to the right team",
+     "Enrich a list of beta sign-ups with company information"
+    ],
+    "pricing": "14-day trial; Pro from $37 per month (may change)"
+   },
+   {
+    "name": "Metabase (Metabot)",
+    "category": "Data and SQL",
+    "url": "https://www.metabase.com/features/metabot",
+    "what": "An open-source business intelligence tool whose AI assistant, Metabot, answers questions in plain language.",
+    "does": "Lets a PM ask data questions, generate or fix structured query language (SQL) and create charts within existing data permissions.",
+    "examples": [
+     "Ask for weekly active users of an AI feature by plan tier",
+     "Fix a broken SQL query before a metrics review",
+     "Build a quick chart of refusal rates over the last month"
+    ],
+    "pricing": "Metabot on every plan, including open source; Cloud managed AI service first 1 million tokens free, then $3.75 per million (may change)"
+   },
+   {
+    "name": "Copilot in Power BI",
+    "category": "Analytics and experimentation",
+    "url": "https://learn.microsoft.com/power-bi/create-reports/copilot-introduction",
+    "what": "Microsoft's AI assistant inside Power BI for building reports and asking questions of data.",
+    "does": "Generates report pages, summaries and answers from Power BI semantic models, helping a PM explore metrics without writing formulas.",
+    "examples": [
+     "Generate a first-draft dashboard page for an AI feature launch",
+     "Ask why conversion dropped last week and get a narrative summary",
+     "Summarise a report for an executive update"
+    ],
+    "pricing": "No separate per-user licence; requires paid Fabric F2+ or Power BI Premium P1+ capacity (may change)"
+   },
+   {
+    "name": "Storydoc",
+    "category": "Presentations and communication",
+    "url": "https://www.storydoc.com",
+    "what": "An AI tool for creating interactive, scrollable presentations and documents.",
+    "does": "Turns a PM's content into interactive web-based decks with engagement analytics showing how readers interact.",
+    "examples": [
+     "Turn a product strategy memo into an interactive deck for leadership",
+     "Create a launch one-pager for sales with embedded demo video",
+     "See which sections of a roadmap update stakeholders actually read"
+    ],
+    "pricing": "Paid plans with a free trial; sources disagree on starting price (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "TLDR AI",
+    "TLDR Product Management",
+    "Hacker News (hnrss)",
+    "Techmeme",
+    "Product Hunt",
+    "Simon Willison",
+    "Lenny's Newsletter",
+    "Product Compass",
+    "Product Growth",
+    "One Useful Thing",
+    "Direct page reads (WebFetch and shell) were blocked by network policy; items were written from web-search summaries"
+   ],
+   "singleSource": [
+    "Figma for ChatGPT Product Hunt launch date (sources give 15 Dec and 26–27 Dec)",
+    "Trump letting the chip export bill become law unsigned (The CODEW roundup)"
+   ],
+   "notes": [
+    "Holiday week: only three new stories in the 24-hour window cleared the quality bar.",
+    "Google Flow agent (announced 15 Dec) and Cambodia's national AI strategy (26 Dec dispatch) were outside the window and left out."
+   ]
+  },
+  "createdAt": "2026-12-28T01:50:00Z"
+ },
+ {
   "date": "2026-12-27",
   "subject": "AI PM Digest – Sun, 27 Dec 2026 – New York AI safety law starts",
   "headline": "New York's RAISE Act frontier-AI rules take effect 1 January",
