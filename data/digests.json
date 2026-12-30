@@ -1,5 +1,343 @@
 [
  {
+  "date": "2026-12-30",
+  "subject": "AI PM Digest – Wed, 30 Dec 2026 – Hacker steals Gemini 4 model code",
+  "headline": "Hacker steals code from two Gemini 4 models",
+  "quiet": false,
+  "topStories": [
+   {
+    "title": "Alphabet tells the SEC an attacker stole code from two Gemini 4 models over Christmas",
+    "what": "In a Form 8-K filing with the US Securities and Exchange Commission (SEC), Alphabet said an attacker used an employee's credential to get into a standalone cloud testing environment on 24–25 December and copied code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access, is working with law enforcement, and has seen no sign of model tampering, insider involvement, or access to customer, user or training data, or to its unreleased models.",
+    "why": "Coverage notes the filing does not say how much code was taken, what kind, or whether trained model weights were included, and that question decides the damage. For a product manager (PM), it shows that test environments can hold crown-jewel assets and need production-grade access controls.",
+    "take": "Separate what could be lost (code, weights, data) before judging impact, then name the controls: phishing-resistant sign-in, short-lived credentials and isolated test environments.",
+    "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+    "source": "Alphabet Form 8-K, via CNBC (also CBS News, Gizmodo, The Decoder)"
+   },
+   {
+    "title": "Anthropic removes a hidden device-fingerprinting check from Claude apps, apologises and pledges to delete the data",
+    "what": "After a developer found an encrypted device-check module in Claude Desktop, Anthropic disabled and removed it, said the code was broader than it needed to be, and said it is deleting the data collected except where the law requires it to keep it. Reports say the test ran from 15 to 27 December on fewer than 10% of consumer accounts to catch account farms and resellers; Team, Enterprise and application programming interface (API) users were reportedly excluded, and the same check in the mobile apps has been disabled.",
+    "why": "The goal, stopping resold access, was reasonable; collecting more than needed without telling users turned a fraud control into a trust incident. Anti-abuse features need the same privacy review and disclosure as any other new data use.",
+    "take": "Explain how you would stop reseller abuse with the least data: proportional signals, clear disclosure and a privacy review before launch.",
+    "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/",
+    "source": "Engadget (also BleepingComputer, CyberScoop, CyberInsider)"
+   },
+   {
+    "title": "Health insurer Curative says its AI model bill (about $24 million a year) is more than double its expected software savings",
+    "what": "Curative's chief executive told VentureBeat the company spends about $2 million a month on OpenAI and Anthropic models, against roughly $10 million a year it expects to save by dropping software such as Salesforce, its underwriting platform, an electronic health record system and Looker dashboards. Curative says most of the spend replaces work once done by staff and vendors; for example, AI agents now handle doctor credentialing.",
+    "why": "The business case for AI agents here rests on labour and vendor savings, not software cuts, and the model bill can exceed the software it replaces. PMs pitching agents need full-cost comparisons per case, not seat-price comparisons. Figures are the company's own, from one interview.",
+    "take": "Compare the AI bill with the fully loaded human and vendor cost per case, and say how you would prove the savings are real.",
+    "url": "https://www.salesforceben.com/curatives-24m-ai-bill-raises-questions-over-the-cost-of-ditching-salesforce/",
+    "source": "VentureBeat interview, via Salesforce Ben (also Let's Data Science, Crypto Briefing)"
+   },
+   {
+    "title": "Sony's updated PlayStation privacy policy allows personal data to be used to train artificial intelligence (AI), with no labelled opt-out",
+    "what": "Version 10 of the PlayStation privacy policy, effective 29 September 2026 and emailed to players in late December, lists AI and machine-learning model development as a use of players' personal information. Coverage says none of the privacy settings is labelled as an AI-training control, and the policy does not say which data types are used or whether they are anonymised; Sony has not said it has trained a particular model on player data.",
+    "why": "Adding AI training as a new purpose for data collected earlier is a common pattern and a common source of backlash. Users and regulators expect clear notice and a real choice when the purpose of data use changes.",
+    "take": "Recommend a separate, plainly labelled AI-training control, and notice that arrives before the change takes effect, not months after.",
+    "url": "https://techspot.com/news/115119-sony-new-privacy-policy-train-ai-playstation-data.html",
+    "source": "TechSpot (also Notebookcheck, Inven Global, The Verge)"
+   }
+  ],
+  "modelsPricing": [
+   {
+    "text": "Reminder: Google's Gemini application programming interface (API) pricing page reportedly lists price increases for Gemini 3.8 Flash and Gemini 3.6 Flash from 1 January 2027; one report puts Gemini 3.8 Flash at $1.50 input and $7.50 output per million tokens. Outlets disagree on model names and rates, so check the official pricing page before budgeting.",
+    "url": "https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/"
+   },
+   {
+    "text": "Google will reportedly bill Gemini 4 context-cache writes at 1.25 times the input price from 12 January 2027, with an opt-out (single source).",
+    "url": "https://www.usagepricing.com/blueprint/activity/google-gemini-2026-12-11-gemini-4-cache-write-fee"
+   },
+   {
+    "text": "Reminder: OpenAI removes GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini from its application programming interface (API) on 14 January 2027, recommending GPT-6 Luna as the replacement; three GPT-4o mini text-to-speech models retire earlier, on 6 January.",
+    "url": "https://developers.openai.com/api/docs/deprecations"
+   },
+   {
+    "text": "Holiday catch-up (24 Dec): Tencent released Hy4.1 Flash as an open-weight model with about 220 billion total parameters (about 12 billion active per token), a 1-million-token context window and text and image input; an INT4 (4-bit integer) version is also available.",
+    "url": "https://huggingface.co/tencent/Hy4.1-flash"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Codex Cloud iPhone and iPad app previews (OpenAI)",
+    "what": "ChatGPT Plus, Pro and Business users with Codex Cloud access can now ask Codex to build an iPhone or iPad app and try a live, interactive preview in the browser or on an iPhone, without installing Xcode (coverage dates it to about 28 December). The preview supports only part of Apple's SwiftUI toolkit and is an approximation rather than Apple's full simulator; installing on a device still needs a Mac with Xcode, and there are no Android or Apple Watch previews.",
+    "test": "Describe a two-screen app from your backlog (for example, a feedback form plus a results list) in a Codex Cloud task, ask for a preview, tap through it, then request two changes. Note how many turns it takes, what breaks, and whether the result is good enough to show users in a discovery interview.",
+    "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"
+   }
+  ],
+  "tool": {
+   "name": "Codex Cloud iPhone and iPad app previews (OpenAI)",
+   "what": "ChatGPT Plus, Pro and Business users with Codex Cloud access can now ask Codex to build an iPhone or iPad app and try a live, interactive preview in the browser or on an iPhone, without installing Xcode (coverage dates it to about 28 December). The preview supports only part of Apple's SwiftUI toolkit and is an approximation rather than Apple's full simulator; installing on a device still needs a Mac with Xcode, and there are no Android or Apple Watch previews.",
+   "test": "Describe a two-screen app from your backlog (for example, a feedback form plus a results list) in a Codex Cloud task, ask for a preview, tap through it, then request two changes. Note how many turns it takes, what breaks, and whether the result is good enough to show users in a discovery interview.",
+   "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"
+  },
+  "concepts": [
+   {
+    "title": "Test environments as an attack surface for AI models",
+    "body": "Test and staging environments are copies of production systems used to try changes safely. They often get weaker controls (shared accounts, long-lived credentials, broad access) because they are 'not real', yet in AI companies they can hold real model code, checkpoints and evaluation data.\n\nAlphabet's filing says the Gemini 4 code was taken from a standalone testing environment through one employee credential. For a PM on a model or platform team, the decision is classification: label environments by the most sensitive asset they hold, not by their purpose, and require the same access reviews, short-lived credentials and monitoring wherever crown-jewel assets live."
+   },
+   {
+    "title": "Model weights versus model code: what 'stealing a model' actually means",
+    "body": "A model has several parts. The code defines the architecture and how training and serving run. The weights are the billions of learned numbers that hold what the model knows. Training data and evaluation sets sit alongside both.\n\nStolen code may help a rival copy techniques; stolen weights let someone run the model itself. That is why coverage of the Gemini breach focuses on what the filing does not say: whether weights were included. When you assess an incident or a vendor's security claims, ask which assets are protected and how, rather than accepting 'the model is secure'."
+   },
+   {
+    "title": "Model extraction attacks: copying a model through its outputs",
+    "body": "Model extraction means querying a model at scale and using its answers to train a copy, without ever touching its servers. It is related to distillation, but done without permission, often through many accounts to avoid rate limits.\n\nGoogle's post on the breach warned of attempts to 'access, distill, or exfiltrate' model code. For PMs, this shapes API (application programming interface) and plan design: usage caps, abuse detection across linked accounts, terms of service that forbid training on outputs, and monitoring for unusual query patterns. The trade-off is friction for legitimate heavy users, so track false positives alongside blocked abuse."
+   },
+   {
+    "title": "Material cyber-incident disclosure: the US SEC's Form 8-K rule",
+    "body": "US-listed companies must report a cybersecurity incident they judge material on Form 8-K (Item 1.05) to the Securities and Exchange Commission (SEC), generally within four business days of deciding it is material. The filing describes the nature, scope and timing of the incident and its likely impact.\n\nAlphabet's Gemini disclosure came through this route. PMs at listed companies should know that an AI security incident can become a public filing within days, so incident plans need clear facts about what assets a system holds, and product and security teams must be able to say quickly what was and was not affected."
+   },
+   {
+    "title": "Informed experimentation: when a product test needs user notice",
+    "body": "Most product experiments, like changing a button colour, need no special notice. Tests that collect new kinds of data, change how data is used, or affect safety are different: users and regulators expect to be told, and sometimes asked.\n\nAnthropic's device-check test reached under 10% of consumer accounts without advance notice and drew a backlash. A useful PM rule: if the test would need a privacy-policy change or a privacy review at full launch, it needs disclosure at test stage too. Add this check to your experiment template next to sample size and success metrics."
+   },
+   {
+    "title": "Remote kill switches: turning off shipped client code from the server",
+    "body": "A kill switch is a server-side setting that disables a feature already installed on users' devices, without waiting for them to update. It is usually built with feature flags that the app checks at runtime.\n\nAnthropic said it turned the fingerprinting mechanism off remotely, while the inactive code stays on devices until users update. For PMs, kill switches are an essential part of shipping risky features to desktop and mobile apps, where update rates are slow. Specify them in the spec, test them before launch, and track how quickly the remaining inactive code disappears from the installed base."
+   },
+   {
+    "title": "Data deletion verification: proving collected data is really gone",
+    "body": "Promising to delete data is easy; proving it is hard. Copies live in logs, backups, analytics tables, caches and sometimes training sets. Verification means a documented inventory of where the data went, deletion jobs for each place, and evidence such as audit logs or third-party attestation.\n\nWhen a company pledges deletion after an incident, as Anthropic has, users and regulators may later ask for proof. PMs should design data flows so that deletion is possible by design: tag data by source and purpose, keep retention limits short, and avoid copying sensitive fields into systems that cannot delete individual records."
+   },
+   {
+    "title": "Trust repair after a privacy backlash: acknowledge, roll back, delete, commit",
+    "body": "When a product loses user trust, the recovery pattern that tends to work has four parts: acknowledge plainly what happened, roll back the feature, remove or delete what was collected, and commit to a specific change in process so it does not recur.\n\nThe last part is the one most often missing; coverage of Anthropic's fix noted that it did not say whether users would be told before future tests. For a PM, a credible commitment is concrete, for example 'all data-collection tests now require disclosure and privacy review', and it should come with a way for outsiders to check it was kept."
+   },
+   {
+    "title": "Labour-replacement versus software-replacement business cases for AI",
+    "body": "AI products can save money in two different ways: by replacing software subscriptions, or by doing work that people or outside vendors did. The second pool is usually far larger, but it is harder to measure and politically sensitive.\n\nCurative's numbers show the gap: about $24 million a year on models against about $10 million in expected software savings, justified by the work agents now do. When you build a business case, state which pool you are claiming, how you will measure it (hours, vendor invoices, cases handled), and what happens to the people whose work changes."
+   },
+   {
+    "title": "Rebuilding internal tools with AI instead of renewing software-as-a-service (SaaS) contracts",
+    "body": "AI coding tools make it cheaper for a company to build its own customer relationship management (CRM) system, dashboard or workflow tool instead of renewing a SaaS subscription. Curative says it dropped Salesforce and several other tools this way.\n\nThe build decision now looks cheaper upfront, but the real costs move elsewhere: maintenance, security, compliance, model bills and the engineers who must own the code. For PMs on either side, this is a new build-versus-buy test. SaaS vendors need features that are hard to rebuild, such as data networks and compliance, while buyers need a total-cost view over several years."
+   },
+   {
+    "title": "Cost per case: comparing AI cost with the fully loaded cost of human work",
+    "body": "Cost per case divides the full cost of handling one unit of work (a ticket, claim or application) by the number of cases. For human work, 'fully loaded' includes salary, benefits, tools, management and vendor fees; for AI work it includes model calls, retries, infrastructure and human review.\n\nThis metric is how a claim like Curative's can be checked: does the AI cost per credentialing case fall below the old human cost, at equal or better quality? PMs should report it with a quality counter-metric, such as error or rework rate, so cheaper does not quietly mean worse."
+   },
+   {
+    "title": "Event studies: measuring the impact of a public incident on usage and sentiment",
+    "body": "An event study compares a metric before and after a specific event, such as a privacy story going viral, against what you would have expected without it. The expected path comes from trends, seasonality or a comparison group not exposed to the news.\n\nAfter an incident like the Claude fingerprinting story, a PM may be asked 'did this hurt us?'. Pick the metrics in advance (sign-ups, cancellations, support tickets, social sentiment), set the event window, and compare with the forecast. Be careful with holiday weeks, when baselines already shift."
+   },
+   {
+    "title": "Preview-to-ship rate: do AI prototypes become shipped products?",
+    "body": "Preview-to-ship rate is the share of prototypes built with AI tools that later become shipped features or apps. It separates tools that help people explore from tools that help them deliver.\n\nCodex Cloud's iPhone previews make prototypes very cheap, but installation still needs a Mac and Xcode, and the preview supports only part of SwiftUI. If you run an AI building tool, track how many previews lead to a build, a test install and a release, and where users drop off. If you use one, measure how many prototypes changed a decision."
+   },
+   {
+    "title": "Live preview loops in AI app builders: generate, render, refine",
+    "body": "A live preview loop lets a user describe software, see it running within seconds, try it, and ask for changes in plain language. The loop of generating code, rendering it and refining it is the core interaction of tools like Codex Cloud's new iPhone previews.\n\nFor PMs building such tools, loop speed and fidelity are the key trade-offs: an approximate preview is fast but can hide problems that appear on real devices. Label what the preview cannot show, measure time per loop and turns to an acceptable result, and give users an easy path to the real build."
+   },
+   {
+    "title": "Runtime authorisation for agents: attribute-based access control (ABAC)",
+    "body": "Attribute-based access control decides each request at the moment it happens, using attributes of the user, the agent, the resource and the context (time, amount, location), rather than fixed roles granted in advance.\n\nEntrust's purchase of PlainID is a bet that agents need this kind of check. For PMs designing agent features, ABAC lets you write rules like 'the agent may refund up to a set amount for this customer during business hours', and change them without redeploying. The cost is complexity: policies need owners, testing and logs that explain why an action was allowed or denied."
+   },
+   {
+    "title": "Visual regression testing for AI-generated interfaces",
+    "body": "Visual regression testing takes screenshots of an interface and compares them with approved versions to catch unintended changes: shifted layouts, missing buttons, clipped text. It complements code tests, which can pass while the screen looks broken.\n\nAs agents generate and edit user interface code, they can fix one screen and quietly break another. PMs should ask for visual checks on key screens and device sizes as part of the release gate for AI-written front-end changes, and decide who approves an intended visual change. Track how many visual defects reach users before and after."
+   },
+   {
+    "title": "Purpose limitation: reusing collected data to train AI",
+    "body": "Purpose limitation is a data protection principle: personal data collected for one purpose should not be reused for an unrelated purpose without a proper legal basis, and often new notice or consent. It appears in the EU's General Data Protection Regulation (GDPR) and, in its own form, in India's Digital Personal Data Protection (DPDP) Act.\n\nSony's PlayStation policy shows the pressure point: data gathered to run a gaming service is now listed for AI model development. PMs should record the original purpose of each dataset and treat 'use it to train AI' as a new purpose that needs legal review and clear user choice."
+   },
+   {
+    "title": "Principles-based versus rules-based AI regulation",
+    "body": "Principles-based regulation sets broad goals, such as fairness, accountability and safety, and leaves companies to decide how to meet them. Rules-based regulation sets specific requirements, such as mandatory tests or registration above a threshold.\n\nMeitY's consultation paper reportedly proposes 15 foundational principles while also asking about mandatory pre-release tests for frontier models, a mix of both. For PMs, principles give flexibility but less certainty about what counts as compliant; rules are clearer but can be rigid. Document how each principle maps to a product control, so you can show compliance whichever way the final law leans."
+   },
+   {
+    "title": "Safe harbour under Section 79 of India's Information Technology Act: is an AI service an intermediary?",
+    "body": "Section 79 protects intermediaries, services that carry or host other people's content, from liability for that content if they follow due-diligence rules. India's government has said in Parliament that whether an AI service counts as an intermediary depends on the nature of the service it provides.\n\nThis matters because a chatbot generating its own answers looks less like a host of user content than a social network does. PMs launching generative features in India should get a legal view on whether safe harbour applies, and design for the case where it does not: stronger output filters, grievance handling and logs."
+   },
+   {
+    "title": "Cross-lingual transfer: why a model trained mostly on English can work in Hindi",
+    "body": "Cross-lingual transfer is a model's ability to apply skills learned mainly in one language to others. Because multilingual models learn shared internal representations, reasoning or formatting skills learned largely from English text can partly carry over to Hindi, Tamil or other languages with less training data.\n\nTransfer is real but uneven: quality usually drops for languages with less data, and cultural context does not transfer automatically. PMs building for India should not assume English evaluation scores hold for Indic languages; test each target language separately, with native speakers, on the tasks your users actually do."
+   }
+  ],
+  "concept": {
+   "number": 1,
+   "title": "Test environments as an attack surface for AI models",
+   "body": "Test and staging environments are copies of production systems used to try changes safely. They often get weaker controls (shared accounts, long-lived credentials, broad access) because they are 'not real', yet in AI companies they can hold real model code, checkpoints and evaluation data.\n\nAlphabet's filing says the Gemini 4 code was taken from a standalone testing environment through one employee credential. For a PM on a model or platform team, the decision is classification: label environments by the most sensitive asset they hold, not by their purpose, and require the same access reviews, short-lived credentials and monitoring wherever crown-jewel assets live."
+  },
+  "india": [
+   {
+    "text": "Update: MediaNama's 29 December analysis of the Ministry of Electronics and Information Technology (MeitY) AI consultation paper says it proposes 15 foundational principles for any future AI law and an India AI Safety Institute that may start as an advisory body, leaving open whether it should get statutory powers. The paper also asks whether frontier models should face mandatory safety and security tests before release in India; comments are due by 31 January 2027.",
+    "url": "https://www.medianama.com/2026/12/223-india-ai-regulation-meity-ai-consultation-paper/"
+   }
+  ],
+  "question": {
+   "q": "You are the PM for a model platform team. An attacker used a stolen employee credential to copy model code from a test environment. Leadership asks for a 90-day plan. What do you prioritise, and how will you know it worked?",
+   "framing": "First establish what was exposed (code, weights, data, credentials) and which other environments hold similar assets. Classify every environment by the most sensitive asset it holds, not by whether it is 'test' or 'production'.",
+   "tradeoff": "Tighter controls (phishing-resistant sign-in, short-lived credentials, just-in-time access, isolated environments) slow researchers and engineers. Weigh that friction against the cost of losing model assets, and phase the rollout so the most sensitive environments go first.",
+   "metric": "Recommend: crown-jewel inventory in 2 weeks, hardened access on the top-tier environments in 30 days, then the rest. Track the share of sensitive environments with short-lived credentials, the number of standing privileged accounts, mean time to detect unusual access, and developer time lost to access requests as the counter-metric."
+  },
+  "alsoNotable": [
+   {
+    "text": "Entrust has acquired PlainID, whose software checks permissions for people, machines and AI agents at the moment they act (newsroom lists 29 December; the release carries a 17 December dateline).",
+    "url": "https://www.unite.ai/entrust-buys-plainid-to-put-real-time-limits-on-enterprise-ai-agents/"
+   },
+   {
+    "text": "Reuters' year-end review: Big Tech is expected to spend about $750 billion on AI infrastructure in 2026, and some analysts expect more than $1 trillion in 2027, while little regulation emerged this year.",
+    "url": "https://www.usnews.com/news/top-news/articles/2026-12-29/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centers"
+   },
+   {
+    "text": "Catch-up (24 Dec): Tencent shut down QClaw, its consumer agent that let users control a computer through WeChat; local backups can be downloaded until 24 March 2027.",
+    "url": "https://technode.com/2026/12/24/tencent-shuts-down-openclaw-based-ai-agent-qclaw-after-nine-months/"
+   },
+   {
+    "text": "TechCrunch maps Nvidia's biggest startup investments since 2023, from AI labs to robotics (29 December).",
+    "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments"
+   },
+   {
+    "text": "Grok 4.8: Elon Musk said xAI would release at least a beta shortly after Christmas; no release, pricing or benchmarks were confirmed by the time of writing (single source).",
+    "url": "https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/"
+   }
+  ],
+  "pmToolkit": [
+   {
+    "name": "Claude",
+    "category": "General AI assistants",
+    "url": "https://claude.com",
+    "what": "Claude is Anthropic's AI assistant, available on the web, desktop and mobile apps.",
+    "does": "It helps a PM draft and critique documents, analyse uploaded files and data, and build small interactive prototypes and pages to share.",
+    "examples": [
+     "Paste ten customer interview notes and ask for themes with supporting quotes",
+     "Ask it to critique a product requirements document for missing edge cases and success metrics",
+     "Upload a CSV export of feature usage and ask for a summary of trends and anomalies"
+    ],
+    "pricing": "Free plan with usage limits; Pro about $20 a month billed monthly (may change)"
+   },
+   {
+    "name": "Strella",
+    "category": "Customer research",
+    "url": "https://www.strella.io",
+    "what": "Strella is an AI-moderated research platform that runs customer interviews with an AI interviewer.",
+    "does": "It lets a PM run many qualitative interviews in parallel and get synthesised themes and highlights, shortening research from weeks to days.",
+    "examples": [
+     "Run 30 interviews overnight on why trial users do not convert",
+     "Test reactions to three pricing-page concepts with target users",
+     "Gather quick feedback from churned customers on what they switched to"
+    ],
+    "pricing": "No published pricing; quote-based (may change)"
+   },
+   {
+    "name": "Circleback",
+    "category": "Meetings and notes",
+    "url": "https://circleback.ai",
+    "what": "Circleback is an AI notetaker that joins or records meetings and produces notes and action items.",
+    "does": "It gives a PM searchable meeting notes, extracted action items and the ability to ask questions across past meetings, with integrations into tools such as HubSpot.",
+    "examples": [
+     "Capture decisions and owners from a weekly product sync automatically",
+     "Ask across last month's customer calls which competitor came up most",
+     "Send action items from a design review straight to the team"
+    ],
+    "pricing": "Free tier with 30 days of history; Pro about $15 per user a month billed annually (may change)"
+   },
+   {
+    "name": "Windsurf",
+    "category": "Building and coding",
+    "url": "https://windsurf.com",
+    "what": "Windsurf is an AI code editor with an agent, Cascade, that can plan and make changes across a codebase.",
+    "does": "It lets a PM read and understand code, build small prototypes or internal tools, and make simple changes with an agent doing most of the typing.",
+    "examples": [
+     "Ask the agent to explain how a feature's pricing logic works in the codebase",
+     "Build a quick internal dashboard prototype from a sample data file",
+     "Make a copy change across several screens and review the diff before sharing it with engineers"
+    ],
+    "pricing": "Free plan with limited agent credits; Pro about $20 a month (may change)"
+   },
+   {
+    "name": "Relay.app",
+    "category": "Automation and agents",
+    "url": "https://www.relay.app",
+    "what": "Relay.app is a workflow automation tool with AI steps and built-in human review points.",
+    "does": "It lets a PM automate repetitive work across apps, add AI steps such as summarising or classifying, and insert approval steps where a person must check before anything is sent.",
+    "examples": [
+     "Summarise new support tickets daily and post themes to a Slack channel",
+     "Classify incoming feature requests and add them to a tracking sheet for review",
+     "Draft a weekly stakeholder update from project tool data, then approve it before it is sent"
+    ],
+    "pricing": "Free tier available; paid plans reported from about $19 a month (may change)"
+   },
+   {
+    "name": "Databricks AI/BI Genie",
+    "category": "Data and SQL",
+    "url": "https://www.databricks.com/product/business-intelligence/ai-bi-genie",
+    "what": "Genie is a natural-language analytics feature in Databricks that turns plain-English questions into SQL (Structured Query Language) queries over governed data.",
+    "does": "It lets a PM ask data questions directly, see the generated SQL and source tables, and explore answers without waiting for an analyst, within the company's data permissions.",
+    "examples": [
+     "Ask which customer segments adopted a new feature in its first two weeks",
+     "Compare weekly retention for users who did and did not use an AI feature",
+     "Check the SQL behind an answer before putting the number in a review deck"
+    ],
+    "pricing": "Part of Databricks; billed through Databricks SQL compute usage (may change)"
+   },
+   {
+    "name": "Optimizely Opal",
+    "category": "Analytics and experimentation",
+    "url": "https://www.optimizely.com",
+    "what": "Opal is Optimizely's set of AI agents built into its experimentation and content platform.",
+    "does": "It helps a PM generate test ideas, set up experiments, summarise results and see programme-level win-rate trends, using context from existing experiments and feature flags.",
+    "examples": [
+     "Ask for experiment ideas for a checkout page with high drop-off",
+     "Summarise the results of last quarter's tests for a leadership review",
+     "Check which running experiments overlap on the same audience"
+    ],
+    "pricing": ""
+   },
+   {
+    "name": "Adobe Firefly",
+    "category": "Design",
+    "url": "https://www.adobe.com/products/firefly.html",
+    "what": "Adobe Firefly is Adobe's generative AI app for images, video, audio and vector graphics.",
+    "does": "It lets a PM create mock-up visuals, concept images and short videos for specs, pitches and launch materials without a designer for every draft.",
+    "examples": [
+     "Generate hero-image options for a launch announcement draft",
+     "Create a short concept video for a feature pitch",
+     "Produce placeholder illustrations for an onboarding flow prototype"
+    ],
+    "pricing": "Free plan with limited generations; Standard about $9.99 a month (may change)"
+   },
+   {
+    "name": "Bubble",
+    "category": "Prototyping",
+    "url": "https://bubble.io",
+    "what": "Bubble is a no-code platform for building web and mobile apps, with an AI app generator that creates a first version from a prompt.",
+    "does": "It lets a PM turn an idea into a working app with a database and logic, then refine it visually, which suits functional prototypes and simple internal tools.",
+    "examples": [
+     "Generate a working prototype of a customer feedback portal from a short description",
+     "Build a simple internal tool for tracking beta-tester sign-ups",
+     "Test a new onboarding flow with real users before engineering commits"
+    ],
+    "pricing": "Free plan for development; Starter about $32 a month billed annually (may change)"
+   },
+   {
+    "name": "Presentations.AI",
+    "category": "Presentations",
+    "url": "https://www.presentations.ai",
+    "what": "Presentations.AI is an AI presentation maker that creates slide decks from a prompt or document.",
+    "does": "It helps a PM turn notes or a document into a branded first-draft deck quickly, then edit the layout and content.",
+    "examples": [
+     "Turn a product requirements document into a review deck",
+     "Create a quarterly roadmap presentation from bullet points",
+     "Draft a customer-facing launch overview from release notes"
+    ],
+    "pricing": "Free starter plan; Pro about $20 a month billed annually (may change)"
+   }
+  ],
+  "sourceNotes": {
+   "checked": 16,
+   "failed": [
+    "All 10 feeds (TLDR AI, TLDR Product Management, Hacker News, Techmeme, Product Hunt, Simon Willison, Lenny's Newsletter, Product Compass, Product Growth, One Useful Thing): blocked by this session's network policy",
+    "Direct article reads (CNBC, MediaNama, BleepingComputer, Google AI pricing page) blocked; items written from web-search summaries"
+   ],
+   "singleSource": [
+    "Curative spending figures come from one company interview",
+    "Gemini 4 cache-write fee from 12 January",
+    "Grok 4.8 beta timing"
+   ]
+  },
+  "createdAt": "2026-12-30T01:55:00Z"
+ },
+ {
   "date": "2026-12-29",
   "subject": "AI PM Digest – Tue, 29 Dec 2026 – China tables first national AI law",
   "headline": "China tables first national AI law",
